@@ -1,1 +1,999 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMaster ID - Portal Belajar Matematika SLTP & SLTA (Syam Sathorik Edition)</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        gold: {
+                            400: '#ffd700',
+                            500: '#cca100'
+                        }
+                    },
+                    boxShadow: {
+                        'hologram': '0 0 25px rgba(255, 215, 0, 0.2), inset 0 0 15px rgba(99, 102, 241, 0.15)',
+                        'hologram-glow': '0 0 35px rgba(255, 215, 0, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .hologram-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .hologram-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.8), transparent);
+            animation: scanline 4s linear infinite;
+            opacity: 0.6;
+        }
+        .holo-text-glow {
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-amber-500/20 shadow-lg shadow-amber-500/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                <img src="logo.svg" alt="Syam Sathorik Logo" class="w-10 h-10 rounded-full shadow-lg shadow-amber-500/30 border border-amber-400/50 object-cover">
+                <div>
+                    <span class="text-lg font-extrabold bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent holo-text-glow">MathMaster ID</span>
+                    <span class="block text-[10px] text-amber-400/80 font-mono tracking-widest uppercase">Syam Sathorik 4S</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-1">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 text-amber-400 border border-amber-500/30">Beranda</button>
+                <button onclick="switchTab('sltp')" id="nav-sltp" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 border border-transparent hover:border-amber-500/30">Materi SLTP</button>
+                <button onclick="switchTab('slta')" id="nav-slta" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 border border-transparent hover:border-amber-500/30">Materi SLTA</button>
+                <button onclick="switchTab('kuis')" id="nav-kuis" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 border border-transparent hover:border-amber-500/30">Kuis</button>
+                <button onclick="switchTab('alat')" id="nav-alat" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 border border-transparent hover:border-amber-500/30">Kalkulator</button>
+                <button onclick="switchTab('premium')" id="nav-premium" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 shadow-lg shadow-amber-500/20 transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-crown text-xs"></i>
+                    <span>VIP Token</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <!-- Auth Button / User Profile -->
+                <div id="auth-nav-container">
+                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 shadow-hologram transition">
+                        Masuk Token
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:bg-slate-800 border border-slate-700">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-amber-500/20 px-4 pt-3 pb-5 space-y-2">
+            <button onclick="switchTab('beranda'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500/10 text-amber-400">Beranda</button>
+            <button onclick="switchTab('sltp'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500/10">Materi SLTP (SMP)</button>
+            <button onclick="switchTab('slta'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500/10">Materi SLTA (SMA)</button>
+            <button onclick="switchTab('kuis'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500/10">Kuis</button>
+            <button onclick="switchTab('alat'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500/10">Kalkulator</button>
+            <button onclick="switchTab('premium'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-amber-400 bg-amber-500/10">VIP Token</button>
+        </div>
+    </header>
+
+    <!-- Global Search Bar Banner -->
+    <section class="bg-gradient-to-r from-slate-900 via-amber-950 to-slate-900 text-white py-10 px-4 border-b border-amber-500/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,215,0,0.08)_0,transparent_70%)] pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono rounded-full uppercase tracking-widest inline-block mb-3">⭐ Syam Sathorik 4S Official Identity</span>
+            <h1 class="text-2xl sm:text-4xl font-black mb-3 holo-text-glow tracking-tight">Portal Belajar Matematika Eksklusif</h1>
+            <p class="text-slate-300 text-sm sm:text-base mb-6 max-w-xl mx-auto">Temukan rumus, materi, atau topik dari tingkat SLTP hingga SLTA dengan identitas resmi Syam Sathorik.</p>
+            
+            <!-- Search Box -->
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-amber-400">
+                    <i class="fa-solid fa-search"></i>
+                </div>
+                <input type="text" id="global-search" oninput="handleGlobalSearch(this.value)" placeholder="Cari materi, rumus, atau topik... (Contoh: Aljabar, Turunan, Pythagoras)" 
+                    class="w-full pl-11 pr-24 py-4 rounded-2xl bg-slate-900/90 border border-amber-500/40 text-slate-100 placeholder-slate-400 shadow-hologram focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm sm:text-base transition">
+                <div class="absolute inset-y-1.5 right-1.5 flex items-center">
+                    <button onclick="clearSearch()" id="clear-search-btn" class="hidden px-3 py-1.5 text-xs text-amber-400 hover:text-amber-300 font-mono">Hapus</button>
+                </div>
+            </div>
+            
+            <!-- Search Results Dropdown Container -->
+            <div id="search-results-container" class="hidden mt-2 max-w-2xl mx-auto bg-slate-900 rounded-2xl shadow-2xl border border-amber-500/40 max-h-80 overflow-y-auto text-left z-50 relative divide-y divide-slate-800">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- TAB 1: BERANDA -->
+        <div id="tab-beranda" class="tab-content space-y-12">
+            <!-- Welcome Hero Card -->
+            <div class="hologram-card rounded-3xl p-6 sm:p-10 shadow-hologram flex flex-col md:flex-row items-center justify-between gap-8 border border-amber-500/30">
+                <div class="space-y-4 max-w-xl">
+                    <span class="px-3.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono rounded-full uppercase tracking-wider">🌟 Syam Sathorik Edition</span>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight holo-text-glow">Kuasai Matematika dengan Standar Kualitas Tertinggi</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Platform belajar eksklusif untuk **SLTP (SMP/MTs)** dan **SLTA (SMA/MA/SMK)**. Dilengkapi identitas resmi logo 4S, rumus interaktif, dan sistem token aman untuk usaha Anda.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('sltp')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition flex items-center space-x-2">
+                            <span>Mulai Materi SLTP</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                        <button onclick="switchTab('premium')" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 font-bold text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-key text-xs"></i>
+                            <span>Akses Token VIP</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Logo Badge Display -->
+                <div class="w-full md:w-80 h-72 rounded-2xl bg-slate-950/80 border border-amber-500/40 shadow-hologram flex flex-col items-center justify-center p-6 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,215,0,0.15)_0,transparent_70%)] pointer-events-none"></div>
+                    <img src="logo.svg" alt="Logo Syam Sathorik" class="w-32 h-32 rounded-full object-cover shadow-2xl shadow-amber-500/40 border-2 border-amber-400/60 mb-3 animate-pulse">
+                    <h3 class="font-bold text-sm text-amber-300 font-mono tracking-wider">SYAM SATHORIK 4S</h3>
+                    <p class="text-[10px] text-slate-400 text-center mt-0.5">Official Identity & Token System</p>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="switchTab('sltp')" class="hologram-card p-6 rounded-3xl shadow-hologram hover:scale-[1.02] transition cursor-pointer group border border-amber-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-400/50 text-blue-400 flex items-center justify-center text-2xl mb-4 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition">
+                        <i class="fa-solid fa-shapes"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-100">Materi SLTP</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Fondasi aljabar, geometri dasar, dan pengolahan data.</p>
+                </div>
+                <div onclick="switchTab('slta')" class="hologram-card p-6 rounded-3xl shadow-hologram hover:scale-[1.02] transition cursor-pointer group border border-purple-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-400/50 text-purple-400 flex items-center justify-center text-2xl mb-4 group-hover:shadow-[0_0_20px_rgba(157,78,221,0.4)] transition">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-100">Materi SLTA</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Fungsi tingkat lanjut, trigonometri, kalkulus, & statistika.</p>
+                </div>
+                <div onclick="switchTab('kuis')" class="hologram-card p-6 rounded-3xl shadow-hologram hover:scale-[1.02] transition cursor-pointer group border border-emerald-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-400/50 text-emerald-400 flex items-center justify-center text-2xl mb-4 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-100">Kuis Latihan</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Uji pemahaman dengan soal latihan pilihan ganda bersistem skor.</p>
+                </div>
+                <div onclick="switchTab('premium')" class="hologram-card p-6 rounded-3xl shadow-hologram hover:scale-[1.02] transition cursor-pointer group border border-amber-500/30">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-400/50 text-amber-400 flex items-center justify-center text-2xl mb-4 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transition">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1 text-slate-100">Token Akses VIP</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Login token eksklusif <code class="text-amber-300 font-mono">Syam83</code> / <code class="text-amber-300 font-mono">Bandung83</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: MATERI SLTP -->
+        <div id="tab-sltp" class="tab-content hidden space-y-8">
+            <div class="border-b border-amber-500/20 pb-4">
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Jenjang SLTP (SMP / MTs) - Syam Sathorik Curriculum</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-1 holo-text-glow">Fondasi Aljabar, Geometri & Pengolahan Data</h2>
+                <p class="text-slate-300 text-sm mt-1">Materi dasar berkualitas tinggi dengan identitas resmi 4S.</p>
+            </div>
+
+            <!-- SLTP Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Aljabar Dasar -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-36 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-amber-500/10 to-transparent"></div>
+                            <img src="logo.svg" alt="Logo" class="w-16 h-16 rounded-full object-cover shadow-lg border border-amber-400/50 mb-2">
+                            <span class="text-[10px] font-mono text-amber-300 tracking-wider">MODULE: ALGEBRA 4S</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-xs font-bold rounded-lg">Kelas 7 & 8</span>
+                            <span class="text-xs font-mono text-amber-400">SLTP-01</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-100">1. Aljabar Dasar</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Mempelajari bentuk aljabar, suku sejenis, operasi hitung aljabar, persamaan dan pertidaksamaan linear satu variabel (PLSV/PtLSV).
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Aljabar Dasar SLTP (Syam Sathorik)', 'Materi lengkap Aljabar Dasar mencakup penjumlahan suku sejenis, pemfaktoran bentuk kuadrat sederhana, serta penyelesaian persamaan linear satu variabel (PLSV).')" class="w-full py-3 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-2xl font-bold text-xs transition">
+                        Pelajari Materi
+                    </button>
+                </div>
+
+                <!-- Card 2: Geometri Dasar -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-36 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-amber-500/10 to-transparent"></div>
+                            <img src="logo.svg" alt="Logo" class="w-16 h-16 rounded-full object-cover shadow-lg border border-amber-400/50 mb-2">
+                            <span class="text-[10px] font-mono text-amber-300 tracking-wider">MODULE: GEOMETRY 4S</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-xs font-bold rounded-lg">Kelas 8 & 9</span>
+                            <span class="text-xs font-mono text-amber-400">SLTP-02</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-100">2. Geometri Dasar</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Mempelajari Teorema Pythagoras, keliling dan luas bangun datar, serta volume bangun ruang.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Geometri Dasar SLTP (Syam Sathorik)', 'Geometri dasar SMP berfokus pada hubungan antar sudut, teorema Pythagoras untuk segitiga siku-siku, serta perhitungan luas dan keliling gabungan bangun datar.')" class="w-full py-3 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-2xl font-bold text-xs transition">
+                        Pelajari Materi
+                    </button>
+                </div>
+
+                <!-- Card 3: Pengolahan Data -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-36 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-4 mb-4 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-amber-500/10 to-transparent"></div>
+                            <img src="logo.svg" alt="Logo" class="w-16 h-16 rounded-full object-cover shadow-lg border border-amber-400/50 mb-2">
+                            <span class="text-[10px] font-mono text-amber-300 tracking-wider">MODULE: STATISTICS 4S</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-xs font-bold rounded-lg">Kelas 7 & 9</span>
+                            <span class="text-xs font-mono text-amber-400">SLTP-03</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-100">3. Pengolahan Data</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Penyajian data dalam bentuk tabel, diagram batang, garis, dan lingkaran. Serta perhitungan ukuran pemusatan data.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Pengolahan Data SLTP (Syam Sathorik)', 'Pengolahan data mengajarkan cara membaca dan menginterpretasikan diagram statistik, serta mencari nilai Mean, Median, dan Modus.')" class="w-full py-3 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-2xl font-bold text-xs transition">
+                        Pelajari Materi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: MATERI SLTA -->
+        <div id="tab-slta" class="tab-content hidden space-y-8">
+            <div class="border-b border-amber-500/20 pb-4">
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Jenjang SLTA (SMA / MA / SMK) - Advanced Module</span>
+                <h2 class="text-2xl sm:text-3xl font-black mt-1 holo-text-glow">Fungsi Lanjut, Trigonometri, Kalkulus & Statistika Inferensial</h2>
+                <p class="text-slate-300 text-sm mt-1">Eksplorasi tingkat lanjut dengan standar kurikulum Syam Sathorik.</p>
+            </div>
+
+            <!-- SLTA Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Fungsi Tingkat Lanjut -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-3 mb-4 relative">
+                            <img src="logo.svg" alt="Logo" class="w-12 h-12 rounded-full object-cover shadow border border-amber-400/40 mb-1">
+                            <span class="text-[9px] font-mono text-amber-300">4S: FUNCTION</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold rounded-lg">Kelas 10 & 11</span>
+                            <span class="text-[10px] font-mono text-amber-400">SLTA-01</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-100">1. Fungsi Lanjut</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Fungsi kuadrat, fungsi eksponensial, logaritma, komposisi fungsi, dan fungsi invers.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Fungsi Tingkat Lanjut SLTA (Syam Sathorik)', 'Mempelajari sifat grafik fungsi kuadrat, operasi aljabar fungsi komposisi, serta cara mencari fungsi invers.')" class="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl font-bold text-xs transition">
+                        Pelajari
+                    </button>
+                </div>
+
+                <!-- Card 2: Trigonometri -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-3 mb-4 relative">
+                            <img src="logo.svg" alt="Logo" class="w-12 h-12 rounded-full object-cover shadow border border-amber-400/40 mb-1">
+                            <span class="text-[9px] font-mono text-amber-300">4S: TRIGONOMETRY</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold rounded-lg">Kelas 10 & 11</span>
+                            <span class="text-[10px] font-mono text-amber-400">SLTA-02</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-100">2. Trigonometri</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Perbandingan trigonometri, sudut istimewa, identitas, aturan sinus dan cosinus.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Trigonometri SLTA (Syam Sathorik)', 'Trigonometri memperluas studi segitiga siku-siku ke koordinat kartesius dan gelombang periodik.')" class="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl font-bold text-xs transition">
+                        Pelajari
+                    </button>
+                </div>
+
+                <!-- Card 3: Kalkulus -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-3 mb-4 relative">
+                            <img src="logo.svg" alt="Logo" class="w-12 h-12 rounded-full object-cover shadow border border-amber-400/40 mb-1">
+                            <span class="text-[9px] font-mono text-amber-300">4S: CALCULUS</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold rounded-lg">Kelas 11 & 12</span>
+                            <span class="text-[10px] font-mono text-amber-400">SLTA-03</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-100">3. Kalkulus</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Limit fungsi aljabar, turunan (diferensial) dan aplikasinya, serta integral tak tentu.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Kalkulus SLTA (Syam Sathorik)', 'Kalkulus mempelajari tingkat perubahan sesaat melalui turunan serta akumulasi nilai melalui integral.')" class="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl font-bold text-xs transition">
+                        Pelajari
+                    </button>
+                </div>
+
+                <!-- Card 4: Statistika Inferensial -->
+                <div class="hologram-card rounded-3xl p-6 shadow-hologram flex flex-col justify-between border border-amber-500/30">
+                    <div>
+                        <div class="w-full h-32 rounded-2xl bg-slate-950/80 border border-amber-500/30 flex flex-col items-center justify-center p-3 mb-4 relative">
+                            <img src="logo.svg" alt="Logo" class="w-12 h-12 rounded-full object-cover shadow border border-amber-400/40 mb-1">
+                            <span class="text-[9px] font-mono text-amber-300">4S: STATISTICS</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 bg-amber-500/10 border border-amber-400/30 text-amber-400 text-[10px] font-bold rounded-lg">Kelas 12</span>
+                            <span class="text-[10px] font-mono text-amber-400">SLTA-04</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-100">4. Statistika & Peluang</h3>
+                        <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                            Data kelompok, simpangan baku, kaidah pencacahan, permutasi, kombinasi, dan peluang.
+                        </p>
+                    </div>
+                    <button onclick="openDetailModal('Statistika Inferensial & Peluang (Syam Sathorik)', 'Mempelajari cara menganalisis data kelompok berukuran besar, varians, serta teknik menghitung peluang kejadian.')" class="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl font-bold text-xs transition">
+                        Pelajari
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: KUIS INTERAKTIF -->
+        <div id="tab-kuis" class="tab-content hidden max-w-2xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <span class="px-3.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono rounded-full uppercase tracking-wider">Latihan Syam Sathorik</span>
+                <h2 class="text-2xl sm:text-3xl font-black holo-text-glow">Kuis Interaktif Matematika</h2>
+                <p class="text-slate-300 text-sm">Uji seberapa jauh pemahaman Anda tentang materi SLTP dan SLTA.</p>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="quiz-card" class="hologram-card rounded-3xl p-6 sm:p-8 shadow-hologram border border-amber-500/30">
+                <!-- Quiz Start Screen -->
+                <div id="quiz-start" class="text-center space-y-6 py-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-500/10 border border-amber-400 text-amber-400 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(255,215,0,0.3)] animate-pulse">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-100">Siap Menguji Kemampuan?</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                            Kuis ini berisi 5 soal pilihan ganda campuran dari tingkat SLTP hingga SLTA. Dapatkan skor terbaikmu!
+                        </p>
+                    </div>
+                    <button onclick="startQuiz()" class="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 font-black rounded-2xl shadow-lg shadow-amber-500/20 transition text-sm">
+                        Mulai Kuis Syam Sathorik
+                    </button>
+                </div>
+
+                <!-- Quiz Question Screen (Hidden initially) -->
+                <div id="quiz-play" class="hidden space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400 border-b border-slate-800 pb-3">
+                        <span id="quiz-progress-text">Soal 1 dari 5</span>
+                        <span id="quiz-score-live" class="text-amber-400 font-bold">Skor: 0</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <span id="quiz-badge" class="px-2.5 py-1 bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-mono font-bold rounded-md">Aljabar SLTP</span>
+                        <h3 id="quiz-question-title" class="text-lg sm:text-xl font-bold leading-snug text-slate-100"></h3>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4">
+                        <span id="quiz-feedback" class="text-xs font-semibold font-mono"></span>
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs transition shadow-hologram">
+                            Soal Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen (Hidden initially) -->
+                <div id="quiz-result" class="hidden text-center space-y-6 py-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-500/10 border border-amber-400 text-amber-400 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(255,215,0,0.3)] animate-pulse">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-1 text-slate-100">Kuis Selesai!</h3>
+                        <p class="text-xs sm:text-sm text-slate-300">Kerja bagus! Berikut adalah hasil akhir pencapaian Anda:</p>
+                        <div class="text-4xl font-black text-amber-400 my-4 holo-text-glow font-mono" id="final-score-display">0 / 100</div>
+                        <p id="result-message" class="text-xs font-semibold text-slate-200"></p>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs transition shadow-hologram">
+                        Coba Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: KALKULATOR RUMUS -->
+        <div id="tab-alat" class="tab-content hidden max-w-3xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <span class="px-3.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono rounded-full uppercase tracking-wider">Kalkulator 4S</span>
+                <h2 class="text-2xl sm:text-3xl font-black holo-text-glow">Kalkulator Rumus Matematika</h2>
+                <p class="text-slate-300 text-sm">Gunakan alat bantu hitung instan untuk memeriksa perhitungan rumus penting.</p>
+            </div>
+
+            <!-- Calculator Selector Buttons -->
+            <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchCalc('pythagoras')" id="btn-calc-pythagoras" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shadow-hologram transition">Teorema Pythagoras</button>
+                <button onclick="switchCalc('statistika')" id="btn-calc-statistika" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Statistika Dasar (Mean)</button>
+                <button onclick="switchCalc('kuadrat')" id="btn-calc-kuadrat" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 transition">Diskriminan Kuadrat</button>
+            </div>
+
+            <!-- Calculator 1: Pythagoras -->
+            <div id="calc-pythagoras" class="calc-panel hologram-card rounded-3xl p-6 sm:p-8 shadow-hologram border border-amber-500/30 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-100">Kalkulator Teorema Pythagoras</h3>
+                    <p class="text-xs text-slate-400 mt-1">Mencari sisi miring ($c$) dari segitiga siku-siku dengan sisi $a$ dan $b$. Rumus: $c = \sqrt{a^2 + b^2}$</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-400 mb-1">Panjang Sisi a:</label>
+                        <input type="number" id="pyth-a" placeholder="Contoh: 3" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-400 mb-1">Panjang Sisi b:</label>
+                        <input type="number" id="pyth-b" placeholder="Contoh: 4" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                </div>
+                <button onclick="calculatePythagoras()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 font-bold rounded-xl text-xs shadow-hologram transition">Hitung Sisi Miring (c)</button>
+                <div id="pyth-result" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-sm font-semibold text-center font-mono"></div>
+            </div>
+
+            <!-- Calculator 2: Statistika Mean -->
+            <div id="calc-statistika" class="calc-panel hidden hologram-card rounded-3xl p-6 sm:p-8 shadow-hologram border border-amber-500/30 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-100">Kalkulator Rata-Rata (Mean)</h3>
+                    <p class="text-xs text-slate-400 mt-1">Masukkan angka-angka dipisahkan dengan koma (contoh: 70, 80, 85, 90, 75).</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-amber-400 mb-1">Data Angka:</label>
+                    <input type="text" id="stat-data" placeholder="70, 80, 85, 90, 75" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <button onclick="calculateMean()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition">Hitung Rata-Rata</button>
+                <div id="stat-result" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-sm font-semibold text-center font-mono"></div>
+            </div>
+
+            <!-- Calculator 3: Diskriminan Kuadrat -->
+            <div id="calc-kuadrat" class="calc-panel hidden hologram-card rounded-3xl p-6 sm:p-8 shadow-hologram border border-amber-500/30 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-100">Kalkulator Diskriminan Fungsi Kuadrat</h3>
+                    <p class="text-xs text-slate-400 mt-1">Untuk bentuk $ax^2 + bx + c = 0$. Rumus Diskriminan: $D = b^2 - 4ac$.</p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-400 mb-1">Nilai a:</label>
+                        <input type="number" id="quad-a" placeholder="1" class="w-full px-3 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-400 mb-1">Nilai b:</label>
+                        <input type="number" id="quad-b" placeholder="-5" class="w-full px-3 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-amber-400 mb-1">Nilai c:</label>
+                        <input type="number" id="quad-c" placeholder="6" class="w-full px-3 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 font-mono">
+                    </div>
+                </div>
+                <button onclick="calculateDiscriminant()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 text-slate-950 font-bold rounded-xl text-xs shadow-lg transition">Hitung Diskriminan (D)</button>
+                <div id="quad-result" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-sm font-semibold text-center font-mono"></div>
+            </div>
+        </div>
+
+        <!-- TAB 6: VIP PREMIUM (TOKEN INFO) -->
+        <div id="tab-premium" class="tab-content hidden max-w-4xl mx-auto space-y-8">
+            <div class="text-center space-y-2">
+                <span class="px-3.5 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono rounded-full uppercase tracking-wider inline-flex items-center space-x-1.5">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Sistem Token Bisnis Syam83</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black holo-text-glow">Informasi Token Akses VIP</h2>
+                <p class="text-slate-300 text-sm max-w-xl mx-auto">
+                    Aplikasi ini menggunakan sistem token akun eksklusif untuk bisnis Anda.
+                </p>
+            </div>
+
+            <div class="hologram-card p-8 rounded-3xl shadow-hologram border border-amber-500/30 max-w-2xl mx-auto space-y-6">
+                <div class="flex items-center space-x-4">
+                    <img src="logo.svg" alt="Logo" class="w-14 h-14 rounded-full object-cover shadow border border-amber-400/50">
+                    <div>
+                        <h3 class="font-bold text-lg text-slate-100">Kredensial Token Utama</h3>
+                        <p class="text-xs text-slate-400">Gunakan data berikut untuk menguji akses VIP Syam Sathorik:</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-2xl border border-amber-500/30 space-y-2 text-sm font-mono">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Nama Pengguna:</span>
+                        <span class="font-bold text-amber-400">Syam83</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Kata Sandi:</span>
+                        <span class="font-bold text-amber-400">Bandung83</span>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-300 leading-relaxed">
+                    <p>💡 **Tips Usaha**: Bagikan token ini kepada pelanggan yang membeli akses via WhatsApp. Pelanggan cukup mengklik tombol <button onclick="openLoginModal()" class="text-amber-400 font-bold underline font-mono">Masuk Token</button> di pojok kanan atas.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="hologram-card rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-hologram border border-amber-500/40 space-y-4 relative">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-title" class="text-xl font-black text-amber-400 holo-text-glow">Judul Materi</h3>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-900 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <!-- Logo badge in modal -->
+            <div class="w-full h-32 rounded-2xl bg-slate-950 border border-amber-500/30 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                <img src="logo.svg" alt="Logo Syam Sathorik" class="w-16 h-16 rounded-full object-cover shadow-lg border border-amber-400/50 mb-2">
+                <span class="text-[10px] font-mono text-amber-300 tracking-widest">SYAM SATHORIK 4S VERIFIED</span>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-300 leading-relaxed space-y-3">
+                <!-- Populated by JS -->
+            </div>
+            <div class="pt-2">
+                <button onclick="closeDetailModal()" class="w-full py-3 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold rounded-2xl text-xs transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Token Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="hologram-card rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-hologram border border-amber-500/40 space-y-6 relative">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.svg" alt="Logo" class="w-9 h-9 rounded-full object-cover shadow border border-amber-400/50">
+                    <h3 class="text-xl font-black text-slate-100">Login Token VIP</h3>
+                </div>
+                <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-900 border border-amber-500/40 text-amber-400 hover:bg-amber-500/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="auth-form" onsubmit="handleTokenLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-amber-400 mb-1 font-mono">Nama Pengguna:</label>
+                    <input type="text" id="login-username" required placeholder="Contoh: Syam83" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-amber-400 mb-1 font-mono">Kata Sandi:</label>
+                    <input type="password" id="login-password" required placeholder="Contoh: Bandung83" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-amber-500/30 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 font-mono">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 font-bold rounded-xl text-xs shadow-hologram transition uppercase tracking-wider">
+                    Masuk dengan Token
+                </button>
+            </form>
+
+            <div class="bg-slate-950 p-3.5 rounded-2xl border border-amber-500/30 text-xs text-amber-300 space-y-1 font-mono">
+                <p class="font-bold text-amber-400"><i class="fa-solid fa-circle-info mr-1"></i> Kredensial VIP:</p>
+                <p>Username: <code class="bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200">Syam83</code></p>
+                <p>Password: <code class="bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200">Bandung83</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-amber-500/20 py-6 mt-12 text-center text-xs text-slate-400 font-mono">
+        <p>&copy; 2025 Syam Sathorik 4S (MathMaster ID). All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const searchDatabase = [
+            { title: "Aljabar Dasar", category: "SLTP (SMP/MTs)", tab: "sltp", desc: "Bentuk aljabar, suku sejenis, PLSV, dan pemfaktoran kuadrat." },
+            { title: "Geometri Dasar & Pythagoras", category: "SLTP (SMP/MTs)", tab: "sltp", desc: "Teorema pythagoras, luas & keliling bangun datar, serta volume bangun ruang." },
+            { title: "Pengolahan Data & Statistika Dasar", category: "SLTP (SMP/MTs)", tab: "sltp", desc: "Mean, median, modus data tunggal dan membaca diagram." },
+            { title: "Fungsi Tingkat Lanjut", category: "SLTA (SMA/MA/SMK)", tab: "slta", desc: "Fungsi kuadrat, eksponen, logaritma, komposisi & invers." },
+            { title: "Trigonometri", category: "SLTA (SMA/MA/SMK)", tab: "slta", desc: "Sin, cos, tan, sudut istimewa, aturan sinus & cosinus." },
+            { title: "Kalkulus (Limit & Turunan)", category: "SLTA (SMA/MA/SMK)", tab: "slta", desc: "Limit fungsi aljabar dan aturan turunan (diferensial)." },
+            { title: "Integral Dasar", category: "SLTA (SMA/MA/SMK)", tab: "slta", desc: "Anti-turunan dan integral tak tentu fungsi aljabar." },
+            { title: "Statistika Inferensial & Peluang", category: "SLTA (SMA/MA/SMK)", tab: "slta", desc: "Data kelompok, permutasi, kombinasi, dan peluang kejadian majemuk." },
+            { title: "Informasi Token Akses", category: "Monetisasi & Bisnis", tab: "premium", desc: "Panduan login token Syam83 & Bandung83." },
+            { title: "Kalkulator Pythagoras", category: "Alat Bantu Hitung", tab: "alat", desc: "Hitung sisi miring segitiga siku-siku secara instan." },
+            { title: "Kalkulator Rata-Rata (Mean)", category: "Alat Bantu Hitung", tab: "alat", desc: "Hitung rata-rata nilai dari sekumpulan data angka." },
+            { title: "Diskriminan Fungsi Kuadrat", category: "Alat Bantu Hitung", tab: "alat", desc: "Hitung nilai D = b^2 - 4ac untuk persamaan kuadrat." }
+        ];
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            ['beranda', 'sltp', 'slta', 'kuis', 'alat', 'premium'].forEach(t => {
+                const btn = document.getElementById('nav-' + t);
+                if (btn && t !== 'premium') {
+                    if (t === tabId) {
+                        btn.className = "px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-hologram";
+                    } else {
+                        btn.className = "px-3.5 py-2 rounded-xl text-sm font-semibold transition hover:bg-amber-500/10 hover:text-amber-400 border border-transparent hover:border-amber-500/30 text-slate-300";
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        let currentUser = JSON.parse(localStorage.getItem('mathmaster_user')) || null;
+
+        function updateAuthUI() {
+            const container = document.getElementById('auth-nav-container');
+            if (currentUser) {
+                container.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="text-right hidden sm:block">
+                            <span class="block text-xs font-bold text-amber-300 font-mono">${currentUser.name}</span>
+                            <span class="block text-[10px] text-amber-400 font-mono">👑 SYAM SATHORIK VIP</span>
+                        </div>
+                        <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 border border-amber-500/30 text-amber-300 hover:bg-slate-700 transition" title="Keluar">
+                            Keluar
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-slate-950 shadow-hologram transition">
+                        Masuk Token
+                    </button>
+                `;
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function handleTokenLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value.trim();
+
+            if (usernameInput === "Syam83" && passwordInput === "Bandung83") {
+                currentUser = {
+                    name: "Syam83 (VIP)",
+                    username: "Syam83",
+                    isVip: true
+                };
+                localStorage.setItem('mathmaster_user', JSON.stringify(currentUser));
+                updateAuthUI();
+                closeAuthModal();
+                alert("Token Syam Sathorik Terverifikasi! Selamat datang, Syam83. Akses VIP aktif.");
+            } else {
+                alert("Token salah! Gunakan Nama Pengguna: Syam83 dan Kata Sandi: Bandung83.");
+            }
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('mathmaster_user');
+            updateAuthUI();
+            alert("Sesi VIP Syam Sathorik telah diakhiri.");
+        }
+
+        updateAuthUI();
+
+        function handleGlobalSearch(query) {
+            const container = document.getElementById('search-results-container');
+            const clearBtn = document.getElementById('clear-search-btn');
+            
+            if (!query.trim()) {
+                container.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.add('hidden');
+            const keyword = query.toLowerCase();
+            const filtered = searchDatabase.filter(item => 
+                item.title.toLowerCase().includes(keyword) || 
+                item.desc.toLowerCase().includes(keyword) ||
+                item.category.toLowerCase().includes(keyword)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 text-center text-slate-400 text-xs font-mono">
+                        <p class="font-semibold text-amber-400">Pencarian "${query}" tidak ditemukan.</p>
+                        <p class="mt-1">Coba kata kunci: <em>Aljabar, Trigonometri, Pythagoras</em>.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = filtered.map(item => `
+                    <div onclick="selectSearchResult('${item.tab}')" class="p-3.5 hover:bg-slate-800/80 cursor-pointer transition flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-sm text-slate-100">${item.title}</span>
+                                <span class="px-2 py-0.5 bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] font-mono rounded">${item.category}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">${item.desc}</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-amber-400"></i>
+                    </div>
+                `).join('');
+            }
+            container.classList.remove('hidden');
+        }
+
+        function clearSearch() {
+            document.getElementById('global-search').value = '';
+            document.getElementById('search-results-container').classList.add('hidden');
+            document.getElementById('clear-search-btn').classList.add('hidden');
+        }
+
+        function selectSearchResult(tab) {
+            switchTab(tab);
+            clearSearch();
+        }
+
+        function openDetailModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = `
+                <p>${text}</p>
+                <div class="p-4 bg-amber-500/10 rounded-2xl border border-amber-400/30 text-xs space-y-2 mt-3 font-mono">
+                    <p class="font-bold text-amber-300"><i class="fa-solid fa-shield-halved mr-1"></i> Syam Sathorik 4S Identity:</p>
+                    <p class="text-slate-300">${currentUser && currentUser.isVip ? 'Akses resmi VIP terverifikasi dengan token Anda.' : 'Login dengan token Syam83 untuk membuka materi dan pembahasan lengkap.'}</p>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // Quiz Logic
+        const quizData = [
+            {
+                badge: "Aljabar Dasar (4S)",
+                question: "Jika 3x + 5 = 20, berapa nilai dari x?",
+                options: ["3", "4", "5", "6"],
+                answer: 2
+            },
+            {
+                badge: "Geometri (4S)",
+                question: "Sebuah segitiga siku-siku memiliki sisi alas a = 6 cm dan tinggi b = 8 cm. Berapa panjang sisi miring c?",
+                options: ["9 cm", "10 cm", "12 cm", "14 cm"],
+                answer: 1
+            },
+            {
+                badge: "Fungsi Lanjut (4S)",
+                question: "Diketahui f(x) = 2x + 3 dan g(x) = x - 1. Berapa nilai dari (f ∘ g)(3)?",
+                options: ["5", "7", "9", "11"],
+                answer: 1
+            },
+            {
+                badge: "Trigonometri (4S)",
+                question: "Berapa nilai dari sin(30°)?",
+                options: ["0", "0.5", "0.866", "1"],
+                answer: 1
+            },
+            {
+                badge: "Kalkulus (4S)",
+                question: "Berapakah turunan pertama dari fungsi f(x) = 4x² + 5x - 2?",
+                options: ["8x + 5", "4x + 5", "8x² + 5", "2x + 5"],
+                answer: 0
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let userScore = 0;
+        let selectedOptionIndex = null;
+
+        function startQuiz() {
+            currentQuizIndex = 0;
+            userScore = 0;
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            selectedOptionIndex = null;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('quiz-feedback').innerText = '';
+
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-progress-text').innerText = `Soal ${currentQuizIndex + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-score-live').innerText = `Skor: ${userScore}`;
+            document.getElementById('quiz-badge').innerText = q.badge;
+            document.getElementById('quiz-question-title').innerText = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectOption(${idx})" id="opt-${idx}" class="w-full text-left p-4 rounded-2xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 text-sm font-medium transition flex items-center justify-between text-slate-200">
+                    <span>${opt}</span>
+                    <span class="w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-400 font-mono">${String.fromCharCode(65 + idx)}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectOption(idx) {
+            if (selectedOptionIndex !== null) return;
+            selectedOptionIndex = idx;
+            const q = quizData[currentQuizIndex];
+            
+            const options = document.querySelectorAll('#quiz-options button');
+            options.forEach((btn, i) => {
+                if (i === q.answer) {
+                    btn.classList.remove('bg-slate-950/80', 'border-slate-800');
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300');
+                } else if (i === idx) {
+                    btn.classList.remove('bg-slate-950/80', 'border-slate-800');
+                    btn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-300');
+                }
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            if (idx === q.answer) {
+                userScore += 20;
+                feedback.innerText = "Jawaban Benar! 🎉";
+                feedback.className = "text-xs font-bold text-emerald-400 font-mono";
+            } else {
+                feedback.innerText = "Jawaban Kurang Tepat.";
+                feedback.className = "text-xs font-bold text-rose-400 font-mono";
+            }
+
+            document.getElementById('quiz-score-live').innerText = `Skor: ${userScore}`;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score-display').innerText = `${userScore} / 100`;
+
+            let msg = "";
+            if (userScore === 100) msg = "Luar Biasa! Master Matematika Syam Sathorik sejati! 🏆";
+            else if (userScore >= 60) msg = "Bagus! Pertahankan kemampuan kalkulasi Anda. 👍";
+            else msg = "Tetap semangat! Ulangi materi SLTP dan SLTA 4S. 💪";
+
+            document.getElementById('result-message').innerText = msg;
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        function switchCalc(type) {
+            ['pythagoras', 'statistika', 'kuadrat'].forEach(t => {
+                document.getElementById('calc-' + t).classList.add('hidden');
+                const btn = document.getElementById('btn-calc-' + t);
+                btn.className = "px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 transition";
+            });
+            document.getElementById('calc-' + type).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-calc-' + type);
+            activeBtn.className = "px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shadow-hologram transition";
+        }
+
+        function calculatePythagoras() {
+            const a = parseFloat(document.getElementById('pyth-a').value);
+            const b = parseFloat(document.getElementById('pyth-b').value);
+            const res = document.getElementById('pyth-result');
+
+            if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+                res.innerText = "Mohon masukkan angka sisi a dan b yang valid (> 0).";
+                res.classList.remove('hidden');
+                return;
+            }
+
+            const c = Math.sqrt((a * a) + (b * b));
+            res.innerText = `Hasil 4S: Sisi miring (c) = √(${a}² + ${b}²) = ${c.toFixed(2)} cm`;
+            res.classList.remove('hidden');
+        }
+
+        function calculateMean() {
+            const raw = document.getElementById('stat-data').value;
+            const res = document.getElementById('stat-result');
+            
+            if (!raw.trim()) {
+                res.innerText = "Mohon masukkan data angka terlebih dahulu.";
+                res.classList.remove('hidden');
+                return;
+            }
+
+            const arr = raw.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+            if (arr.length === 0) {
+                res.innerText = "Format data tidak valid. Gunakan pemisah koma (contoh: 70, 80, 90).";
+                res.classList.remove('hidden');
+                return;
+            }
+
+            const sum = arr.reduce((acc, val) => acc + val, 0);
+            const mean = sum / arr.length;
+            res.innerText = `Hasil 4S: Jumlah = ${sum}, N = ${arr.length}, Mean = ${mean.toFixed(2)}`;
+            res.classList.remove('hidden');
+        }
+
+        function calculateDiscriminant() {
+            const a = parseFloat(document.getElementById('quad-a').value);
+            const b = parseFloat(document.getElementById('quad-b').value);
+            const c = parseFloat(document.getElementById('quad-c').png ? 0 : parseFloat(document.getElementById('quad-c').value));
+            const res = document.getElementById('quad-result');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                res.innerText = "Mohon masukkan nilai a, b, dan c dengan lengkap.";
+                res.classList.remove('hidden');
+                return;
+            }
+
+            const D = (b * b) - (4 * a * c);
+            let jenis = "";
+            if (D > 0) jenis = "D > 0 (Real Berbeda)";
+            else if (D === 0) jenis = "D = 0 (Real Kembar)";
+            else jenis = "D < 0 (Imajiner)";
+
+            res.innerText = `Hasil 4S: D = ${D}. Kategori: ${jenis}`;
+            res.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
