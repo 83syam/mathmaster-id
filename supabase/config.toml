@@ -1,1 +1,4 @@
 project_id = "ypdtvhbyzcjevlhhemjr"
+
+[functions.mm-auth-siswa]
+verify_jwt = false
