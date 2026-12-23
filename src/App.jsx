@@ -6,6 +6,7 @@ const modules = [
   ['practice','Latihan'],['calculator','Kalkulator'],['notes','Catatan Saya'],
   ['progress','Progres Belajar'],['attalla','Attalla'],['settings','Pengaturan']
 ]
+const palettes = [{id:'emerald',name:'Hijau Emas',main:'#103b31',accent:'#d8b86a'},{id:'ocean',name:'Biru Laut',main:'#173b66',accent:'#62b7d8'},{id:'violet',name:'Ungu',main:'#49356f',accent:'#c3a5f2'},{id:'teal',name:'Teal',main:'#075b5b',accent:'#73d6c2'},{id:'rose',name:'Merah Muda',main:'#713c55',accent:'#f0a6bd'}]
 const lessons = [
   {title:'Bilangan dan Operasinya',grade:'VII',topic:'Bilangan bulat, pecahan, dan operasi hitung'},
   {title:'Aljabar',grade:'VII',topic:'Variabel dan bentuk aljabar'},
@@ -31,6 +32,7 @@ export default function App(){
   const [page,setPage]=useState('home'),[query,setQuery]=useState('')
   const [note,setNote]=useState(localStorage.getItem('mmid_note')||'')
   const [theme,setTheme]=useState(localStorage.getItem('mmid_theme')||'light')
+  const [palette,setPalette]=useState(localStorage.getItem('mmid_palette')||'emerald')
   const [calc,setCalc]=useState(''),[result,setResult]=useState('')
   const [saved,setSaved]=useState(()=>JSON.parse(localStorage.getItem('mmid_saved')||'[]'))
   const [attalla,setAttalla]=useState('')
@@ -67,7 +69,7 @@ export default function App(){
     try{const expr=calc.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');const n=Function('"use strict";return ('+expr+')')();setResult(Number.isFinite(n)?String(n):'Perhitungan tidak valid.')}catch{setResult('Periksa kembali perhitungan.')}
   }
   const title=modules.find(x=>x[0]===page)?.[1]||'Beranda'
-  return <div className={'app '+theme}>
+  return <div className={'app '+theme+' theme-'+palette}>
     <aside className="sidebar"><div className="brand"><div className="brand-mark">4S</div><div><b>MathMaster ID</b><small>SYAM SATHORIK</small></div></div><div className="nav-label">MENU BELAJAR</div>
       {modules.map(([key,label])=><button key={key} className={'nav-item '+(page===key?'active':'')} onClick={()=>setPage(key)}>{label}</button>)}
       <div className="sidebar-foot"><span className="status-dot"/> {student?'Sesi terverifikasi':'Belum login'}</div>
@@ -83,7 +85,7 @@ export default function App(){
       {page==='notes'&&<><div className="page-intro"><h1>Catatan saya</h1><p>Catatan tersimpan di perangkat ini.</p></div><textarea className="notes-area" value={note} onChange={e=>{setNote(e.target.value);localStorage.setItem('mmid_note',e.target.value)}}/></>}
       {page==='progress'&&<div className="notice">Progres belajar akan ditampilkan setelah modul aktivitas dan sinkronisasi selesai.</div>}
       {page==='attalla'&&<><div className="attalla-card"><div className="robot">A<span>✦</span></div><div className="chat-bubble">Halo {student.nama}! Aku Attalla. Ada konsep matematika yang ingin kamu pelajari?</div></div><div className="chat-compose"><input value={attalla} onChange={e=>setAttalla(e.target.value)} placeholder="Tulis pertanyaan..."/><button className="primary" onClick={()=>setMessage('Attalla AI belum diaktifkan. Tidak ada API berbayar yang digunakan.')}>Kirim</button></div>{message&&<div className="notice">{message}</div>}</>}
-      {page==='settings'&&<><div className="settings-card"><div><b>Profil siswa</b><small>{student.nama} · Kelas {student.kelas} · ID {student.id_siswa}</small></div><button className="secondary" onClick={logout}>Keluar</button></div><div className="settings-card"><div><b>Materi favorit</b><small>{saved.length} materi</small></div></div><div className="notice">Maksimal dua perangkat aktif. Lisensi offline berlaku paling lama tujuh hari sejak verifikasi server.</div></>}
+      {page==='settings'&&<><div className="settings-card"><div><b>Warna tampilan</b><small>Pilih warna ruang belajar. Pilihan tersimpan di perangkat ini.</small><div className="palette-options">{palettes.map(p=><button type="button" key={p.id} className={'palette-choice '+(palette===p.id?'selected':'')} onClick={()=>{setPalette(p.id);localStorage.setItem('mmid_palette',p.id)}}><span style={{background:p.main}}/><span style={{background:p.accent}}/>{p.name}</button>)}</div></div></div><div className="settings-card"><div><b>Profil siswa</b><small>{student.nama} · Kelas {student.kelas} · ID {student.id_siswa}</small></div><button className="secondary" onClick={logout}>Keluar</button></div><div className="settings-card"><div><b>Materi favorit</b><small>{saved.length} materi</small></div></div><div className="notice">Maksimal dua perangkat aktif. Lisensi offline berlaku paling lama tujuh hari sejak verifikasi server.</div></>}
     </section>}
     <footer className="footer">© SYAM SATHORIK 4S · MathMaster ID <span>{isSupabaseConfigured?'Supabase':'Perlu konfigurasi Supabase'}</span></footer></main></div>
 }
