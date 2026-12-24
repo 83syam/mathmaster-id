@@ -93,3 +93,13 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Materi sumber tetap DRAF. Audit internal bukan pengganti review kurikulum, pemeriksaan independen, uji guru/siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; belum ada bukti integrasi bab ke aplikasi atau uji build/perangkat dari pekerjaan ini.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit PLSV/PtLSV kelas VII)
+- Hitung ulang internal 4 soal diagnostik, contoh utama, dan 17 soal latihan pada `materi/kelas-vii/persamaan-pertidaksamaan-linear-satu-variabel.md`.
+- Seluruh 4 kunci diagnostik dan 17 kunci latihan konsisten. Contoh PLSV, PtLSV, identitas/kontradiksi, model umur, dan batas anggaran juga dihitung ulang.
+- Dicatat perbaikan editorial untuk review: nyatakan domain bilangan bulat nonnegatif pada soal jumlah permainan dan pertegas domain bilangan real pada pertidaksamaan umum.
+- Catatan audit tersimpan di `docs/audit-awal-matematika-kelas-vii-plsv-ptlsv.md` dan dibaca kembali.
+- Status materi tetap DRAF. Review independen, CP, editorial/pedagogi, uji guru/siswa, dan persetujuan Owner belum tercatat.
+- Progres keseluruhan tetap **35%**; audit hitungan belum membuktikan integrasi aplikasi atau uji build/perangkat.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
