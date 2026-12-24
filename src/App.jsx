@@ -13,6 +13,18 @@ const lessons = [
   {title:'Persamaan Linear',grade:'VIII',topic:'Persamaan dan penerapannya'},
   {title:'Fungsi dan Grafik',grade:'X',topic:'Relasi, fungsi, domain, dan grafik'}
 ]
+function readSaved(){try{const value=JSON.parse(localStorage.getItem('mmid_saved')||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch{return []}}
+function readProgress(){try{const value=JSON.parse(localStorage.getItem('mmid_progress')||'{"answered":0,"correct":0}');return {answered:Math.max(0,Number(value.answered)||0),correct:Math.max(0,Number(value.correct)||0)}}catch{return {answered:0,correct:0}}}
+function evaluateMath(expression){
+  const tokens=expression.match(/\d+(?:\.\d+)?|[()+*/%\-]/g)||[]
+  if(tokens.join('')!==expression.replace(/\s+/g,''))throw new Error('Karakter tidak diizinkan')
+  let i=0
+  const primary=()=>{const t=tokens[i++];if(t==='('){const v=add();if(tokens[i++]!==')')throw new Error('Kurung belum lengkap');return v}if(t==='-')return -primary();if(t==='+')return primary();if(t===undefined||!/^\d/.test(t))throw new Error('Angka tidak valid');return Number(t)}
+  const term=()=>{let v=primary();while(tokens[i]==='*'||tokens[i]==='/'||tokens[i]==='%'){const op=tokens[i++],b=primary();if((op==='/'||op==='%')&&b===0)throw new Error('Tidak boleh dibagi nol');v=op==='*'?v*b:op==='/'?v/b:v%b}return v}
+  const add=()=>{let v=term();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],b=term();v=op==='+'?v+b:v-b}return v}
+  if(!tokens.length)throw new Error('Masukkan perhitungan')
+  const value=add();if(i!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid');return value
+}
 function deviceId(){
   let id=localStorage.getItem('mmid_device_id')
   if(!id){id=crypto.randomUUID();localStorage.setItem('mmid_device_id',id)}
@@ -34,7 +46,9 @@ export default function App(){
   const [theme,setTheme]=useState(localStorage.getItem('mmid_theme')||'light')
   const [palette,setPalette]=useState(localStorage.getItem('mmid_palette')||'emerald')
   const [calc,setCalc]=useState(''),[result,setResult]=useState('')
-  const [saved,setSaved]=useState(()=>JSON.parse(localStorage.getItem('mmid_saved')||'[]'))
+  const [saved,setSaved]=useState(readSaved)
+  const [progress,setProgress]=useState(readProgress)
+  const [practiceChoice,setPracticeChoice]=useState('')
   const [attalla,setAttalla]=useState('')
   useEffect(()=>{let active=true;(async()=>{
     try{
@@ -65,9 +79,16 @@ export default function App(){
   }
   const filtered=useMemo(()=>lessons.filter(x=>(x.title+' '+x.topic+' '+x.grade).toLowerCase().includes(query.toLowerCase())),[query])
   function calcNow(){
-    if(!/^[0-9+*/().%\s-]+$/.test(calc)){setResult('Gunakan angka dan operator dasar.');return}
-    try{const expr=calc.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');const n=Function('"use strict";return ('+expr+')')();setResult(Number.isFinite(n)?String(n):'Perhitungan tidak valid.')}catch{setResult('Periksa kembali perhitungan.')}
+    try{setResult(String(evaluateMath(calc)))}catch(e){setResult(e.message||'Periksa kembali perhitungan.')}
   }
+  function answerPractice(value){
+    setPracticeChoice(value)
+    const correct=value==='3'
+    const next={answered:progress.answered+1,correct:progress.correct+(correct?1:0)}
+    setProgress(next);localStorage.setItem('mmid_progress',JSON.stringify(next))
+    setMessage(correct?'Benar! Bagus, pertahankan.':'Belum tepat. Coba pahami kembali persamaan 3x + 2 = 11.')
+  }
+
   const title=modules.find(x=>x[0]===page)?.[1]||'Beranda'
   return <div className={'app '+theme+' theme-'+palette}>
     <aside className="sidebar"><div className="brand"><div className="brand-mark">4S</div><div><b>MathMaster ID</b><small>SYAM SATHORIK</small></div></div><div className="nav-label">MENU BELAJAR</div>
@@ -78,12 +99,12 @@ export default function App(){
     {!ready?<section className="welcome-layout"><div className="welcome-copy"><h1>Menyiapkan ruang belajar...</h1><p>Memeriksa sesi dan lisensi siswa.</p></div></section>:!student?<section className="welcome-layout"><div className="welcome-copy"><div className="welcome-brandline"><span className="welcome-symbol">∑</span><span><b>MATHMASTER ID</b><small>SYAM SATHORIK · 4S LEARNING</small></span></div><span className="eyebrow">BELAJAR MATEMATIKA JADI LEBIH MUDAH</span><h1>Pahami konsep.<br/><em>Taklukkan tantangan.</em></h1><p>Ruang belajar interaktif kelas VII–XII. Jelajahi materi visual, tantangan harian, latihan bertahap, dan pendamping belajar Attalla.</p><div className="welcome-pills"><span>✦ Materi visual</span><span>◎ Latihan adaptif</span><span>♧ Progres belajar</span></div><div className="welcome-equation"><span>2x + 5 = 17</span><b>x = 6</b><small>Matematika jadi lebih menyenangkan.</small></div></div>
       <form className="login-card" onSubmit={login}><div className="card-kicker">LOGIN SISWA</div><h2>Masuk belajar</h2><p className="muted">Gunakan ID siswa dan PIN yang telah didaftarkan.</p><label>ID siswa<input autoComplete="username" value={id} onChange={e=>setId(e.target.value)} required/></label><label>PIN siswa<input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} required/></label><button className="primary full" disabled={!isSupabaseConfigured}>Masuk ke MathMaster ID →</button>{message&&<div className="form-message">{message}</div>}<small className="tiny">Validasi akun, PIN, lisensi, dan perangkat dilakukan server.</small></form></section>:<section className="content">
       {page==='home'&&<><div className="hero-card"><div><span className="eyebrow pale">✦ RUANG BELAJAR PRIBADI</span><h1>Halo, {student.nama}!</h1><p>Setiap langkah kecil membawamu lebih dekat pada penguasaan matematika.</p><button className="hero-button" onClick={()=>setPage('curriculum')}>Mulai petualangan →</button><div className="hero-meta"><span>TINGKAT KELAS {student.kelas}</span><span>•</span><span>4S LEARNING JOURNEY</span></div></div><div className="hero-orbit"><div className="orbit-ring"/><div className="math-orb">∑<small>4S</small></div></div></div><div className="student-stats"><article><span>◷</span><small>Target hari ini</small><b>15 menit</b></article><article><span>✧</span><small>Materi tersedia</small><b>Siap dijelajahi</b></article><article><span>◎</span><small>Perjalanan belajar</small><b>Terus bertumbuh</b></article></div><div className="section-head"><h2>Jelajahi ruang belajarmu</h2><p>Pilih aktivitas yang ingin kamu mulai.</p></div><div className="quick-grid">{modules.slice(1,5).map(m=><button className="quick-card" key={m[0]} onClick={()=>setPage(m[0])}><span className="quick-icon">{({curriculum:"▤",visual:"◈",practice:"✎",calculator:"＋",notes:"▧",progress:"↗",attalla:"✦",settings:"⚙"})[m[0]]||"✧"}</span><b>{m[1]}</b><small>Jelajahi sekarang <span>→</span></small></button>)}</div></>}
-      {page==='curriculum'&&<><div className="page-intro"><h1>Kurikulum contoh</h1><p>Materi berikut masih contoh antarmuka, belum kurikulum resmi.</p></div><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi..."/><div className="lesson-grid">{filtered.filter(x=>x.grade===student.kelas).map(x=><article className="lesson-card" key={x.title}><h3>{x.title}</h3><p>{x.topic}</p></article>)}</div></>}
+      {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Pratinjau materi pembelajaran. Kurikulum resmi akan diterbitkan setelah pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi..."/><div className="lesson-grid">{filtered.filter(x=>x.grade===student.kelas).map(x=><article className="lesson-card" key={x.title}><span className="tag">KELAS {x.grade} · PRATINJAU</span><h3>{x.title}</h3><p>{x.topic}</p><button className="secondary" onClick={()=>{const next=saved.includes(x.title)?saved.filter(y=>y!==x.title):[...saved,x.title];setSaved(next);localStorage.setItem('mmid_saved',JSON.stringify(next))}}>{saved.includes(x.title)?'★ Tersimpan':'☆ Simpan materi'}</button></article>)}{filtered.filter(x=>x.grade===student.kelas).length===0&&<div className="notice">Materi untuk kelas {student.kelas} sedang disiapkan dan belum diterbitkan. Silakan kembali nanti.</div>}</div></>}
       {page==='visual'&&<div className="visual-card"><div><span className="tag">VISUAL BELAJAR</span><h3>Garis bilangan</h3><p>Bilangan yang berada lebih ke kanan memiliki nilai lebih besar.</p></div></div>}
-      {page==='practice'&&<div className="practice-card"><span className="tag">CONTOH LATIHAN</span><h3>Jika 3x + 2 = 11, berapakah x?</h3>{['2','3','4','5'].map(v=><button key={v} onClick={()=>setMessage(v==='3'?'Benar!':'Coba lagi.')}>{v}</button>)}{message&&<p>{message}</p>}</div>}
+      {page==='practice'&&<div className="practice-card"><span className="tag">LATIHAN PEMANASAN · PRATINJAU</span><h3>Jika 3x + 2 = 11, berapakah x?</h3><p>Pilih jawaban yang menurutmu benar.</p>{['2','3','4','5'].map(v=><button key={v} className={practiceChoice===v?'selected':''} onClick={()=>answerPractice(v)}>{v}</button>)}{message&&<p role="status">{message}</p>}<small>Latihan ini masih contoh dan progres disimpan pada perangkat ini.</small></div>}
       {page==='calculator'&&<div className="calculator"><input value={calc} onChange={e=>setCalc(e.target.value)} placeholder="Contoh: (12 + 8) / 4"/><button className="primary" onClick={calcNow}>Hitung</button><div className="calc-result">{result}</div></div>}
       {page==='notes'&&<><div className="page-intro"><h1>Catatan saya</h1><p>Catatan tersimpan di perangkat ini.</p></div><textarea className="notes-area" value={note} onChange={e=>{setNote(e.target.value);localStorage.setItem('mmid_note',e.target.value)}}/></>}
-      {page==='progress'&&<div className="notice">Progres belajar akan ditampilkan setelah modul aktivitas dan sinkronisasi selesai.</div>}
+      {page==='progress'&&<><div className="page-intro"><h1>Progres belajarku</h1><p>Ringkasan aktivitas latihan pada perangkat ini.</p></div><div className="student-stats"><article><span>✎</span><small>Soal dijawab</small><b>{progress.answered}</b></article><article><span>✓</span><small>Jawaban benar</small><b>{progress.correct}</b></article><article><span>◎</span><small>Akurasi latihan</small><b>{progress.answered?Math.round(progress.correct/progress.answered*100):0}%</b></article></div><div className="notice">Data ini tersimpan lokal di perangkat ini. Sinkronisasi progres ke akun siswa belum diaktifkan.</div></>}
       {page==='attalla'&&<><div className="attalla-card"><div className="robot">A<span>✦</span></div><div className="chat-bubble">Halo {student.nama}! Aku Attalla. Ada konsep matematika yang ingin kamu pelajari?</div></div><div className="chat-compose"><input value={attalla} onChange={e=>setAttalla(e.target.value)} placeholder="Tulis pertanyaan..."/><button className="primary" onClick={()=>setMessage('Attalla AI belum diaktifkan. Tidak ada API berbayar yang digunakan.')}>Kirim</button></div>{message&&<div className="notice">{message}</div>}</>}
       {page==='settings'&&<><div className="settings-card"><div><b>Warna tampilan</b><small>Pilih warna ruang belajar. Pilihan tersimpan di perangkat ini.</small><div className="palette-options">{palettes.map(p=><button type="button" key={p.id} className={'palette-choice '+(palette===p.id?'selected':'')} onClick={()=>{setPalette(p.id);localStorage.setItem('mmid_palette',p.id)}}><span style={{background:p.main}}/><span style={{background:p.accent}}/>{p.name}</button>)}</div></div></div><div className="settings-card"><div><b>Profil siswa</b><small>{student.nama} · Kelas {student.kelas} · ID {student.id_siswa}</small></div><button className="secondary" onClick={logout}>Keluar</button></div><div className="settings-card"><div><b>Materi favorit</b><small>{saved.length} materi</small></div></div><div className="notice">Maksimal dua perangkat aktif. Lisensi offline berlaku paling lama tujuh hari sejak verifikasi server.</div></>}
     </section>}
