@@ -165,6 +165,64 @@ Deno.serve(async (req: Request) => {
       })
     }
 
+    if (action === 'lessons' || action === 'save_progress') {
+      const { data: device, error: deviceError } = await db
+        .from('mm_perangkat')
+        .select('id, siswa_id')
+        .eq('auth_user_id', user.id)
+        .eq('device_id', deviceId)
+        .is('revoked_at', null)
+        .maybeSingle()
+      if (deviceError) return reply({ error: 'Gagal memeriksa perangkat' }, 500)
+      if (!device) return reply({ error: 'Sesi perangkat tidak aktif' }, 401)
+
+      const { data: siswa, error: siswaError } = await db
+        .from('mm_siswa')
+        .select('id, kelas, status')
+        .eq('id', device.siswa_id)
+        .maybeSingle()
+      if (siswaError) return reply({ error: 'Gagal memeriksa akun siswa' }, 500)
+      if (!siswa || siswa.status !== 'aktif') return reply({ error: 'Akun siswa tidak aktif' }, 403)
+
+      const license = await getActiveLicense(siswa.id)
+      if (!license) return reply({ error: 'Lisensi tidak aktif atau kedaluwarsa' }, 403)
+      const offline = await refreshOnlineLicense(license.id)
+
+      if (action === 'lessons') {
+        const { data: lessons, error: lessonError } = await db
+          .from('mm_materi')
+          .select('id, slug, judul, kelas, mata_pelajaran, bab, deskripsi, versi_terbit, mm_versi_materi!inner(id, nomor_versi, konten, tujuan_pembelajaran)')
+          .eq('kelas', siswa.kelas)
+          .eq('status', 'diterbitkan')
+          .eq('mm_versi_materi.status', 'diterbitkan')
+          .order('judul', { ascending: true })
+        if (lessonError) return reply({ error: 'Gagal mengambil materi terbit' }, 500)
+        return reply({ success: true, lessons: lessons || [], lisensi: { berlaku_sampai: license.berlaku_sampai, ...offline } })
+      }
+
+      const activity = body.aktivitas
+      const allowedActivities = ['materi_dibuka', 'materi_selesai', 'latihan_dimulai', 'latihan_selesai', 'video_ditonton']
+      if (typeof activity !== 'string' || !allowedActivities.includes(activity)) {
+        return reply({ error: 'Jenis aktivitas tidak valid' }, 400)
+      }
+      const progress = typeof body.progres === 'number' && Number.isFinite(body.progres)
+        ? Math.min(100, Math.max(0, body.progres))
+        : 0
+      const duration = typeof body.durasi_detik === 'number' && Number.isInteger(body.durasi_detik)
+        ? Math.min(86400, Math.max(0, body.durasi_detik))
+        : 0
+      const materiId = typeof body.materi_id === 'string' && validUuid(body.materi_id) ? body.materi_id : null
+      const { error: insertError } = await db.from('mm_riwayat_belajar').insert({
+        siswa_id: siswa.id,
+        materi_id: materiId,
+        aktivitas: activity,
+        progres: progress,
+        durasi_detik: duration
+      })
+      if (insertError) return reply({ error: 'Gagal menyimpan riwayat belajar' }, 500)
+      return reply({ success: true, message: 'Progres tersimpan' })
+    }
+
     if (action !== 'login') return reply({ error: 'Aksi tidak dikenal' }, 400)
 
     const idSiswa = typeof body.id_siswa === 'string' ? body.id_siswa.trim().toLowerCase() : ''
