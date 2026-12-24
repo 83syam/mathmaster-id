@@ -66,3 +66,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Draf diberi status **DRAFT** dan tidak dipublikasikan ke katalog siswa.
 - Progres keseluruhan **tetap 35%**; tidak dinaikkan karena satu draf baru belum melewati editor kurikulum, pemeriksa matematika independen, persetujuan Owner, integrasi aplikasi, dan uji perangkat.
 - Build aplikasi, alur login, dan deployment tidak diuji dalam sesi ini. Tidak ada perubahan pada Supabase, konfigurasi deployment, atau proyek SATHORIK/Warung.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026
+- Menambahkan draf unit pilot kelas VII **Pecahan dan Operasinya** pada `docs/draf-materi-pilot-kelas-vii-pecahan.md`.
+- Cakupan: makna pecahan, pecahan senilai, perbandingan, operasi empat hitung, desimal/persen, konteks, miskonsepsi, latihan diagnostik, latihan penerapan, penalaran, kunci, dan pembahasan.
+- Audit aritmetika awal dilakukan pada contoh dan kunci latihan. Satu konteks penalaran pembagian pecahan secara eksplisit membedakan hasil bagi matematis (8/3) dari banyak potongan utuh (2 potong dengan sisa 1/6 m).
+- Status unit tetap **DRAFT**; belum dinyatakan lulus pemeriksaan kurikulum, editorial, atau matematika independen, dan belum disetujui Owner.
+- Progres keseluruhan tetap **35%**. Penambahan dokumen belum membuktikan integrasi aplikasi, uji build, atau kelulusan kendali mutu.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar atau langganan yang digunakan.
