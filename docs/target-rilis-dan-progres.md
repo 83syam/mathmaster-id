@@ -1,0 +1,59 @@
+# Target Rilis dan Papan Progres MathMaster ID
+**Tanggal pemeriksaan:** 24 Desember 2026  
+**Repositori:** 83syam/mathmaster-id  
+**Status:** Rencana kerja aktif; persentase adalah estimasi kemajuan produk, bukan hasil audit kelulusan.
+
+## Target
+- **Rilis uji terbatas (pilot): 7–14 Januari 2027.**
+- **Cadangan penyelesaian: sampai 21 Januari 2027** bila pengujian perangkat, lisensi, atau kualitas materi menemukan masalah.
+- Target ini bukan janji bahwa seluruh materi VII–XII sudah lengkap pada tanggal pilot. Pilot hanya boleh memuat materi yang sudah lolos pemeriksaan dan disetujui Owner.
+
+## Ringkasan progres
+Estimasi kemajuan produk saat pemeriksaan: **35%**.
+
+| Area | Kondisi yang ditemukan | Status |
+|---|---|---|
+| Repository dan build | React 19 + Vite 7; workflow GitHub Pages khusus tersedia | Dasar tersedia |
+| Halaman siswa | Login, navigasi, beberapa halaman awal, kalkulator lokal, catatan lokal | Prototipe |
+| Backend siswa | Edge Function mm-auth-siswa aktif, versi 4, verify_jwt aktif | Tersedia; perlu uji alur nyata |
+| Owner/admin | Tabel MathMaster tersedia menurut pemeriksaan sebelumnya; akun Owner Pusat83 belum disiapkan | Belum selesai |
+| Konten kurikulum | 39 berkas bab draf pada kelas VII–XII | Draf, belum berarti tervalidasi |
+| Latihan | Ada contoh pemanasan di antarmuka; bank soal lengkap dan pembahasan belum terintegrasi | Belum selesai |
+| Offline | Penyimpanan catatan/progres lokal sebagian; cache materi dan sinkronisasi belum terbukti | Belum selesai |
+| QA dan rilis | Build pernah berhasil; pengujian menyeluruh di perangkat dan deployment terkini belum selesai | Belum selesai |
+
+## Inventaris draf materi
+Jumlah berkas bab (tidak termasuk README):
+- Kelas VII: 10
+- Kelas VIII: 5
+- Kelas IX: 6
+- Kelas X: 5
+- Kelas XI: 7
+- Kelas XII: 6
+- **Total: 39 berkas bab draf.**
+
+Audit cakupan CP sudah tersedia di `docs/audit-cakupan-cp-matematika-vii-xii.md`. Audit tersebut adalah audit meja awal, bukan sertifikat kesesuaian kurikulum atau verifikasi matematika.
+
+## Pekerjaan yang harus diselesaikan untuk pilot
+1. **Konten:** tetapkan paket bab pilot per kelas; setiap bab harus melalui Penulis → Editor kurikulum → Pemeriksa matematika → Persetujuan Owner → Publikasi. Jangan tampilkan draf sebagai materi resmi.
+2. **Penyajian materi:** pastikan aplikasi dapat membaca dan menampilkan konten bab beserta rumus, contoh, latihan, kunci, dan pembahasan. Berkas Markdown di GitHub belum otomatis menjadi materi yang tersedia di aplikasi.
+3. **Owner:** sediakan akses Owner MathMaster ID tersendiri dengan username `Pusat83`; jangan memakai akun admin lama aplikasi Warung.
+4. **Siswa dan lisensi:** siapkan alur penerbitan kode akses unik siswa, lisensi, login, dan pengujian tanpa membuat histori aktivitas yang tidak diperlukan di Supabase.
+5. **Latihan dan progres:** utamakan latihan yang benar, pembahasan bertahap, penyimpanan lokal, serta sinkronisasi hanya untuk progres yang memang diperlukan.
+6. **Offline:** uji pembukaan materi yang sudah diunduh dan latihan dasar tanpa koneksi; validasi ulang lisensi setiap 7 hari sesuai keputusan proyek.
+7. **QA:** uji build, tautan GitHub Pages, login, pemuatan materi, tampilan ponsel, jawaban soal, pemulihan koneksi, dan logout.
+
+## Prioritas kurikulum
+- Fase D (VII–IX): lengkapi dan audit bilangan real/notasi ilmiah/estimasi, geometri dan bangun ruang, perubahan skala, data, serta peluang.
+- Fase E (X): audit domain eksponen, grafik pertidaksamaan, fungsi kuadrat, trigonometri, dan literasi data.
+- Fase F reguler (XI–XII): pastikan fungsi, bunga/anuitas, lingkaran, asosiasi data, dan peluang sesuai jalur Matematika reguler.
+- Fase F Tingkat Lanjut: pisahkan jelas sebagai jalur pilihan; jangan mewajibkan polinomial, matriks lanjutan, trigonometri lanjut, vektor, distribusi, atau kalkulus kepada semua siswa.
+
+## Batasan biaya dan data
+- Gunakan GitHub Pages/GitHub Actions dan paket Supabase yang sudah tersedia; tidak boleh ada layanan berbayar, langganan, atau upgrade tanpa persetujuan eksplisit.
+- Jangan mengubah atau menghapus data SATHORIK/Warung.
+- Jangan menambah histori aktivitas siswa atau penyimpanan Supabase yang tidak diperlukan. Simpan materi dan versi konten di GitHub; simpan progres lokal terlebih dahulu dan sinkronkan hanya bila diperlukan.
+- Jangan menambah lapisan keamanan yang tidak sebanding dengan kebutuhan aplikasi.
+
+## Aturan pembaruan progres
+Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya setelah file dibuat. Catat hasil uji yang dapat diulang dan daftar masalah yang masih terbuka. Rilis pilot hanya dinyatakan siap setelah semua gerbang kritis di atas lulus.
