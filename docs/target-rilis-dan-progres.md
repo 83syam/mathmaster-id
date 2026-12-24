@@ -122,3 +122,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Materi sumber tidak diubah dan tetap DRAF. Pemeriksaan independen, validasi CP/ATP, review bahasa/pedagogi, uji guru/siswa, dan persetujuan Owner belum dilakukan.
 - Progres keseluruhan tetap **35%**; audit kunci tidak membuktikan integrasi materi atau pengujian aplikasi.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit bilangan real kelas IX)
+- Membuat catatan audit hitung ulang internal untuk `materi/kelas-ix/bilangan-real-notasi-ilmiah-dan-estimasi.md` pada `docs/audit-awal-matematika-kelas-ix-bilangan-real-notasi-ilmiah-estimasi.md`.
+- Hitung ulang 15 latihan: seluruh kunci numerik konsisten; contoh notasi ilmiah, akar, estimasi, diskon, bunga tunggal, dan konversi satuan juga diperiksa.
+- Dicatat perbaikan editorial: definisi bilangan asli, domain pangkat negatif, pengecualian nol dalam notasi ilmiah, kejelasan frasa “perhitungan panjang”, dan asumsi bunga tunggal.
+- Materi sumber tetap DRAF; audit internal bukan pemeriksaan independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build terbaru, uji perangkat, atau kesiapan pilot.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
