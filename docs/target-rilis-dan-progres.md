@@ -57,3 +57,12 @@ Audit cakupan CP sudah tersedia di `docs/audit-cakupan-cp-matematika-vii-xii.md`
 
 ## Aturan pembaruan progres
 Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya setelah file dibuat. Catat hasil uji yang dapat diulang dan daftar masalah yang masih terbuka. Rilis pilot hanya dinyatakan siap setelah semua gerbang kritis di atas lulus.
+
+
+## Catatan pekerjaan — 24 Desember 2026 (sesi dimulai sekarang)
+- Menambahkan draf unit pilot kelas VII: **Bilangan Bulat dan Operasinya** di `docs/draf-materi-pilot-kelas-vii-bilangan-bulat.md`.
+- Draf mencakup tujuan belajar, prasyarat, konsep, garis bilangan, nilai mutlak, operasi, contoh kontekstual, miskonsepsi, latihan diagnostik, latihan penerapan, penalaran, kunci, dan pembahasan.
+- Pemeriksaan aritmetika awal pada 13 hasil latihan/klaim perbandingan dilakukan terpisah; hasilnya konsisten dengan kunci yang ditulis. Ini belum menggantikan pemeriksaan matematika independen dan review kurikulum.
+- Draf diberi status **DRAFT** dan tidak dipublikasikan ke katalog siswa.
+- Progres keseluruhan **tetap 35%**; tidak dinaikkan karena satu draf baru belum melewati editor kurikulum, pemeriksa matematika independen, persetujuan Owner, integrasi aplikasi, dan uji perangkat.
+- Build aplikasi, alur login, dan deployment tidak diuji dalam sesi ini. Tidak ada perubahan pada Supabase, konfigurasi deployment, atau proyek SATHORIK/Warung.
