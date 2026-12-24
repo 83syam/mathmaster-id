@@ -82,6 +82,7 @@ export default function App(){
     try{setResult(String(evaluateMath(calc)))}catch(e){setResult(e.message||'Periksa kembali perhitungan.')}
   }
   function answerPractice(value){
+    if(practiceChoice) return
     setPracticeChoice(value)
     const correct=value==='3'
     const next={answered:progress.answered+1,correct:progress.correct+(correct?1:0)}
