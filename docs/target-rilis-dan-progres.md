@@ -103,3 +103,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Status materi tetap DRAF. Review independen, CP, editorial/pedagogi, uji guru/siswa, dan persetujuan Owner belum tercatat.
 - Progres keseluruhan tetap **35%**; audit hitungan belum membuktikan integrasi aplikasi atau uji build/perangkat.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit geometri, peluang, pengukuran, dan data kelas VII)
+- Menambahkan audit hitung ulang internal untuk lima materi: bangun datar; garis dan sudut; peluang dasar; pengukuran, satuan, dan skala; penyajian dan analisis data.
+- Hasil hitung numerik pada contoh/kunci yang dicantumkan konsisten dengan perhitungan ulang. Audit juga mencatat asumsi dan bagian kualitatif yang memerlukan review diagram, bahasa, dan pedagogi.
+- Catatan audit disimpan di `docs/audit-awal-matematika-kelas-vii-geometri-peluang-pengukuran-data.md` dan dibaca kembali.
+- Materi sumber tidak diubah dan tetap DRAF. Belum ada pemeriksaan independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi materi ke aplikasi, build, atau uji perangkat.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
