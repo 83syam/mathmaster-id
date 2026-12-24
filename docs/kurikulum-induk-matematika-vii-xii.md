@@ -130,3 +130,31 @@ Sebuah elemen CP tidak boleh ditandai selesai hanya karena judul topiknya sudah 
 
 ---
 **Status dokumen:** peta kurikulum rancangan awal, belum berarti seluruh materi sudah ditulis atau diverifikasi. Sebelum tiap bab dipublikasikan, lakukan pemeriksaan terhadap dokumen CP dan ATP sekolah yang relevan.
+
+
+## 8. Pemeriksaan cakupan CP nasional (daftar kendali wajib)
+Bagian ini menjadi pemeriksaan silang terhadap deskripsi CP fase, agar peta kelas tidak menghilangkan kompetensi penting. Topik berikut harus terwakili dalam ATP dan konten, meskipun penempatannya antarkelas dapat berbeda.
+
+### Fase D — kelas VII–IX
+- **Bilangan:** bilangan bulat, rasional, desimal, pangkat bulat, akar, notasi ilmiah, operasi bilangan real, estimasi, literasi finansial, rasio, skala, proporsi, dan laju perubahan.
+- **Aljabar:** pola dan generalisasi; menyatakan situasi sebagai bentuk aljabar; sifat komutatif, asosiatif, distributif; persamaan dan pertidaksamaan linear satu variabel; relasi dan fungsi; persamaan garis lurus; membedakan grafik fungsi linear dan non-linear; SPLDV dan pemodelannya.
+- **Pengukuran:** keliling dan luas bangun datar; besar sudut; luas permukaan dan volume prisma, tabung, bola, limas, dan kerucut; pengaruh perubahan proporsional terhadap panjang, sudut, luas, dan volume.
+- **Geometri:** komposisi dan dekomposisi bangun datar; jaring-jaring bangun ruang; kesebangunan dan kekongruenan; teorema Pythagoras; hubungan sudut; transformasi tunggal (translasi, refleksi, rotasi, dilatasi).
+- **Analisis Data dan Peluang:** pengumpulan dan penyajian data; ukuran pemusatan dan penyebaran sesuai CP; membandingkan kelompok data, membuat prediksi/keputusan, menilai pengaruh perubahan data terhadap ukuran pemusatan; peluang, frekuensi relatif, dan frekuensi harapan pada percobaan sederhana dengan hasil yang setara.
+
+### Fase E — kelas X
+- **Bilangan:** sifat bilangan berpangkat termasuk pangkat pecahan.
+- **Aljabar dan Fungsi:** sistem pertidaksamaan linear dua variabel; persamaan dan fungsi kuadrat termasuk akar imajiner; persamaan eksponensial dengan basis sama; fungsi eksponensial.
+- **Geometri:** perbandingan trigonometri sinus, cosinus, dan tangen untuk sudut lancip.
+- **Analisis Data dan Peluang:** jangkauan kuartil dan interkuartil; box plot; histogram dan dot plot; diagram pencar untuk dua variabel numerik; evaluasi laporan statistika dan representasi data, termasuk penyajian dalam matriks.
+
+### Fase F — kelas XI–XII (Matematika umum)
+- **Bilangan:** barisan dan deret aritmetika serta geometri; bunga tunggal dan majemuk; model pinjaman dan investasi dengan bunga majemuk dan anuitas; pengaruh suku bunga dan periode pembayaran.
+- **Aljabar dan Fungsi:** fungsi invers, komposisi fungsi, dan transformasi fungsi untuk pemodelan menggunakan fungsi linear, kuadrat, dan eksponensial.
+- **Geometri:** hubungan antarunsur lingkaran dan penerapannya.
+- **Analisis Data dan Peluang:** penyelidikan asosiasi dua variabel kategorikal dan dua variabel numerik; model linear terbaik; membedakan asosiasi dan sebab-akibat; peluang dan frekuensi harapan kejadian majemuk; kejadian saling bebas dan saling lepas; peluang bersyarat; permutasi dan kombinasi.
+
+### Fase F Tingkat Lanjut — jalur pilihan terpisah
+Jika MathMaster ID kelak menyediakan jalur ini, cakupannya harus dipetakan tersendiri: polinomial dan faktorisasi; matriks dan transformasi; fungsi trigonometri, identitas dan aturan sinus/cosinus; fungsi rasional, akar, eksponensial, logaritma, nilai mutlak, tangga dan piecewise; vektor; lingkaran dan elips; distribusi binomial dan normal; kalkulus (limit, turunan, integral) serta penerapannya. Jangan memasukkan topik ini sebagai kompetensi wajib Matematika umum.
+
+**Rujukan langsung:** Panduan Mata Pelajaran Matematika Fase A–F dan Fase F Tingkat Lanjut, bagian deskripsi CP Fase D, E, F dan F Tingkat Lanjut (halaman cetak 15–19), serta bagian Pemetaan Materi Esensial. Pemetaan per kelas di atas tetap rancangan ATP MathMaster ID, bukan pembagian resmi pemerintah.
