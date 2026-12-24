@@ -84,3 +84,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Berkas materi rasio tidak diubah; statusnya tetap draf. Audit awal internal bukan review independen oleh guru, bukan validasi CP, bukan uji siswa, dan bukan persetujuan Owner.
 - Progres keseluruhan tetap **35%**. Audit dokumen belum membuktikan integrasi materi ke aplikasi, build terbaru, uji perangkat, atau kesiapan rilis.
 - Tidak ada perubahan pada Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit pola bilangan dan aljabar kelas VII)
+- Melakukan hitung ulang terhadap 15 soal pada `materi/kelas-vii/pola-bilangan-bentuk-aljabar.md`; hasil kunci konsisten pada audit internal.
+- Mencatat tiga hal untuk review editorial/kurikulum: penegasan biaya administrasi satu kali, penempatan perkalian dua bentuk aljabar, dan asumsi persegi tersusun satu baris.
+- Audit disimpan di `docs/audit-awal-matematika-kelas-vii-pola-bilangan-aljabar.md` dan dibaca kembali untuk verifikasi.
+- Materi sumber tetap DRAF. Audit internal bukan pengganti review kurikulum, pemeriksaan independen, uji guru/siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; belum ada bukti integrasi bab ke aplikasi atau uji build/perangkat dari pekerjaan ini.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
