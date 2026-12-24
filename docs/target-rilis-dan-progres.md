@@ -112,3 +112,13 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Materi sumber tidak diubah dan tetap DRAF. Belum ada pemeriksaan independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi materi ke aplikasi, build, atau uji perangkat.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit bilangan bulat serta pecahan kelas VII)
+- Hitung ulang internal 4 diagnostik dan 15 latihan bilangan bulat; semua kunci konsisten.
+- Hitung ulang internal 4 diagnostik dan 17 latihan pecahan, desimal, dan persen; semua kunci konsisten.
+- Total pemeriksaan pada dua bab: 8 diagnostik dan 32 latihan.
+- Catatan audit disimpan di `docs/audit-awal-matematika-kelas-vii-bilangan-pecahan.md` dan dibaca kembali untuk verifikasi.
+- Materi sumber tidak diubah dan tetap DRAF. Pemeriksaan independen, validasi CP/ATP, review bahasa/pedagogi, uji guru/siswa, dan persetujuan Owner belum dilakukan.
+- Progres keseluruhan tetap **35%**; audit kunci tidak membuktikan integrasi materi atau pengujian aplikasi.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
