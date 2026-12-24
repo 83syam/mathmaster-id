@@ -49,6 +49,9 @@ export default function App(){
   const [saved,setSaved]=useState(readSaved)
   const [progress,setProgress]=useState(readProgress)
   const [practiceChoice,setPracticeChoice]=useState('')
+  const [serverLessons,setServerLessons]=useState([])
+  const [lessonsLoading,setLessonsLoading]=useState(false)
+  const [lessonError,setLessonError]=useState('')
   const [attalla,setAttalla]=useState('')
   useEffect(()=>{let active=true;(async()=>{
     try{
@@ -77,7 +80,23 @@ export default function App(){
     try{await supabase.functions.invoke('mm-auth-siswa',{body:{action:'logout',device_id:deviceId()}})}catch{}
     await supabase.auth.signOut();setStudent(null);setPage('home')
   }
+  useEffect(()=>{
+    if(!student||page!=='curriculum')return
+    let active=true
+    setLessonsLoading(true);setLessonError('')
+    supabase.functions.invoke('mm-auth-siswa',{body:{action:'lessons',device_id:deviceId()}})
+      .then(({data,error})=>{
+        if(!active)return
+        if(error)throw error
+        if(!data?.success)throw new Error(data?.error||'Materi belum dapat dimuat')
+        setServerLessons(Array.isArray(data.lessons)?data.lessons:[])
+      })
+      .catch(e=>{if(active)setLessonError(e.message||'Gagal memuat materi')})
+      .finally(()=>{if(active)setLessonsLoading(false)})
+    return()=>{active=false}
+  },[student,page])
   const filtered=useMemo(()=>lessons.filter(x=>(x.title+' '+x.topic+' '+x.grade).toLowerCase().includes(query.toLowerCase())),[query])
+
   function calcNow(){
     try{setResult(String(evaluateMath(calc)))}catch(e){setResult(e.message||'Periksa kembali perhitungan.')}
   }
@@ -100,7 +119,7 @@ export default function App(){
     {!ready?<section className="welcome-layout"><div className="welcome-copy"><h1>Menyiapkan ruang belajar...</h1><p>Memeriksa sesi dan lisensi siswa.</p></div></section>:!student?<section className="welcome-layout"><div className="welcome-copy"><div className="welcome-brandline"><span className="welcome-symbol">∑</span><span><b>MATHMASTER ID</b><small>SYAM SATHORIK · 4S LEARNING</small></span></div><span className="eyebrow">BELAJAR MATEMATIKA JADI LEBIH MUDAH</span><h1>Pahami konsep.<br/><em>Taklukkan tantangan.</em></h1><p>Ruang belajar interaktif kelas VII–XII. Jelajahi materi visual, tantangan harian, latihan bertahap, dan pendamping belajar Attalla.</p><div className="welcome-pills"><span>✦ Materi visual</span><span>◎ Latihan adaptif</span><span>♧ Progres belajar</span></div><div className="welcome-equation"><span>2x + 5 = 17</span><b>x = 6</b><small>Matematika jadi lebih menyenangkan.</small></div></div>
       <form className="login-card" onSubmit={login}><div className="card-kicker">LOGIN SISWA</div><h2>Masuk belajar</h2><p className="muted">Gunakan ID siswa dan PIN yang telah didaftarkan.</p><label>ID siswa<input autoComplete="username" value={id} onChange={e=>setId(e.target.value)} required/></label><label>PIN siswa<input type="password" inputMode="numeric" autoComplete="current-password" value={pin} onChange={e=>setPin(e.target.value)} required/></label><button className="primary full" disabled={!isSupabaseConfigured}>Masuk ke MathMaster ID →</button>{message&&<div className="form-message">{message}</div>}<small className="tiny">Validasi akun, PIN, lisensi, dan perangkat dilakukan server.</small></form></section>:<section className="content">
       {page==='home'&&<><div className="hero-card"><div><span className="eyebrow pale">✦ RUANG BELAJAR PRIBADI</span><h1>Halo, {student.nama}!</h1><p>Setiap langkah kecil membawamu lebih dekat pada penguasaan matematika.</p><button className="hero-button" onClick={()=>setPage('curriculum')}>Mulai petualangan →</button><div className="hero-meta"><span>TINGKAT KELAS {student.kelas}</span><span>•</span><span>4S LEARNING JOURNEY</span></div></div><div className="hero-orbit"><div className="orbit-ring"/><div className="math-orb">∑<small>4S</small></div></div></div><div className="student-stats"><article><span>◷</span><small>Target hari ini</small><b>15 menit</b></article><article><span>✧</span><small>Materi tersedia</small><b>Siap dijelajahi</b></article><article><span>◎</span><small>Perjalanan belajar</small><b>Terus bertumbuh</b></article></div><div className="section-head"><h2>Jelajahi ruang belajarmu</h2><p>Pilih aktivitas yang ingin kamu mulai.</p></div><div className="quick-grid">{modules.slice(1,5).map(m=><button className="quick-card" key={m[0]} onClick={()=>setPage(m[0])}><span className="quick-icon">{({curriculum:"▤",visual:"◈",practice:"✎",calculator:"＋",notes:"▧",progress:"↗",attalla:"✦",settings:"⚙"})[m[0]]||"✧"}</span><b>{m[1]}</b><small>Jelajahi sekarang <span>→</span></small></button>)}</div></>}
-      {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Pratinjau materi pembelajaran. Kurikulum resmi akan diterbitkan setelah pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi..."/><div className="lesson-grid">{filtered.filter(x=>x.grade===student.kelas).map(x=><article className="lesson-card" key={x.title}><span className="tag">KELAS {x.grade} · PRATINJAU</span><h3>{x.title}</h3><p>{x.topic}</p><button className="secondary" onClick={()=>{const next=saved.includes(x.title)?saved.filter(y=>y!==x.title):[...saved,x.title];setSaved(next);localStorage.setItem('mmid_saved',JSON.stringify(next))}}>{saved.includes(x.title)?'★ Tersimpan':'☆ Simpan materi'}</button></article>)}{filtered.filter(x=>x.grade===student.kelas).length===0&&<div className="notice">Materi untuk kelas {student.kelas} sedang disiapkan dan belum diterbitkan. Silakan kembali nanti.</div>}</div></>}
+      {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Materi resmi ditampilkan setelah melalui pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi terbit..."/>{lessonsLoading&&<div className="notice">Memuat materi untuk kelas {student.kelas}…</div>}{lessonError&&<div className="notice" role="alert">{lessonError}</div>}<div className="lesson-grid">{serverLessons.filter(x=>(x.judul+' '+(x.deskripsi||'')+' '+(x.bab||'')).toLowerCase().includes(query.toLowerCase())).map(x=><article className="lesson-card" key={x.id}><span className="tag">KELAS {x.kelas} · {x.mata_pelajaran}</span><h3>{x.judul}</h3><p>{x.deskripsi||x.bab||'Materi pembelajaran resmi MathMaster ID.'}</p><button className="secondary" onClick={async()=>{const {error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'save_progress',device_id:deviceId(),materi_id:x.id,aktivitas:'materi_dibuka',progres:0}});setMessage(error?'Riwayat belum tersimpan.':'Materi dicatat pada riwayat belajar.')}}>Buka materi →</button></article>)}{!lessonsLoading&&!lessonError&&serverLessons.length===0&&<div className="notice">Belum ada materi resmi yang diterbitkan untuk kelas {student.kelas}. Materi contoh tidak ditampilkan sebagai kurikulum resmi.</div>}</div></>}
       {page==='visual'&&<div className="visual-card"><div><span className="tag">VISUAL BELAJAR</span><h3>Garis bilangan</h3><p>Bilangan yang berada lebih ke kanan memiliki nilai lebih besar.</p></div></div>}
       {page==='practice'&&<div className="practice-card"><span className="tag">LATIHAN PEMANASAN · PRATINJAU</span><h3>Jika 3x + 2 = 11, berapakah x?</h3><p>Pilih jawaban yang menurutmu benar.</p>{['2','3','4','5'].map(v=><button key={v} className={practiceChoice===v?'selected':''} onClick={()=>answerPractice(v)}>{v}</button>)}{message&&<p role="status">{message}</p>}<small>Latihan ini masih contoh dan progres disimpan pada perangkat ini.</small></div>}
       {page==='calculator'&&<div className="calculator"><input value={calc} onChange={e=>setCalc(e.target.value)} placeholder="Contoh: (12 + 8) / 4"/><button className="primary" onClick={calcNow}>Hitung</button><div className="calc-result">{result}</div></div>}
