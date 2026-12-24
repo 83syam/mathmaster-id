@@ -75,3 +75,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Status unit tetap **DRAFT**; belum dinyatakan lulus pemeriksaan kurikulum, editorial, atau matematika independen, dan belum disetujui Owner.
 - Progres keseluruhan tetap **35%**. Penambahan dokumen belum membuktikan integrasi aplikasi, uji build, atau kelulusan kendali mutu.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar atau langganan yang digunakan.
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit rasio kelas VII)
+- Memeriksa berkas `materi/kelas-vii/rasio-perbandingan.md` dan membuat catatan hitung ulang pada `docs/audit-awal-matematika-kelas-vii-rasio-perbandingan.md`.
+- Hitung ulang internal mencakup 4 butir diagnostik dan 15 butir latihan. Seluruh 19 kunci/perhitungan konsisten pada pemeriksaan aritmetika yang dicatat.
+- Audit menyebutkan asumsi penting pada soal perbandingan berbalik nilai, harga per kilogram, dan model biaya awal + tarif per jarak.
+- Berkas materi rasio tidak diubah; statusnya tetap draf. Audit awal internal bukan review independen oleh guru, bukan validasi CP, bukan uji siswa, dan bukan persetujuan Owner.
+- Progres keseluruhan tetap **35%**. Audit dokumen belum membuktikan integrasi materi ke aplikasi, build terbaru, uji perangkat, atau kesiapan rilis.
+- Tidak ada perubahan pada Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
