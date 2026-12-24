@@ -212,12 +212,18 @@ Deno.serve(async (req: Request) => {
         ? Math.min(86400, Math.max(0, body.durasi_detik))
         : 0
       const materiId = typeof body.materi_id === 'string' && validUuid(body.materi_id) ? body.materi_id : null
+      const metadata = body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata)
+        ? Object.fromEntries(Object.entries(body.metadata as Record<string, unknown>).slice(0, 12).filter(([key, value]) =>
+            /^[a-zA-Z0-9_-]{1,40}$/.test(key) && ['string','number','boolean'].includes(typeof value)
+          ).map(([key, value]) => [key, typeof value === 'string' ? value.slice(0, 240) : value]))
+        : {}
       const { error: insertError } = await db.from('mm_riwayat_belajar').insert({
         siswa_id: siswa.id,
         materi_id: materiId,
         aktivitas: activity,
         progres: progress,
-        durasi_detik: duration
+        durasi_detik: duration,
+        metadata
       })
       if (insertError) return reply({ error: 'Gagal menyimpan riwayat belajar' }, 500)
       return reply({ success: true, message: 'Progres tersimpan' })
