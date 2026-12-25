@@ -1,4 +1,5 @@
 import { evaluateMath } from './math.js'
+import { practiceUnits } from './practice.js'
 import React, { useEffect, useMemo, useState } from 'react'
 import { supabase, isSupabaseConfigured } from './supabase'
 
@@ -41,6 +42,8 @@ export default function App(){
   const [saved,setSaved]=useState(readSaved)
   const [progress,setProgress]=useState(readProgress)
   const [practiceChoice,setPracticeChoice]=useState('')
+  const [practiceIndex,setPracticeIndex]=useState(0)
+  const [practiceFeedback,setPracticeFeedback]=useState(null)
   const [serverLessons,setServerLessons]=useState([])
   const [lessonsLoading,setLessonsLoading]=useState(false)
   const [lessonError,setLessonError]=useState('')
@@ -101,13 +104,24 @@ export default function App(){
   function calcNow(){
     try{setResult(String(evaluateMath(calc)))}catch(e){setResult(e.message||'Periksa kembali perhitungan.')}
   }
+  const practiceUnit = practiceUnits[0]
+  const practiceQuestion = practiceUnit.questions[practiceIndex]
   function answerPractice(value){
     if(practiceChoice) return
+    const correct=value===practiceQuestion.answer
     setPracticeChoice(value)
-    const correct=value==='3'
+    setPracticeFeedback({correct, explanation:practiceQuestion.explanation})
     const next={answered:progress.answered+1,correct:progress.correct+(correct?1:0)}
     setProgress(next);localStorage.setItem('mmid_progress',JSON.stringify(next))
-    setMessage(correct?'Benar! Bagus, pertahankan.':'Belum tepat. Coba pahami kembali persamaan 3x + 2 = 11.')
+  }
+  function nextPractice(){
+    if(practiceIndex+1>=practiceUnit.questions.length){
+      setPracticeIndex(0)
+    }else{
+      setPracticeIndex(index=>index+1)
+    }
+    setPracticeChoice('')
+    setPracticeFeedback(null)
   }
 
   const title=modules.find(x=>x[0]===page)?.[1]||'Beranda'
@@ -122,7 +136,7 @@ export default function App(){
       {page==='home'&&<><div className="hero-card"><div><span className="eyebrow pale">✦ RUANG BELAJAR PRIBADI</span><h1>Halo, {student.nama}!</h1><p>Setiap langkah kecil membawamu lebih dekat pada penguasaan matematika.</p><button className="hero-button" onClick={()=>setPage('curriculum')}>Mulai petualangan →</button><div className="hero-meta"><span>TINGKAT KELAS {student.kelas}</span><span>•</span><span>4S LEARNING JOURNEY</span></div></div><div className="hero-orbit"><div className="orbit-ring"/><div className="math-orb">∑<small>4S</small></div></div></div><div className="student-stats"><article><span>◷</span><small>Target hari ini</small><b>15 menit</b></article><article><span>✧</span><small>Materi tersedia</small><b>Siap dijelajahi</b></article><article><span>◎</span><small>Perjalanan belajar</small><b>Terus bertumbuh</b></article></div><div className="section-head"><h2>Jelajahi ruang belajarmu</h2><p>Pilih aktivitas yang ingin kamu mulai.</p></div><div className="quick-grid">{modules.slice(1,5).map(m=><button className="quick-card" key={m[0]} onClick={()=>setPage(m[0])}><span className="quick-icon">{({curriculum:"▤",visual:"◈",practice:"✎",calculator:"＋",notes:"▧",progress:"↗",attalla:"✦",settings:"⚙"})[m[0]]||"✧"}</span><b>{m[1]}</b><small>Jelajahi sekarang <span>→</span></small></button>)}</div></>}
       {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Materi resmi ditampilkan setelah melalui pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi terbit..."/>{lessonsLoading&&<div className="notice">Memuat materi untuk kelas {student.kelas}…</div>}{lessonError&&<div className="notice" role="alert">{lessonError}</div>}<div className="lesson-grid">{serverLessons.filter(x=>(x.judul+' '+(x.deskripsi||'')+' '+(x.bab||'')).toLowerCase().includes(query.toLowerCase())).map(x=><article className="lesson-card" key={x.id}><span className="tag">KELAS {x.kelas} · {x.mata_pelajaran}</span><h3>{x.judul}</h3><p>{x.deskripsi||x.bab||'Materi pembelajaran resmi MathMaster ID.'}</p><button className="secondary" disabled={lessonActionBusy} onClick={async()=>{setLessonActionBusy(true);setMessage('');try{const {data,error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'save_progress',device_id:deviceId(),materi_id:x.id,aktivitas:'materi_dibuka',progres:0}});if(error||!data?.success)throw error||new Error(data?.error||'Gagal membuka materi');setSelectedLesson(x)}catch(e){setMessage(e.message||'Riwayat belum tersimpan.')}finally{setLessonActionBusy(false)}}}>Buka materi →</button></article>)}{!lessonsLoading&&!lessonError&&serverLessons.length===0&&<div className="notice">Belum ada materi resmi yang diterbitkan untuk kelas {student.kelas}. Materi contoh tidak ditampilkan sebagai kurikulum resmi.</div>}</div>{selectedLesson&&<article className="lesson-reader"><button className="secondary" onClick={()=>setSelectedLesson(null)}>← Kembali ke daftar materi</button><span className="tag">KELAS {selectedLesson.kelas} · {selectedLesson.mata_pelajaran}</span><h2>{selectedLesson.judul}</h2><p>{selectedLesson.deskripsi||selectedLesson.bab||'Materi resmi MathMaster ID.'}</p><h3>Tujuan dan isi pembelajaran</h3>{Array.isArray(selectedLesson.mm_versi_materi?.[0]?.tujuan_pembelajaran)?<ul>{selectedLesson.mm_versi_materi[0].tujuan_pembelajaran.map((v,i)=><li key={i}>{typeof v==='string'?v:v?.judul||v?.deskripsi||JSON.stringify(v)}</li>)}</ul>:null}{Array.isArray(selectedLesson.mm_versi_materi?.[0]?.konten?.sections)?selectedLesson.mm_versi_materi[0].konten.sections.map((section,i)=><section key={i}><h3>{section.title||section.judul||'Pembahasan'}</h3><p>{section.body||section.isi||section.content||''}</p></section>):<p>Konten lengkap materi akan ditampilkan sesuai struktur versi yang diterbitkan.</p>}</article>}{message&&<div className="notice" role="status">{message}</div>}</>}
       {page==='visual'&&<div className="visual-card"><div><span className="tag">VISUAL BELAJAR</span><h3>Garis bilangan</h3><p>Bilangan yang berada lebih ke kanan memiliki nilai lebih besar.</p></div></div>}
-      {page==='practice'&&<div className="practice-card"><span className="tag">LATIHAN PEMANASAN · PRATINJAU</span><h3>Jika 3x + 2 = 11, berapakah x?</h3><p>Pilih jawaban yang menurutmu benar.</p>{['2','3','4','5'].map(v=><button key={v} className={practiceChoice===v?'selected':''} onClick={()=>answerPractice(v)}>{v}</button>)}{message&&<p role="status">{message}</p>}<small>Latihan ini masih contoh dan progres disimpan pada perangkat ini.</small></div>}
+      {page==='practice'&&<div className="practice-card"><span className="tag">KELAS {practiceUnit.grade} · {practiceUnit.title.toUpperCase()}</span><h3>{practiceQuestion.question}</h3><p>Soal {practiceIndex+1} dari {practiceUnit.questions.length} · Tingkat {practiceQuestion.level}</p><div className="practice-options">{practiceQuestion.options.map((option,index)=><button type="button" key={option} disabled={Boolean(practiceChoice)} className={practiceChoice===option?'selected':''} onClick={()=>answerPractice(option)}>{String.fromCharCode(65+index)}. {option}</button>)}</div>{practiceFeedback&&<div className="notice" role="status"><b>{practiceFeedback.correct?'Jawaban benar!':'Belum tepat.'}</b><p>{practiceFeedback.explanation}</p><button className="primary" onClick={nextPractice}>{practiceIndex+1===practiceUnit.questions.length?'Ulangi dari awal':'Soal berikutnya →'}</button></div>}<small>Jawaban dan ringkasan progres tersimpan lokal pada perangkat ini.</small></div>}
       {page==='calculator'&&<div className="calculator"><input value={calc} onChange={e=>setCalc(e.target.value)} placeholder="Contoh: (12 + 8) / 4"/><button className="primary" onClick={calcNow}>Hitung</button><div className="calc-result">{result}</div></div>}
       {page==='notes'&&<><div className="page-intro"><h1>Catatan saya</h1><p>Catatan tersimpan di perangkat ini.</p></div><textarea className="notes-area" value={note} onChange={e=>{setNote(e.target.value);localStorage.setItem('mmid_note',e.target.value)}}/></>}
       {page==='progress'&&<><div className="page-intro"><h1>Progres belajarku</h1><p>Ringkasan aktivitas latihan pada perangkat ini.</p></div><div className="student-stats"><article><span>✎</span><small>Soal dijawab</small><b>{progress.answered}</b></article><article><span>✓</span><small>Jawaban benar</small><b>{progress.correct}</b></article><article><span>◎</span><small>Akurasi latihan</small><b>{progress.answered?Math.round(progress.correct/progress.answered*100):0}%</b></article></div><div className="notice">Data ini tersimpan lokal di perangkat ini. Sinkronisasi progres ke akun siswa belum diaktifkan.</div></>}
