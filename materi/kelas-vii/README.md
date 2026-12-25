@@ -27,3 +27,24 @@ Pemetaan per kelas adalah rancangan ATP MathMaster ID dalam cakupan CP Fase D; b
 
 ## Prinsip penggunaan
 Selesaikan diagnostik sebelum bab, berikan penjelasan dan contoh, lalu latihan bertingkat. Siswa yang belum menguasai konsep mendapatkan remedial; siswa yang sudah menguasai mendapat pengayaan. Kunci jawaban harus dapat dibuka setelah siswa mencoba atau memilih pembahasan.
+
+
+## Katalog latihan interaktif kelas VII
+
+Bank latihan yang sudah terhubung ke halaman latihan aplikasi saat ini memuat 10 unit dengan total 95 soal. Jumlah ini adalah inventaris bank latihan, **bukan** pernyataan bahwa seluruh bab telah disahkan sebagai materi kurikulum terbit.
+
+| Unit latihan | Jumlah soal |
+|---|---:|
+| Bilangan Bulat | 5 |
+| Pecahan dan Operasinya | 10 |
+| Rasio dan Perbandingan | 10 |
+| Persamaan dan Pertidaksamaan Linear | 10 |
+| Garis dan Sudut | 10 |
+| Bangun Datar | 10 |
+| Pengukuran, Satuan, dan Skala | 10 |
+| Pola Bilangan dan Bentuk Aljabar | 10 |
+| Peluang Dasar | 10 |
+| Penyajian dan Analisis Data | 10 |
+| **Total** | **95** |
+
+Semua unit ditandai untuk kelas VII. Aplikasi menyaring unit berdasarkan kelas siswa; bank latihan kelas VII tidak ditampilkan kepada siswa kelas VIII–XII. Setiap soal memiliki empat opsi unik, satu kunci yang tersedia di antara opsi, tingkat kesulitan, dan pembahasan. Ketersediaan teknis latihan tidak menggantikan penelaahan independen, validasi kurikulum, maupun persetujuan Owner untuk penerbitan materi.
