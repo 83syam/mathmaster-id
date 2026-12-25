@@ -20,8 +20,8 @@ Build dan deployment terakhir yang diperiksa berhasil pada GitHub Actions run #9
 | Lisensi offline | Server mengembalikan batas verifikasi offline tujuh hari, tetapi pemulihan sesi aplikasi masih memanggil server | Belum memenuhi alur offline penuh |
 | Daftar materi | Memuat materi berstatus diterbitkan sesuai kelas siswa | Terimplementasi |
 | Pembaca materi | Menampilkan tujuan pembelajaran dan konten terstruktur dari versi terbit | Implementasi dasar tersedia |
-| Latihan | Satu unit pilot Bilangan Bulat kelas VII dengan lima soal bertingkat, pilihan jawaban, umpan balik, dan pembahasan | Pilot lokal tersedia |
-| Progres latihan | Ringkasan jumlah soal dan jawaban benar tersimpan di localStorage perangkat | Lokal; belum disinkronkan |
+| Latihan | Satu unit pilot Bilangan Bulat kelas VII dengan lima soal bertingkat, pilihan jawaban, umpan balik, dan pembahasan; menu latihan kelas lain menampilkan pemberitahuan, bukan soal kelas VII | Pilot lokal tersedia |
+| Progres latihan | Ringkasan jumlah soal dan jawaban benar tersimpan di localStorage dengan kunci terpisah per akun siswa | Lokal per akun siswa; belum disinkronkan |
 | Riwayat server | Endpoint `save_progress` dapat mencatat aktivitas materi; belum digunakan untuk menyinkronkan hasil setiap jawaban latihan | Sebagian |
 | Catatan | Disimpan di localStorage perangkat | Lokal |
 | Attalla | Tampilan percakapan prototipe; belum terhubung ke mesin jawaban | Prototipe |
