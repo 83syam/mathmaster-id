@@ -30,4 +30,22 @@ export const practiceUnits = [{
     ]
   }
 
+,{
+  id:'kelas-vii-rasio',
+  title:'Rasio dan Perbandingan',
+  grade:'VII',
+  description:'Memahami rasio, rasio senilai, skala, laju satuan, dan perbandingan dalam konteks sehari-hari.',
+  questions:[
+    {level:'Dasar',question:'Perbandingan 6 : 9 dalam bentuk paling sederhana adalah …',options:['2 : 3','3 : 2','1 : 3','6 : 3'],answer:'2 : 3',explanation:'FPB dari 6 dan 9 adalah 3. Bagi kedua suku dengan 3: 6 : 9 = 2 : 3.'},
+    {level:'Dasar',question:'Di sebuah kelas terdapat 12 siswa laki-laki dan 8 siswa perempuan. Rasio laki-laki terhadap perempuan paling sederhana adalah …',options:['2 : 3','3 : 2','12 : 20','8 : 12'],answer:'3 : 2',explanation:'Rasio laki-laki terhadap perempuan adalah 12 : 8. Bagi kedua suku dengan 4 sehingga menjadi 3 : 2.'},
+    {level:'Dasar',question:'Rasio yang senilai dengan 4 : 5 adalah …',options:['8 : 10','8 : 9','5 : 4','12 : 10'],answer:'8 : 10',explanation:'Kalikan kedua suku 4 : 5 dengan bilangan yang sama, yaitu 2. Hasilnya 8 : 10.'},
+    {level:'Menengah',question:'Perbandingan tepung dan gula dalam resep adalah 3 : 2. Jika digunakan 12 gelas tepung, gula yang diperlukan adalah …',options:['6 gelas','8 gelas','9 gelas','18 gelas'],answer:'8 gelas',explanation:'Faktor pengali dari 3 menjadi 12 adalah 4. Maka gula = 2 × 4 = 8 gelas.'},
+    {level:'Menengah',question:'Pada peta berskala 1 : 100.000, jarak dua tempat adalah 3 cm. Jarak sebenarnya adalah …',options:['300 m','3 km','30 km','300 km'],answer:'3 km',explanation:'1 cm pada peta mewakili 100.000 cm = 1 km. Jadi 3 cm mewakili 3 km.'},
+    {level:'Menengah',question:'Sebuah mobil menempuh 150 km dengan 5 liter bensin. Dengan asumsi konsumsi tetap, jarak per liter adalah …',options:['25 km/liter','30 km/liter','35 km/liter','45 km/liter'],answer:'30 km/liter',explanation:'Laju satuan diperoleh dengan membagi jarak oleh bensin: 150 ÷ 5 = 30 km per liter.'},
+    {level:'Menengah',question:'Empat buku harganya Rp28.000. Harga 7 buku dengan harga satuan yang sama adalah …',options:['Rp42.000','Rp45.000','Rp49.000','Rp56.000'],answer:'Rp49.000',explanation:'Harga satu buku = Rp28.000 ÷ 4 = Rp7.000. Harga 7 buku = 7 × Rp7.000 = Rp49.000.'},
+    {level:'Tantangan',question:'Perbandingan usia Ani dan Budi adalah 3 : 5. Jika jumlah usia mereka 32 tahun, usia Budi adalah …',options:['12 tahun','18 tahun','20 tahun','24 tahun'],answer:'20 tahun',explanation:'Jumlah bagian = 3 + 5 = 8. Satu bagian = 32 ÷ 8 = 4 tahun. Usia Budi = 5 × 4 = 20 tahun.'},
+    {level:'Tantangan',question:'Campuran sirup dan air memiliki rasio 2 : 7. Jika volume campuran 27 liter, volume sirup adalah …',options:['3 liter','6 liter','7 liter','9 liter'],answer:'6 liter',explanation:'Jumlah bagian = 2 + 7 = 9. Satu bagian = 27 ÷ 9 = 3 liter. Sirup = 2 × 3 = 6 liter.'},
+    {level:'Tantangan',question:'Sebuah pekerjaan diselesaikan 6 pekerja dalam 10 hari. Jika kemampuan setiap pekerja sama dan pekerjaan dibagi merata, waktu yang diperlukan 12 pekerja adalah …',options:['3 hari','5 hari','8 hari','20 hari'],answer:'5 hari',explanation:'Jumlah beban kerja tetap: 6 × 10 = 60 hari-orang. Dengan 12 pekerja, waktu = 60 ÷ 12 = 5 hari.'}
+  ]
+}
 ]
