@@ -124,6 +124,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Mengapa 1 m² sama dengan 10.000 cm², bukan 100 cm²?',options:['Karena luas memiliki dua dimensi yang masing-masing dikonversi 100','Karena 1 m sama dengan 10.000 cm','Karena satuan luas tidak perlu dikonversi','Karena 100 dikalikan 1 saja'],answer:'Karena luas memiliki dua dimensi yang masing-masing dikonversi 100',explanation:'Luas mengalikan panjang dan lebar. Karena 1 m = 100 cm, maka 1 m² = 100 cm × 100 cm = 10.000 cm².'}
   ]
 }
+,
+{
+  id:'kelas-vii-pola-aljabar',
+  title:'Pola Bilangan dan Bentuk Aljabar',
+  grade:'VII',
+  description:'Latihan bertahap tentang pola bilangan, suku ke-n, variabel, suku sejenis, distributif, dan substitusi.',
+  questions:[
+    {level:'Dasar',question:'Pola 5, 8, 11, 14, … bertambah dengan aturan yang sama. Suku berikutnya adalah …',options:['15','16','17','18'],answer:'17',explanation:'Setiap suku bertambah 3. Jadi suku berikutnya = 14 + 3 = 17.'},
+    {level:'Dasar',question:'Pola 2, 6, 18, 54, … diperoleh dengan mengalikan setiap suku dengan 3. Suku berikutnya adalah …',options:['108','132','162','216'],answer:'162',explanation:'Aturannya dikalikan 3. Maka 54 × 3 = 162.'},
+    {level:'Dasar',question:'Suku ke-5 dari pola 1, 4, 9, 16, 25, … adalah …',options:['16','20','24','25'],answer:'25',explanation:'Pola tersebut adalah kuadrat bilangan asli: 1², 2², 3², 4², 5². Suku kelima = 5² = 25.'},
+    {level:'Menengah',question:'Pola aritmetika memiliki suku pertama 7 dan beda 4. Nilai suku ke-6 adalah …',options:['23','25','27','31'],answer:'27',explanation:'Uₙ = a + (n − 1)b. U₆ = 7 + (6 − 1) × 4 = 7 + 20 = 27.'},
+    {level:'Menengah',question:'Banyak batang untuk membuat n persegi berjajar yang setiap persegi baru berbagi satu sisi adalah 3n + 1. Banyak batang untuk 5 persegi adalah …',options:['15','16','18','20'],answer:'16',explanation:'Substitusikan n = 5: 3(5) + 1 = 15 + 1 = 16 batang.'},
+    {level:'Menengah',question:'Sederhanakan 5x + 3x − 2.',options:['8x − 2','8x + 2','15x − 2','8 − 2x'],answer:'8x − 2',explanation:'Suku 5x dan 3x sejenis, sehingga koefisiennya dijumlahkan: 5x + 3x = 8x. Konstanta −2 tetap.'},
+    {level:'Menengah',question:'Bentuk sederhana dari 4a + 7 − 2a + 5 adalah …',options:['2a + 12','6a + 12','2a + 2','6a + 2'],answer:'2a + 12',explanation:'Gabungkan suku sejenis: 4a − 2a = 2a dan 7 + 5 = 12. Hasilnya 2a + 12.'},
+    {level:'Tantangan',question:'Hasil pengembangan dari 3(2x − 4) adalah …',options:['6x − 12','6x − 4','5x − 12','6x + 12'],answer:'6x − 12',explanation:'Gunakan sifat distributif: 3 × 2x = 6x dan 3 × (−4) = −12. Jadi hasilnya 6x − 12.'},
+    {level:'Tantangan',question:'Nilai 2p² − 3q untuk p = 3 dan q = 4 adalah …',options:['0','6','12','24'],answer:'6',explanation:'Substitusikan nilai: 2(3²) − 3(4) = 2(9) − 12 = 18 − 12 = 6.'},
+    {level:'Tantangan',question:'Harga satu buku adalah Rp x. Jika membeli 5 buku dan membayar biaya sampul Rp4.000 satu kali, bentuk aljabar total biaya adalah …',options:['5x + 4.000','5(x + 4.000)','x + 20.000','4.000x + 5'],answer:'5x + 4.000',explanation:'Biaya lima buku adalah 5 × x = 5x. Biaya sampul hanya dibayar satu kali, yaitu Rp4.000. Totalnya 5x + 4.000.'}
+  ]
+}
 ]
 
 export function getPracticeUnitsForGrade(grade) {
