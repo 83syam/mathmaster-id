@@ -129,7 +129,14 @@ export default function App(){
         const count=await syncPracticeQueue(student.id)
         if(!active)return
         updateQueue()
-        setSyncMessage(count?'Hasil latihan berhasil disinkronkan.':'Progres tersimpan di perangkat ini.')
+        const {data,error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'practice_summary',device_id:deviceId()}})
+        if(!error&&data?.success&&active){
+          const pending=readPracticeQueue(localStorage,student.id)
+          const local=pending.reduce((sum,item)=>({answered:sum.answered+1,correct:sum.correct+(item.benar?1:0)}),{answered:0,correct:0})
+          const merged={answered:Number(data.progress?.answered||0)+local.answered,correct:Number(data.progress?.correct||0)+local.correct}
+          setProgress(merged);saveStudentProgress(localStorage,student.id,merged)
+        }
+        setSyncMessage(count?'Hasil latihan berhasil disinkronkan.':'Progres tersimpan lokal dan diperiksa dengan server.')
       }catch{
         if(active)setSyncMessage('Sinkronisasi tertunda. Hasil tetap aman di perangkat ini.')
       }
