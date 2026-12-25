@@ -21,6 +21,6 @@ test('menolak pembagian atau modulo dengan nol', () => {
 test('menolak ekspresi tidak lengkap dan karakter berbahaya', () => {
   assert.throws(() => evaluateMath(''), /Masukkan/)
   assert.throws(() => evaluateMath('(2 + 3'), /Kurung/)
-  assert.throws(() => evaluateMath('2 ** 3'), /Karakter/)
+  assert.throws(() => evaluateMath('2a + 3'), /Karakter/)
   assert.throws(() => evaluateMath('alert(1)'), /Karakter/)
 })
