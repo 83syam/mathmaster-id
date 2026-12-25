@@ -105,6 +105,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Taman berbentuk persegi panjang berukuran 18 m × 12 m akan dipasang pagar di sekelilingnya. Panjang pagar yang diperlukan adalah …',options:['30 m','48 m','60 m','216 m'],answer:'60 m',explanation:'Panjang pagar sama dengan keliling taman: 2 × (18 + 12) = 60 m.'}
   ]
 }
+,
+{
+  id:'kelas-vii-pengukuran-skala',
+  title:'Pengukuran, Satuan, dan Skala',
+  grade:'VII',
+  description:'Latihan bertahap tentang konversi panjang, massa, waktu, luas, volume, dan skala.',
+  questions:[
+    {level:'Dasar',question:'3,6 km sama dengan … meter.',options:['36 m','360 m','3.600 m','36.000 m'],answer:'3.600 m',explanation:'1 km = 1.000 m. Jadi 3,6 × 1.000 = 3.600 m.'},
+    {level:'Dasar',question:'245 cm sama dengan … meter.',options:['0,245 m','2,45 m','24,5 m','245 m'],answer:'2,45 m',explanation:'1 m = 100 cm. Ubah cm ke m dengan membagi 100: 245 ÷ 100 = 2,45 m.'},
+    {level:'Dasar',question:'4,25 kg sama dengan … gram.',options:['42,5 g','425 g','4.250 g','42.500 g'],answer:'4.250 g',explanation:'1 kg = 1.000 g. Jadi 4,25 × 1.000 = 4.250 g.'},
+    {level:'Menengah',question:'3 jam 20 menit sama dengan … menit.',options:['180 menit','190 menit','200 menit','320 menit'],answer:'200 menit',explanation:'3 jam = 3 × 60 = 180 menit. Tambahkan 20 menit sehingga totalnya 200 menit.'},
+    {level:'Menengah',question:'2,4 m² sama dengan … cm².',options:['240 cm²','2.400 cm²','24.000 cm²','240.000 cm²'],answer:'24.000 cm²',explanation:'1 m = 100 cm, maka 1 m² = 100 × 100 = 10.000 cm². Jadi 2,4 m² = 24.000 cm².'},
+    {level:'Menengah',question:'3,5 liter sama dengan … mililiter.',options:['35 mL','350 mL','3.500 mL','35.000 mL'],answer:'3.500 mL',explanation:'1 liter = 1.000 mL. Jadi 3,5 × 1.000 = 3.500 mL.'},
+    {level:'Menengah',question:'Pada peta berskala 1 : 25.000, jarak dua tempat 4 cm. Jarak sebenarnya adalah …',options:['100 m','500 m','1 km','10 km'],answer:'1 km',explanation:'Jarak sebenarnya = 4 × 25.000 = 100.000 cm. Karena 100.000 cm = 1.000 m = 1 km.'},
+    {level:'Tantangan',question:'Jarak sebenarnya 8 km digambar sepanjang 4 cm. Skala gambar tersebut adalah …',options:['1 : 20.000','1 : 80.000','1 : 200.000','1 : 800.000'],answer:'1 : 200.000',explanation:'8 km = 800.000 cm. Skala = 4 : 800.000. Sederhanakan dengan membagi 4 menjadi 1 : 200.000.'},
+    {level:'Tantangan',question:'Sebuah meja panjangnya 1,8 m dan lebarnya 75 cm. Keliling meja adalah …',options:['255 cm','510 cm','750 cm','1.350 cm'],answer:'510 cm',explanation:'Ubah 1,8 m menjadi 180 cm. Keliling = 2 × (180 + 75) = 2 × 255 = 510 cm.'},
+    {level:'Tantangan',question:'Mengapa 1 m² sama dengan 10.000 cm², bukan 100 cm²?',options:['Karena luas memiliki dua dimensi yang masing-masing dikonversi 100','Karena 1 m sama dengan 10.000 cm','Karena satuan luas tidak perlu dikonversi','Karena 100 dikalikan 1 saja'],answer:'Karena luas memiliki dua dimensi yang masing-masing dikonversi 100',explanation:'Luas mengalikan panjang dan lebar. Karena 1 m = 100 cm, maka 1 m² = 100 cm × 100 cm = 10.000 cm².'}
+  ]
+}
 ]
 
 export function getPracticeUnitsForGrade(grade) {
