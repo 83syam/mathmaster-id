@@ -14,12 +14,21 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/quality-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "materi/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/quality-check.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: mathmaster-quality-check
+  group: mathmaster-quality-check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
