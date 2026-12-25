@@ -49,3 +49,11 @@ export const practiceUnits = [{
   ]
 }
 ]
+
+export function getPracticeUnitsForGrade(grade) {
+  return practiceUnits.filter(unit => unit.grade === grade)
+}
+
+export function getDefaultPracticeUnit(grade) {
+  return getPracticeUnitsForGrade(grade)[0] ?? null
+}
