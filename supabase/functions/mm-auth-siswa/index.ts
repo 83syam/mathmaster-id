@@ -221,7 +221,7 @@ Deno.serve(async (req: Request) => {
       return reply({ success: true, synced_ids: rows.map(row => row.id), lisensi: offline })
     }
 
-    if (action === 'lessons' || action === 'save_progress') {
+    if (action === 'lessons' || action === 'save_progress' || action === 'practice_summary') {
       const { data: device, error: deviceError } = await db.from('mm_perangkat')
         .select('id, siswa_id').eq('auth_user_id', user.id).eq('device_id', deviceId)
         .is('revoked_at', null).maybeSingle()
@@ -234,6 +234,16 @@ Deno.serve(async (req: Request) => {
       const license = await getActiveLicense(student.id)
       if (!license) return reply({ error: 'Lisensi tidak aktif atau kedaluwarsa' }, 403)
       const offline = await refreshOnlineLicense(license.id)
+
+      if (action === 'practice_summary') {
+        const { count: answered, error: totalError } = await db.from('mm_hasil_latihan')
+          .select('id', { count: 'exact', head: true }).eq('siswa_id', student.id)
+        if (totalError) return reply({ error: 'Gagal mengambil ringkasan latihan.' }, 500)
+        const { count: correct, error: correctError } = await db.from('mm_hasil_latihan')
+          .select('id', { count: 'exact', head: true }).eq('siswa_id', student.id).eq('benar', true)
+        if (correctError) return reply({ error: 'Gagal mengambil ringkasan jawaban benar.' }, 500)
+        return reply({ success: true, progress: { answered: answered ?? 0, correct: correct ?? 0 } })
+      }
 
       if (action === 'lessons') {
         const { data: lessons, error } = await db.from('mm_materi')
