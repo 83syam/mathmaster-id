@@ -103,7 +103,7 @@ Jika dua garis tidak sejajar dan tidak berimpit, ada satu solusi.
 
 ## 11. Kunci jawaban
 1. Ya: 2(2)+3=7.
-2. Ya: 1+2(4)=9, bukan 10. Jadi tidak.
+2. Tidak: substitusi (1,4) menghasilkan 1+2(4)=9, bukan 10.
 3. Tambah: 2x=14, x=7, y=3.
 4. Kurangi persamaan: x=4, y=4.
 5. Tambah: 4x=16, x=4, y=6.
