@@ -153,3 +153,15 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Audit ini adalah hitung ulang internal, bukan pemeriksaan independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi bab ke aplikasi, uji perangkat, atau kesiapan pilot.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+
+## Catatan pekerjaan lanjutan — 25 Desember 2026 (audit relasi/fungsi, SPLDV, dan transformasi kelas VIII)
+- Menghitung ulang seluruh kunci latihan pada tiga bab: relasi/fungsi (10), SPLDV (12), dan transformasi geometri (10).
+- Relasi/fungsi: 10/10 konsisten. Transformasi: 10/10 konsisten. SPLDV: 11 kunci bersih; nomor 2 memiliki kontradiksi redaksional: pembuka kunci menyatakan “Ya”, tetapi substitusi menghasilkan 9, bukan 10, sehingga jawaban yang benar adalah “Tidak”.
+- Catatan editor juga meminta penegasan aturan pembulatan tarif parkir dan penyajian visual grafik/transformasi.
+- Laporan audit disimpan di `docs/audit-awal-matematika-kelas-viii-relasi-spldv-transformasi.md`. Materi sumber tidak diubah dan tetap DRAF.
+- Total tiga bab: 31/32 kunci konsisten tanpa koreksi; satu butir memerlukan koreksi redaksional sebelum tahap pemeriksaan final.
+- Audit ini adalah pemeriksaan internal, bukan review independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build fungsional terbaru, atau uji perangkat.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
