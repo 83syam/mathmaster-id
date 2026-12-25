@@ -82,3 +82,28 @@ test('paket PLSV dan PtLSV kelas VII memiliki 10 soal dan kunci teruji', () => {
     assert.ok(q.explanation.length>30)
   }
 })
+
+
+test('seluruh unit latihan memiliki identitas unik dan metadata lengkap', () => {
+  const ids = practiceUnits.map(unit => unit.id)
+  assert.equal(new Set(ids).size, ids.length)
+  for (const unit of practiceUnits) {
+    assert.ok(unit.title.trim())
+    assert.ok(unit.description.trim())
+    assert.ok(['VII','VIII','IX','X','XI','XII'].includes(unit.grade))
+  }
+})
+
+test('semua soal memiliki empat opsi unik dan tingkat kesulitan yang sah', () => {
+  const validLevels = new Set(['Dasar','Menengah','Tantangan'])
+  for (const unit of practiceUnits) {
+    for (const question of unit.questions) {
+      assert.equal(question.options.length, 4, unit.id)
+      assert.equal(new Set(question.options).size, 4, unit.id + ': opsi ganda')
+      assert.ok(validLevels.has(question.level), unit.id + ': tingkat tidak dikenal')
+      assert.ok(question.question.trim())
+      assert.ok(question.answer.trim())
+      assert.ok(question.explanation.trim())
+    }
+  }
+})
