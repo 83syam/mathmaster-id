@@ -11,7 +11,7 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Nilai dari −3 + 4 × 5 adalah …',options:['5','17','−35','−5'],answer:'17',explanation:'Kerjakan perkalian lebih dahulu: 4 × 5 = 20. Kemudian −3 + 20 = 17.'}
   ]
 },
-,{
+{
     id: 'kelas-vii-pecahan',
     title: 'Pecahan dan Operasinya',
     grade: 'VII',
