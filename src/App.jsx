@@ -72,7 +72,7 @@ export default function App(){
   const [progress,setProgress]=useState({answered:0,correct:0})
   const [pendingPractice,setPendingPractice]=useState(0)
   const [syncMessage,setSyncMessage]=useState('')
-  const [practiceUnitId,setPracticeUnitId]=useState(practiceUnits[0].id)
+  const [practiceUnitId,setPracticeUnitId]=useState(practiceUnits.find(unit=>unit.grade==='VII')?.id || practiceUnits[0].id)
   const [practiceChoice,setPracticeChoice]=useState('')
   const [practiceIndex,setPracticeIndex]=useState(0)
   const [practiceFeedback,setPracticeFeedback]=useState(null)
