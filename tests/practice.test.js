@@ -122,3 +122,18 @@ test('paket garis dan sudut kelas VII memiliki 10 soal bertingkat dengan kunci d
     assert.ok(q.explanation.length>30)
   }
 })
+
+test('paket bangun datar kelas VII memiliki 10 soal bertingkat dan kunci benar', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-bangun-datar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['70°','21 cm','40 cm²','44 cm','84 m²','90 cm²','60 cm²','40 cm²','90°','60 m'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
