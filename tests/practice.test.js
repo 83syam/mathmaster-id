@@ -59,3 +59,12 @@ test('kunci jawaban rasio dihitung sesuai konsep perbandingan', () => {
   const unit=practiceUnits.find(x=>x.id==='kelas-vii-rasio')
   assert.deepEqual(unit.questions.map(q=>q.answer),['2 : 3','3 : 2','8 : 10','8 gelas','3 km','30 km/liter','Rp49.000','20 tahun','6 liter','5 hari'])
 })
+
+import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practice.js'
+
+test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
+  assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,0)
+  assert.equal(getDefaultPracticeUnit('VIII'),null)
+  assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
+})
