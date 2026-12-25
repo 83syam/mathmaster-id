@@ -142,3 +142,14 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Audit ini adalah hitung ulang internal, bukan pemeriksaan matematika independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi bab ke aplikasi, kelulusan build terkini, uji perangkat, atau kesiapan pilot.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, konfigurasi deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+
+## Catatan pekerjaan lanjutan — 25 Desember 2026 (audit bangun ruang sisi datar kelas VIII)
+- Melakukan hitung ulang internal terhadap `materi/kelas-viii/bangun-ruang-sisi-datar.md`, termasuk rumus, contoh, konversi satuan, 8 latihan utama, dan 16 latihan tambahan.
+- Hasil hitung ulang: 8/8 latihan utama dan 16/16 latihan tambahan konsisten; contoh numerik yang diperiksa juga konsisten.
+- Catatan editor: demonstrasi tiga limas perlu batasan bentuk/konstruksi yang tepat; tegaskan tinggi prisma, faktor skala positif, serta verifikasi diagram jaring-jaring dan bangun gabungan.
+- Laporan disimpan di `docs/audit-awal-matematika-kelas-viii-bangun-ruang-sisi-datar.md`. Materi sumber tidak diubah dan tetap DRAF.
+- Audit ini adalah hitung ulang internal, bukan pemeriksaan independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi bab ke aplikasi, uji perangkat, atau kesiapan pilot.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
