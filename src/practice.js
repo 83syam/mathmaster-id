@@ -163,6 +163,26 @@ export const practiceUnits = [{
   ]
 }
 
+,
+{
+  id:'kelas-vii-data',
+  title:'Penyajian dan Analisis Data',
+  grade:'VII',
+  description:'Latihan bertahap tentang tabel frekuensi, diagram, mean, median, modus, jangkauan, dan penafsiran data.',
+  questions:[
+    {level:'Dasar',question:'Data banyak buku yang dibaca 7 siswa adalah 2, 3, 3, 4, 5, 5, 6. Mean data tersebut adalah …',options:['3','4','5','6'],answer:'4',explanation:'Jumlah data = 2 + 3 + 3 + 4 + 5 + 5 + 6 = 28. Mean = 28 ÷ 7 = 4 buku.'},
+    {level:'Dasar',question:'Median dari data terurut 2, 3, 3, 4, 5, 5, 6 adalah …',options:['3','4','5','6'],answer:'4',explanation:'Ada tujuh data. Median adalah data keempat setelah diurutkan, yaitu 4.'},
+    {level:'Dasar',question:'Modus dari data 2, 3, 3, 4, 5, 5, 6 adalah …',options:['2 dan 6','3 saja','5 saja','3 dan 5'],answer:'3 dan 5',explanation:'Nilai 3 muncul dua kali dan nilai 5 juga muncul dua kali. Keduanya paling sering muncul, sehingga data memiliki dua modus.'},
+    {level:'Menengah',question:'Jangkauan data 2, 3, 3, 4, 5, 5, 6 adalah …',options:['3','4','5','6'],answer:'4',explanation:'Jangkauan = nilai terbesar − nilai terkecil = 6 − 2 = 4.'},
+    {level:'Menengah',question:'Rata-rata dari 4, 6, 8, dan 10 adalah …',options:['6','7','8','9'],answer:'7',explanation:'Jumlah data = 4 + 6 + 8 + 10 = 28. Banyak data 4, sehingga mean = 28 ÷ 4 = 7.'},
+    {level:'Menengah',question:'Median dari data 2, 4, 7, dan 9 adalah …',options:['4','5','5,5','7'],answer:'5,5',explanation:'Banyak data genap, jadi median adalah rata-rata dua nilai tengah: (4 + 7) ÷ 2 = 5,5.'},
+    {level:'Menengah',question:'Dalam survei 40 siswa, 10 siswa memilih berjalan kaki. Persentase siswa yang berjalan kaki adalah …',options:['10%','20%','25%','40%'],answer:'25%',explanation:'Persentase = 10 ÷ 40 × 100% = 25%.'},
+    {level:'Tantangan',question:'Dari 20 siswa, 8 memilih naik motor. Besar sudut sektor diagram lingkaran untuk kategori tersebut adalah …',options:['72°','90°','120°','144°'],answer:'144°',explanation:'Sudut sektor = frekuensi ÷ jumlah data × 360° = 8 ÷ 20 × 360° = 144°.'},
+    {level:'Tantangan',question:'Diagram yang paling sesuai untuk menunjukkan perubahan suhu setiap jam selama satu hari adalah …',options:['Diagram batang kategori','Diagram garis','Diagram lingkaran','Tabel tanpa urutan waktu'],answer:'Diagram garis',explanation:'Diagram garis sesuai untuk menunjukkan perubahan nilai menurut urutan waktu. Titik pengamatan dihubungkan secara berurutan.'},
+    {level:'Tantangan',question:'Penelitian kebiasaan olahraga seluruh siswa hanya mengambil sampel dari anggota klub olahraga. Masalah utama sampel tersebut adalah …',options:['Sampel pasti terlalu besar','Sampel tidak memiliki data numerik','Sampel berpotensi bias dan tidak mewakili seluruh siswa','Semua anggota klub pasti menjawab sama'],answer:'Sampel berpotensi bias dan tidak mewakili seluruh siswa',explanation:'Anggota klub olahraga cenderung lebih aktif berolahraga daripada siswa umum. Sampel seperti ini berpotensi bias sehingga kesimpulannya tidak mewakili seluruh siswa.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
