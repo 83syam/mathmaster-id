@@ -107,3 +107,18 @@ test('semua soal memiliki empat opsi unik dan tingkat kesulitan yang sah', () =>
     }
   }
 })
+
+test('paket garis dan sudut kelas VII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-garis-sudut')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['55°','52°','73°','50','68°','68°','80°','60°','125°','42°'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
