@@ -176,3 +176,14 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Audit internal bukan pemeriksaan independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build fungsional, atau uji perangkat.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+
+## Catatan pekerjaan lanjutan — 25 Desember 2026 (peralihan fokus ke kesiapan aplikasi)
+- Meninjau ulang inventaris audit kelas VII dan memastikan laporan untuk bilangan bulat/pecahan, rasio, pola/aljabar, PLSV/PtLSV, geometri/peluang/pengukuran/data sudah ada. Audit tersebut tidak diulang.
+- Memeriksa frontend React/Vite, login dan pemulihan sesi, endpoint daftar materi terbit, pembaca konten, latihan contoh, progres lokal, Attalla, kalkulator, service worker, serta workflow deploy.
+- Temuan utama: daftar materi hanya mengambil status diterbitkan; latihan masih satu soal contoh hard-coded; progres belum tersinkronisasi; service worker hanya app shell/aset same-origin dan belum menyediakan paket materi offline; pemulihan sesi memerlukan jaringan.
+- Membuat `docs/peta-kesiapan-aplikasi-dan-prioritas-integrasi.md` untuk menetapkan urutan kerja paling efisien: uji alur yang ada → satu unit belajar pilot lengkap → offline dan sinkronisasi → perluasan VII–XII.
+- GitHub Actions run #70 untuk commit progres sebelumnya berstatus success. Ini membuktikan build/deploy workflow selesai, bukan uji fungsional aplikasi.
+- Progres keseluruhan tetap **35%** sampai pilot pembelajaran dan alur aplikasi diuji nyata.
+- Tidak ada perubahan kode aplikasi, Supabase, autentikasi, lisensi, data SATHORIK, atau layanan berbayar dalam langkah inspeksi ini.
