@@ -28,3 +28,17 @@ test('invalid or missing local data safely starts at zero', () => {
   const storage = { getItem: () => '{invalid', setItem: () => {} }
   assert.deepEqual(readStudentProgress(storage, 'student-a'), { answered: 0, correct: 0 })
 })
+
+import { readPracticeQueue, enqueuePracticeResult, removeSyncedPracticeResults } from '../src/progress.js'
+
+test('offline practice queue persists and removes only acknowledged results', () => {
+  const storage = memoryStorage()
+  const first = { id: 'event-1', soal_id: 'VII-BIL-01', jawaban: '8', benar: true }
+  const second = { id: 'event-2', soal_id: 'VII-BIL-02', jawaban: '3', benar: false }
+  enqueuePracticeResult(storage, 'student-a', first)
+  enqueuePracticeResult(storage, 'student-a', second)
+  enqueuePracticeResult(storage, 'student-a', first)
+  assert.equal(readPracticeQueue(storage, 'student-a').length, 2)
+  removeSyncedPracticeResults(storage, 'student-a', ['event-1'])
+  assert.deepEqual(readPracticeQueue(storage, 'student-a'), [second])
+})
