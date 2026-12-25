@@ -143,6 +143,26 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Harga satu buku adalah Rp x. Jika membeli 5 buku dan membayar biaya sampul Rp4.000 satu kali, bentuk aljabar total biaya adalah …',options:['5x + 4.000','5(x + 4.000)','x + 20.000','4.000x + 5'],answer:'5x + 4.000',explanation:'Biaya lima buku adalah 5 × x = 5x. Biaya sampul hanya dibayar satu kali, yaitu Rp4.000. Totalnya 5x + 4.000.'}
   ]
 }
+
+,{
+  id:'kelas-vii-peluang-dasar',
+  title:'Peluang Dasar',
+  grade:'VII',
+  description:'Latihan bertahap tentang ruang sampel, kejadian, peluang teoretis, komplemen, dan frekuensi relatif.',
+  questions:[
+    {level:'Dasar',question:'Ruang sampel pelemparan satu koin yang memiliki sisi angka dan gambar adalah …',options:['{angka, gambar}','{1, 2}','{angka saja}','{gambar saja}'],answer:'{angka, gambar}',explanation:'Satu koin memiliki dua hasil yang mungkin, yaitu angka dan gambar. Keduanya membentuk ruang sampel.'},
+    {level:'Dasar',question:'Sebuah dadu adil bersisi enam dilempar. Banyak titik sampel dalam ruang sampelnya adalah …',options:['4','5','6','7'],answer:'6',explanation:'Ruang sampel dadu adalah {1, 2, 3, 4, 5, 6}, sehingga terdapat enam titik sampel.'},
+    {level:'Dasar',question:'Pada pelemparan sebuah dadu adil, peluang muncul bilangan ganjil adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/2',explanation:'Bilangan ganjil adalah {1, 3, 5}, ada 3 hasil dari 6 hasil yang sama mungkin. Peluangnya 3/6 = 1/2.'},
+    {level:'Menengah',question:'Pada pelemparan sebuah dadu adil, peluang muncul angka lebih dari 4 adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/3',explanation:'Angka yang lebih dari 4 adalah {5, 6}. Ada 2 hasil yang mendukung dari 6 hasil, sehingga peluangnya 2/6 = 1/3.'},
+    {level:'Menengah',question:'Pada pelemparan sebuah dadu bersisi enam, peluang muncul angka 8 adalah …',options:['0','1/6','1/2','1'],answer:'0',explanation:'Angka 8 tidak terdapat dalam ruang sampel dadu {1, 2, 3, 4, 5, 6}. Kejadian ini mustahil sehingga peluangnya 0.'},
+    {level:'Menengah',question:'Jika peluang kejadian A adalah 3/8, peluang kejadian bukan A adalah …',options:['3/8','5/8','1/8','8/3'],answer:'5/8',explanation:'Peluang komplemen memenuhi P(bukan A) = 1 − P(A) = 1 − 3/8 = 5/8.'},
+    {level:'Menengah',question:'Dalam 40 kali pelemparan koin, sisi gambar muncul 18 kali. Frekuensi relatif sisi gambar adalah …',options:['18%','40%','45%','55%'],answer:'45%',explanation:'Frekuensi relatif = banyak kemunculan ÷ banyak percobaan = 18/40 = 0,45 = 45%.'},
+    {level:'Tantangan',question:'Dua koin adil dilempar bersamaan. Ruang sampel pasangan berurutan yang benar adalah …',options:['{(A,A), (A,G), (G,A), (G,G)}','{(A,A), (G,G)}','{A, G}','{(A,G), (G,A), (G,G)}'],answer:'{(A,A), (A,G), (G,A), (G,G)}',explanation:'Setiap koin memiliki dua kemungkinan. Pasangan berurutan menghasilkan empat hasil: AA, AG, GA, dan GG.'},
+    {level:'Tantangan',question:'Dua koin adil dilempar bersamaan. Peluang muncul tepat satu sisi gambar adalah …',options:['1/4','1/3','1/2','3/4'],answer:'1/2',explanation:'Hasil tepat satu gambar adalah (A,G) dan (G,A), yaitu 2 dari 4 hasil yang sama mungkin. Peluangnya 2/4 = 1/2.'},
+    {level:'Tantangan',question:'Pernyataan yang tepat tentang peluang 1/6 munculnya angka 6 pada dadu adil adalah …',options:['Angka 6 pasti muncul tepat sekali setiap enam lemparan','Angka 6 tidak mungkin muncul berurutan','Peluang 1/6 tidak menjamin angka 6 muncul tepat sekali dalam setiap enam lemparan','Angka 6 hanya dapat muncul pada lemparan keenam'],answer:'Peluang 1/6 tidak menjamin angka 6 muncul tepat sekali dalam setiap enam lemparan',explanation:'Peluang menyatakan ukuran kemungkinan, bukan jadwal hasil. Dalam enam lemparan, angka 6 dapat muncul nol kali, sekali, atau lebih dari sekali.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
