@@ -200,3 +200,26 @@ test('paket penyajian dan analisis data kelas VII memiliki 10 soal bertingkat de
     assert.ok(q.explanation.length>30)
   }
 })
+
+
+test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke kelas lain', () => {
+  const gradeSeven = getPracticeUnitsForGrade('VII')
+  assert.equal(gradeSeven.length, 10)
+  assert.equal(gradeSeven.reduce((sum, unit) => sum + unit.questions.length, 0), 95)
+  assert.deepEqual(gradeSeven.map(unit => unit.id), [
+    'kelas-vii-bilangan-bulat',
+    'kelas-vii-pecahan',
+    'kelas-vii-rasio',
+    'kelas-vii-plsv-ptlsv',
+    'kelas-vii-garis-sudut',
+    'kelas-vii-bangun-datar',
+    'kelas-vii-pengukuran-skala',
+    'kelas-vii-pola-aljabar',
+    'kelas-vii-peluang-dasar',
+    'kelas-vii-data'
+  ])
+  assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
+  for (const grade of ['VIII','IX','X','XI','XII']) {
+    assert.equal(getPracticeUnitsForGrade(grade).length, 0)
+  }
+})
