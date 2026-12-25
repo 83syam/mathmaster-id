@@ -187,3 +187,12 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - GitHub Actions run #70 untuk commit progres sebelumnya berstatus success. Ini membuktikan build/deploy workflow selesai, bukan uji fungsional aplikasi.
 - Progres keseluruhan tetap **35%** sampai pilot pembelajaran dan alur aplikasi diuji nyata.
 - Tidak ada perubahan kode aplikasi, Supabase, autentikasi, lisensi, data SATHORIK, atau layanan berbayar dalam langkah inspeksi ini.
+
+
+## Catatan pekerjaan lanjutan — 25 Desember 2026 (penguatan kendali mutu bank latihan)
+- Pemeriksaan terbaru repository main menunjukkan paket latihan kelas VII yang terintegrasi saat ini: Bilangan Bulat (5 soal), Pecahan dan Operasinya (10), Rasio dan Perbandingan (10), serta Persamaan dan Pertidaksamaan Linear (10).
+- GitHub Actions #122 untuk commit 0ed746996fb9562286ad8e2485b2a827609388c9 selesai dengan status success. Ini membuktikan workflow build/test/deploy berhasil, bukan pengujian siswa nyata atau persetujuan materi untuk publikasi kurikulum.
+- Menambahkan pemeriksaan otomatis umum: ID unit harus unik, metadata wajib terisi, kelas harus berada pada rentang VII–XII, setiap soal wajib memiliki empat opsi berbeda, tingkat kesulitan yang dikenal, pertanyaan, kunci, dan pembahasan.
+- Keempat paket latihan tersebut tetap merupakan latihan pilot terbatas kelas VII; kelas VIII–XII tidak diarahkan ke soal kelas VII. Paket materi draf belum otomatis menjadi materi resmi di katalog.
+- Estimasi progres keseluruhan tetap 35% sampai alur siswa, Owner, materi terbit, perangkat, dan rilis pilot diuji menyeluruh.
+- Tidak ada perubahan Supabase, skema data, akun, lisensi, konfigurasi billing, atau data SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
