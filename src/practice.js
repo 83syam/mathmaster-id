@@ -48,6 +48,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Sebuah pekerjaan diselesaikan 6 pekerja dalam 10 hari. Jika kemampuan setiap pekerja sama dan pekerjaan dibagi merata, waktu yang diperlukan 12 pekerja adalah …',options:['3 hari','5 hari','8 hari','20 hari'],answer:'5 hari',explanation:'Jumlah beban kerja tetap: 6 × 10 = 60 hari-orang. Dengan 12 pekerja, waktu = 60 ÷ 12 = 5 hari.'}
   ]
 }
+
+,{
+  id:'kelas-vii-plsv-ptlsv',
+  title:'Persamaan dan Pertidaksamaan Linear',
+  grade:'VII',
+  description:'Menyelesaikan persamaan satu variabel, pertidaksamaan, dan masalah kontekstual.',
+  questions:[
+    {level:'Dasar',question:'Nilai x yang memenuhi x + 7 = 15 adalah …',options:['6','7','8','22'],answer:'8',explanation:'Kurangi kedua ruas dengan 7: x = 15 − 7 = 8. Periksa: 8 + 7 = 15.'},
+    {level:'Dasar',question:'Nilai x yang memenuhi 4x = 28 adalah …',options:['6','7','8','24'],answer:'7',explanation:'Bagi kedua ruas dengan 4: x = 28 ÷ 4 = 7.'},
+    {level:'Dasar',question:'Jika x = 3, nilai 2x + 5 adalah …',options:['8','10','11','13'],answer:'11',explanation:'Substitusikan x = 3: 2(3) + 5 = 6 + 5 = 11.'},
+    {level:'Menengah',question:'Nilai x yang memenuhi 3x − 4 = 17 adalah …',options:['5','6','7','8'],answer:'7',explanation:'Tambahkan 4 pada kedua ruas: 3x = 21. Bagi 3: x = 7.'},
+    {level:'Menengah',question:'Nilai x yang memenuhi 2(x + 3) = 18 adalah …',options:['3','5','6','9'],answer:'6',explanation:'Bagi kedua ruas dengan 2: x + 3 = 9. Kurangi 3: x = 6.'},
+    {level:'Menengah',question:'Penyelesaian pertidaksamaan x − 2 ≤ 5 adalah …',options:['x ≤ 3','x ≤ 7','x ≥ 7','x < 7'],answer:'x ≤ 7',explanation:'Tambahkan 2 pada kedua ruas sehingga x ≤ 5 + 2, yaitu x ≤ 7.'},
+    {level:'Menengah',question:'Penyelesaian pertidaksamaan 3x > 12 adalah …',options:['x > 4','x < 4','x ≥ 4','x > 9'],answer:'x > 4',explanation:'Bagi kedua ruas dengan 3 yang positif; arah tanda tetap: x > 12 ÷ 3 = 4.'},
+    {level:'Tantangan',question:'Penyelesaian −2x < 10 adalah …',options:['x < −5','x > −5','x < 5','x > 5'],answer:'x > −5',explanation:'Bagi kedua ruas dengan −2. Karena pembaginya negatif, tanda pertidaksamaan dibalik: x > −5.'},
+    {level:'Tantangan',question:'Tiket masuk Rp5.000 dan setiap permainan Rp3.000. Uang Rina Rp20.000. Banyak permainan paling banyak yang dapat dimainkan adalah …',options:['4','5','6','7'],answer:'5',explanation:'Model: 5.000 + 3.000n ≤ 20.000. Maka 3.000n ≤ 15.000 sehingga n ≤ 5. Jadi paling banyak 5 permainan.'},
+    {level:'Tantangan',question:'Jumlah suatu bilangan dan 9 adalah 23. Bilangan tersebut adalah …',options:['12','13','14','32'],answer:'14',explanation:'Misalkan bilangan x. Persamaan x + 9 = 23, sehingga x = 23 − 9 = 14.'}
+  ]
+}
 ]
 
 export function getPracticeUnitsForGrade(grade) {
