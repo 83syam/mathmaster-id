@@ -133,12 +133,14 @@ Deno.serve(async (req: Request) => {
     if (action === 'activate') {
       const code = typeof body.code === 'string' ? body.code.trim().toUpperCase() : ''
       const kelas = typeof body.kelas === 'string' ? body.kelas.toUpperCase() : ''
+      const nama = typeof body.nama === 'string' ? body.nama.trim() : ''
       if (!ACCESS_CODE_RE.test(code)) return reply({ error: 'Format kode akses harus XXXX-XXXX-XXXX.' }, 400)
       if (!CLASSES.includes(kelas)) return reply({ error: 'Pilih kelas VII sampai XII.' }, 400)
+      if (nama.length < 2 || nama.length > 80) return reply({ error: 'Nama harus 2 sampai 80 karakter.' }, 400)
 
       const tokenHash = await hashAccessCode(code)
       const { data: activation, error: activationError } = await db.rpc('mm_aktifkan_kode_akses', {
-        p_token_hash: tokenHash, p_kelas: kelas
+        p_token_hash: tokenHash, p_nama: nama, p_kelas: kelas
       })
       if (activationError) return reply({ error: 'Aktivasi kode gagal diproses.' }, 500)
       if (!activation?.success) return reply({ error: activation?.error || 'Kode akses tidak dapat digunakan.' }, 403)
