@@ -79,7 +79,7 @@ grant execute on function public.mm_buat_kode_akses(integer) to authenticated;
 
 -- Atomic first activation: create an anonymous student profile and bind the
 -- license to it. Re-entry on a second device returns the same student profile.
-create or replace function public.mm_aktifkan_kode_akses(p_token_hash text, p_kelas text)
+create or replace function public.mm_aktifkan_kode_akses(p_token_hash text, p_nama text, p_kelas text)
 returns jsonb
 language plpgsql
 security definer
@@ -92,7 +92,10 @@ begin
   if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then
     return jsonb_build_object('success', false, 'error', 'Kode akses tidak valid.');
   end if;
-  if p_kelas not in ('VII','VIII','IX','X','XI','XII') then
+  if p_nama is null or length(btrim(p_nama)) < 2 or length(btrim(p_nama)) > 80 then
+    return jsonb_build_object('success', false, 'error', 'Nama harus 2 sampai 80 karakter.');
+  end if;
+  if p_kelas is null or p_kelas not in ('VII','VIII','IX','X','XI','XII') then
     return jsonb_build_object('success', false, 'error', 'Pilih kelas VII sampai XII.');
   end if;
 
@@ -107,7 +110,7 @@ begin
 
   if v_license.status = 'tersedia' then
     insert into public.mm_siswa(nama, kelas, status)
-    values ('Siswa', p_kelas, 'aktif')
+    values (btrim(p_nama), p_kelas, 'aktif')
     returning * into v_student;
 
     update public.mm_lisensi
@@ -144,5 +147,5 @@ begin
 end;
 $function$;
 
-revoke all on function public.mm_aktifkan_kode_akses(text,text) from public, anon, authenticated;
-grant execute on function public.mm_aktifkan_kode_akses(text,text) to service_role;
+revoke all on function public.mm_aktifkan_kode_akses(text,text,text) from public, anon, authenticated;
+grant execute on function public.mm_aktifkan_kode_akses(text,text,text) to service_role;
