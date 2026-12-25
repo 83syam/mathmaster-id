@@ -24,5 +24,8 @@ jobs:
         with:
           deno-version: v2.x
 
+      - name: Install npm dependencies for Deno
+        run: deno install
+
       - name: Type-check mm-auth-siswa
         run: deno check supabase/functions/mm-auth-siswa/index.ts
