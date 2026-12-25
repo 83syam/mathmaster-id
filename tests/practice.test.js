@@ -17,3 +17,18 @@ test('setiap soal memiliki empat pilihan, satu kunci yang tersedia, dan pembahas
     assert.ok(question.explanation.length > 30)
   }
 })
+
+test('paket latihan pecahan kelas VII berisi 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-pecahan')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.ok(unit.questions.some(q=>q.level==='Dasar'))
+  assert.ok(unit.questions.some(q=>q.level==='Menengah'))
+  assert.ok(unit.questions.some(q=>q.level==='Tantangan'))
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
