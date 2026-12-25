@@ -41,3 +41,21 @@ test('kunci paket pecahan sesuai hasil hitung independen', () => {
     assert.equal(new Set(q.options).size,4,'Pilihan jawaban harus berbeda')
   }
 })
+
+test('paket rasio kelas VII memiliki 10 soal, kunci valid, dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-rasio')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+test('kunci jawaban rasio dihitung sesuai konsep perbandingan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-rasio')
+  assert.deepEqual(unit.questions.map(q=>q.answer),['2 : 3','3 : 2','8 : 10','8 gelas','3 km','30 km/liter','Rp49.000','20 tahun','6 liter','5 hari'])
+})
