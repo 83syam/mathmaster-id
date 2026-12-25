@@ -1,0 +1,99 @@
+name: MathMaster ID - Pemeriksaan Otomatis Harian
+
+on:
+  schedule:
+    # 08.00 WIB setiap hari (01.00 UTC)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "materi/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/quality-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mathmaster-quality-check
+  cancel-in-progress: true
+
+jobs:
+  quality-check:
+    name: Tes aplikasi dan inventaris materi
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ambil kode repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pasang dependensi
+        run: npm install
+
+      - name: Jalankan tes otomatis
+        run: npm test
+
+      - name: Uji build aplikasi
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://ypdtvhbyzcjevlhhemjr.supabase.co
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'sb_publishable_ULjwdZFH-VbOxD_kXMaqXw_v3o8kIjc' }}
+
+      - name: Buat inventaris materi dan laporan
+        shell: bash
+        run: |
+          mkdir -p quality-report
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+
+          const root = 'materi';
+          const files = [];
+          function walk(dir) {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) files.push(full);
+            }
+          }
+          walk(root);
+          const grades = ['vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+          const lines = [
+            '# Laporan pemeriksaan MathMaster ID',
+            '',
+            `Tanggal UTC: ${new Date().toISOString()}`,
+            `Jumlah berkas Markdown: ${files.length}`,
+            '',
+            '## Inventaris per kelas',
+          ];
+          for (const grade of grades) {
+            const matches = files.filter(file => file.toLowerCase().includes(`kelas-${grade}`));
+            lines.push(`- Kelas ${grade.toUpperCase()}: ${matches.length} berkas`);
+          }
+          const empty = files.filter(file => fs.statSync(file).size === 0);
+          lines.push('', '## Pemeriksaan berkas kosong', `- Berkas kosong: ${empty.length}`);
+          if (empty.length) for (const file of empty) lines.push(`  - ${file}`);
+          lines.push('', '> Inventaris ini memeriksa keberadaan dan ukuran berkas, bukan memvalidasi kebenaran konsep matematika. Validasi konsep tetap memerlukan penelaahan materi dan soal.');
+          fs.writeFileSync('quality-report/laporan.md', lines.join('\n') + '\n');
+          console.log(lines.join('\n'));
+          if (empty.length) process.exitCode = 1;
+          NODE
+
+      - name: Simpan laporan pemeriksaan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mathmaster-quality-report
+          path: quality-report/
+          if-no-files-found: ignore
+          retention-days: 14
