@@ -67,6 +67,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Jumlah suatu bilangan dan 9 adalah 23. Bilangan tersebut adalah …',options:['12','13','14','32'],answer:'14',explanation:'Misalkan bilangan x. Persamaan x + 9 = 23, sehingga x = 23 − 9 = 14.'}
   ]
 }
+,
+{
+  id:'kelas-vii-garis-sudut',
+  title:'Garis dan Sudut',
+  grade:'VII',
+  description:'Latihan bertahap tentang sudut berpelurus, berpenyiku, bertolak belakang, sudut pada garis sejajar, dan pembagi sudut.',
+  questions:[
+    {level:'Dasar',question:'Dua sudut saling berpenyiku. Jika salah satunya 35°, besar sudut yang lain adalah …',options:['45°','55°','65°','145°'],answer:'55°',explanation:'Sudut berpenyiku jumlahnya 90°. Jadi sudut lainnya = 90° − 35° = 55°.'},
+    {level:'Dasar',question:'Dua sudut saling berpelurus. Jika salah satunya 128°, besar sudut yang lain adalah …',options:['42°','52°','62°','128°'],answer:'52°',explanation:'Sudut berpelurus jumlahnya 180°. Jadi sudut lainnya = 180° − 128° = 52°.'},
+    {level:'Dasar',question:'Dua garis berpotongan membentuk sudut bertolak belakang. Jika salah satu sudut 73°, sudut yang bertolak belakang dengannya adalah …',options:['17°','73°','107°','287°'],answer:'73°',explanation:'Sudut-sudut yang bertolak belakang besarnya sama. Karena sudut pertama 73°, sudut pasangannya juga 73°.'},
+    {level:'Menengah',question:'Dua sudut berpelurus masing-masing besarnya  (2x + 10)° dan  (x + 20)°. Nilai x adalah …',options:['40','45','50','60'],answer:'50',explanation:'Jumlah sudut berpelurus 180°. Maka (2x + 10) + (x + 20) = 180, sehingga 3x + 30 = 180 dan x = 50.'},
+    {level:'Menengah',question:'Dua garis sejajar dipotong sebuah garis. Jika sudut sehadap pertama 68°, besar sudut sehadap pasangannya adalah …',options:['22°','68°','112°','122°'],answer:'68°',explanation:'Pada dua garis sejajar yang dipotong garis transversal, sudut-sudut sehadap besarnya sama. Jadi sudut pasangannya 68°.'},
+    {level:'Menengah',question:'Dua garis sejajar dipotong sebuah garis. Jika salah satu sudut dalam sepihak 112°, besar sudut dalam sepihak pasangannya adalah …',options:['58°','68°','78°','112°'],answer:'68°',explanation:'Sudut dalam sepihak pada dua garis sejajar jumlahnya 180°. Jadi sudut pasangannya = 180° − 112° = 68°.'},
+    {level:'Menengah',question:'Tiga sudut di sekitar satu titik masing-masing 90°, 120°, dan 70°. Besar sudut keempat adalah …',options:['60°','70°','80°','90°'],answer:'80°',explanation:'Jumlah sudut di sekitar satu titik adalah 360°. Sudut keempat = 360° − (90° + 120° + 70°) = 80°.'},
+    {level:'Tantangan',question:'Sebuah sudut lurus dibagi menjadi dua sudut, yaitu 2x° dan x°. Nilai x adalah …',options:['45°','60°','90°','120°'],answer:'60°',explanation:'Sudut lurus besarnya 180°. Maka 2x + x = 180°, sehingga 3x = 180° dan x = 60°.'},
+    {level:'Tantangan',question:'Pada dua garis sejajar yang dipotong garis transversal, salah satu sudut luar besarnya 125°. Sudut luar berseberangan dengannya adalah …',options:['55°','65°','125°','235°'],answer:'125°',explanation:'Sudut-sudut luar berseberangan pada dua garis sejajar besarnya sama. Jadi sudut pasangannya 125°.'},
+    {level:'Tantangan',question:'Sebuah sudut 84° dibagi dua sama besar oleh pembagi sudut. Besar setiap bagian adalah …',options:['21°','32°','42°','48°'],answer:'42°',explanation:'Pembagi sudut membagi sudut menjadi dua bagian sama besar. Jadi 84° ÷ 2 = 42°.'}
+  ]
+}
 ]
 
 export function getPracticeUnitsForGrade(grade) {
