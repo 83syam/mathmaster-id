@@ -133,7 +133,7 @@ export const practiceUnits = [{
   questions:[
     {level:'Dasar',question:'Pola 5, 8, 11, 14, … bertambah dengan aturan yang sama. Suku berikutnya adalah …',options:['15','16','17','18'],answer:'17',explanation:'Setiap suku bertambah 3. Jadi suku berikutnya = 14 + 3 = 17.'},
     {level:'Dasar',question:'Pola 2, 6, 18, 54, … diperoleh dengan mengalikan setiap suku dengan 3. Suku berikutnya adalah …',options:['108','132','162','216'],answer:'162',explanation:'Aturannya dikalikan 3. Maka 54 × 3 = 162.'},
-    {level:'Dasar',question:'Suku ke-5 dari pola 1, 4, 9, 16, 25, … adalah …',options:['16','20','24','25'],answer:'25',explanation:'Pola tersebut adalah kuadrat bilangan asli: 1², 2², 3², 4², 5². Suku kelima = 5² = 25.'},
+    {level:'Dasar',question:'Suku ke-5 dari pola 1, 4, 9, 16, … adalah …',options:['16','20','24','25'],answer:'25',explanation:'Pola tersebut adalah kuadrat bilangan asli: 1², 2², 3², 4², 5². Suku kelima = 5² = 25.'},
     {level:'Menengah',question:'Pola aritmetika memiliki suku pertama 7 dan beda 4. Nilai suku ke-6 adalah …',options:['23','25','27','31'],answer:'27',explanation:'Uₙ = a + (n − 1)b. U₆ = 7 + (6 − 1) × 4 = 7 + 20 = 27.'},
     {level:'Menengah',question:'Banyak batang untuk membuat n persegi berjajar yang setiap persegi baru berbagi satu sisi adalah 3n + 1. Banyak batang untuk 5 persegi adalah …',options:['15','16','18','20'],answer:'16',explanation:'Substitusikan n = 5: 3(5) + 1 = 15 + 1 = 16 batang.'},
     {level:'Menengah',question:'Sederhanakan 5x + 3x − 2.',options:['8x − 2','8x + 2','15x − 2','8 − 2x'],answer:'8x − 2',explanation:'Suku 5x dan 3x sejenis, sehingga koefisiennya dijumlahkan: 5x + 3x = 8x. Konstanta −2 tetap.'},
