@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Run unit tests
+        run: npm test
       - name: Build frontend with public Supabase configuration
         run: npm run build
         env:
