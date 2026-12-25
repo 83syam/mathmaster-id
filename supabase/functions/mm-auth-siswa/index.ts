@@ -184,6 +184,43 @@ Deno.serve(async (req: Request) => {
       })
     }
 
+    if (action === 'sync_practice_results') {
+      const { data: device, error: deviceError } = await db.from('mm_perangkat')
+        .select('id, siswa_id').eq('auth_user_id', user.id).eq('device_id', deviceId)
+        .is('revoked_at', null).maybeSingle()
+      if (deviceError) return reply({ error: 'Gagal memeriksa perangkat' }, 500)
+      if (!device) return reply({ error: 'Sesi perangkat tidak aktif' }, 401)
+      const { data: student, error: studentError } = await db.from('mm_siswa')
+        .select('id, kelas, status').eq('id', device.siswa_id).maybeSingle()
+      if (studentError) return reply({ error: 'Gagal memeriksa akun siswa' }, 500)
+      if (!student || student.status !== 'aktif') return reply({ error: 'Akun siswa tidak aktif' }, 403)
+      const license = await getActiveLicense(student.id)
+      if (!license) return reply({ error: 'Lisensi tidak aktif atau kedaluwarsa' }, 403)
+      const offline = await refreshOnlineLicense(license.id)
+      const items = Array.isArray(body.items) ? body.items : []
+      if (items.length < 1 || items.length > 50) return reply({ error: 'Kirim 1 sampai 50 hasil per kelompok.' }, 400)
+      const rows = []
+      for (const item of items) {
+        if (!item || typeof item !== 'object' || !validUuid(item.id) ||
+            typeof item.soal_id !== 'string' || !/^[A-Za-z0-9._:-]{1,100}$/.test(item.soal_id) ||
+            typeof item.jawaban !== 'string' || item.jawaban.length > 120 ||
+            typeof item.benar !== 'boolean' ||
+            !Number.isInteger(item.waktu_jawab_detik) || item.waktu_jawab_detik < 0 || item.waktu_jawab_detik > 86400) {
+          return reply({ error: 'Ada hasil latihan dengan format tidak valid.' }, 400)
+        }
+        rows.push({
+          id: item.id, siswa_id: student.id, materi_id: null, versi_materi_id: null,
+          soal_id: item.soal_id, jawaban: { value: item.jawaban },
+          benar: item.benar, waktu_jawab_detik: item.waktu_jawab_detik
+        })
+      }
+      const { error } = await db.from('mm_hasil_latihan').upsert(rows, {
+        onConflict: 'id', ignoreDuplicates: true
+      })
+      if (error) return reply({ error: 'Gagal menyimpan hasil latihan.' }, 500)
+      return reply({ success: true, synced_ids: rows.map(row => row.id), lisensi: offline })
+    }
+
     if (action === 'lessons' || action === 'save_progress') {
       const { data: device, error: deviceError } = await db.from('mm_perangkat')
         .select('id, siswa_id').eq('auth_user_id', user.id).eq('device_id', deviceId)
