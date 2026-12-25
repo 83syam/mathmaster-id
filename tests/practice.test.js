@@ -32,3 +32,12 @@ test('paket latihan pecahan kelas VII berisi 10 soal bertingkat dengan kunci dan
     assert.ok(q.explanation.length>30)
   }
 })
+
+test('kunci paket pecahan sesuai hasil hitung independen', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-pecahan')
+  const expected=['3/4','2/4','1/3','5/7','7/12','5/8','2/5','5/4','35%','Rp30.000']
+  assert.deepEqual(unit.questions.map(q=>q.answer),expected)
+  for(const q of unit.questions){
+    assert.equal(new Set(q.options).size,4,'Pilihan jawaban harus berbeda')
+  }
+})
