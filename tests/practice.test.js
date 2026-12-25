@@ -152,3 +152,19 @@ test('paket pengukuran dan skala kelas VII memiliki 10 soal dengan kunci teruji'
     assert.ok(q.explanation.length>30)
   }
 })
+
+
+test('paket pola bilangan dan bentuk aljabar kelas VII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-pola-aljabar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['17','162','25','27','16','8x − 2','2a + 12','6x − 12','6','5x + 4.000'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
