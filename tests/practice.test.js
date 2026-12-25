@@ -68,3 +68,17 @@ test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.equal(getDefaultPracticeUnit('VIII'),null)
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
+
+test('paket PLSV dan PtLSV kelas VII memiliki 10 soal dan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-plsv-ptlsv')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.answer),['8','7','11','7','6','x ≤ 7','x > 4','x > −5','5','14'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
