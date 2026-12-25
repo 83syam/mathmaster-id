@@ -183,6 +183,27 @@ export const practiceUnits = [{
   ]
 }
 
+
+,
+{
+  id:'kelas-viii-spldv',
+  title:'Sistem Persamaan Linear Dua Variabel',
+  grade:'VIII',
+  description:'Latihan bertahap tentang pasangan solusi, substitusi, eliminasi, pemodelan, dan banyaknya solusi SPLDV.',
+  questions:[
+    {level:'Dasar',question:'Pasangan (3, 2) memenuhi persamaan 2x + y = …',options:['6','7','8','9'],answer:'8',explanation:'Substitusikan x = 3 dan y = 2: 2(3) + 2 = 6 + 2 = 8.'},
+    {level:'Dasar',question:'Manakah pasangan yang memenuhi x + y = 9?',options:['(2, 6)','(3, 6)','(4, 4)','(5, 5)'],answer:'(3, 6)',explanation:'Periksa jumlah setiap pasangan. Untuk (3, 6), diperoleh 3 + 6 = 9 sehingga memenuhi persamaan.'},
+    {level:'Dasar',question:'Jika x + y = 10 dan x = 4, nilai y adalah …',options:['4','5','6','14'],answer:'6',explanation:'Substitusikan x = 4: 4 + y = 10. Kurangi kedua ruas dengan 4 sehingga y = 6.'},
+    {level:'Menengah',question:'Penyelesaian sistem x + y = 8 dan x − y = 2 adalah …',options:['(3, 5)','(5, 3)','(6, 2)','(4, 4)'],answer:'(5, 3)',explanation:'Jumlahkan kedua persamaan: 2x = 10 sehingga x = 5. Substitusi ke x + y = 8 memberi y = 3. Jadi (x, y) = (5, 3).'},
+    {level:'Menengah',question:'Penyelesaian sistem 2x + y = 11 dan x + y = 7 adalah …',options:['(3, 4)','(4, 3)','(5, 1)','(2, 5)'],answer:'(4, 3)',explanation:'Kurangkan persamaan kedua dari pertama: x = 4. Substitusi ke x + y = 7 menghasilkan y = 3.'},
+    {level:'Menengah',question:'Dari x + y = 9 diperoleh y = 9 − x. Jika disubstitusikan ke 2x + y = 14, nilai x adalah …',options:['3','4','5','6'],answer:'5',explanation:'2x + (9 − x) = 14, sehingga x + 9 = 14 dan x = 5. Nilai y kemudian 4.'},
+    {level:'Menengah',question:'Sistem 2x + 2y = 12 dan x + y = 6 memiliki …',options:['tepat satu solusi','tidak memiliki solusi','tak hingga banyak solusi','tepat dua solusi'],answer:'tak hingga banyak solusi',explanation:'Persamaan pertama merupakan dua kali persamaan kedua. Keduanya menggambarkan garis yang sama, sehingga setiap pasangan pada garis x + y = 6 merupakan solusi.'},
+    {level:'Tantangan',question:'Sistem x + y = 5 dan x + y = 8 memiliki …',options:['tepat satu solusi','tidak memiliki solusi','tak hingga banyak solusi','tepat tiga solusi'],answer:'tidak memiliki solusi',explanation:'Jumlah x + y tidak mungkin sekaligus 5 dan 8. Kedua garis sejajar dan berbeda, sehingga tidak berpotongan.'},
+    {level:'Tantangan',question:'Harga 2 roti dan 1 susu Rp19.000, sedangkan 1 roti dan 1 susu Rp12.000. Harga satu roti adalah …',options:['Rp5.000','Rp6.000','Rp7.000','Rp8.000'],answer:'Rp7.000',explanation:'Misalkan r harga roti dan s harga susu dalam ribuan rupiah. 2r + s = 19 dan r + s = 12. Kurangkan persamaan kedua dari pertama: r = 7, jadi harga roti Rp7.000.'},
+    {level:'Tantangan',question:'Jumlah dua bilangan adalah 26 dan selisih bilangan pertama dengan kedua adalah 8. Pasangan bilangan (pertama, kedua) adalah …',options:['(17, 9)','(16, 10)','(18, 8)','(15, 11)'],answer:'(17, 9)',explanation:'Misalkan bilangan pertama x dan kedua y. x + y = 26 dan x − y = 8. Jumlahkan persamaan: 2x = 34 sehingga x = 17. Maka y = 9.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
