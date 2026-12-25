@@ -124,6 +124,65 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Mengapa 1 m² sama dengan 10.000 cm², bukan 100 cm²?',options:['Karena luas memiliki dua dimensi yang masing-masing dikonversi 100','Karena 1 m sama dengan 10.000 cm','Karena satuan luas tidak perlu dikonversi','Karena 100 dikalikan 1 saja'],answer:'Karena luas memiliki dua dimensi yang masing-masing dikonversi 100',explanation:'Luas mengalikan panjang dan lebar. Karena 1 m = 100 cm, maka 1 m² = 100 cm × 100 cm = 10.000 cm².'}
   ]
 }
+,
+{
+  id:'kelas-vii-pola-aljabar',
+  title:'Pola Bilangan dan Bentuk Aljabar',
+  grade:'VII',
+  description:'Latihan bertahap tentang pola bilangan, suku ke-n, variabel, suku sejenis, distributif, dan substitusi.',
+  questions:[
+    {level:'Dasar',question:'Pola 5, 8, 11, 14, … bertambah dengan aturan yang sama. Suku berikutnya adalah …',options:['15','16','17','18'],answer:'17',explanation:'Setiap suku bertambah 3. Jadi suku berikutnya = 14 + 3 = 17.'},
+    {level:'Dasar',question:'Pola 2, 6, 18, 54, … diperoleh dengan mengalikan setiap suku dengan 3. Suku berikutnya adalah …',options:['108','132','162','216'],answer:'162',explanation:'Aturannya dikalikan 3. Maka 54 × 3 = 162.'},
+    {level:'Dasar',question:'Suku ke-5 dari pola 1, 4, 9, 16, … adalah …',options:['16','20','24','25'],answer:'25',explanation:'Pola tersebut adalah kuadrat bilangan asli: 1², 2², 3², 4², 5². Suku kelima = 5² = 25.'},
+    {level:'Menengah',question:'Pola aritmetika memiliki suku pertama 7 dan beda 4. Nilai suku ke-6 adalah …',options:['23','25','27','31'],answer:'27',explanation:'Uₙ = a + (n − 1)b. U₆ = 7 + (6 − 1) × 4 = 7 + 20 = 27.'},
+    {level:'Menengah',question:'Banyak batang untuk membuat n persegi berjajar yang setiap persegi baru berbagi satu sisi adalah 3n + 1. Banyak batang untuk 5 persegi adalah …',options:['15','16','18','20'],answer:'16',explanation:'Substitusikan n = 5: 3(5) + 1 = 15 + 1 = 16 batang.'},
+    {level:'Menengah',question:'Sederhanakan 5x + 3x − 2.',options:['8x − 2','8x + 2','15x − 2','8 − 2x'],answer:'8x − 2',explanation:'Suku 5x dan 3x sejenis, sehingga koefisiennya dijumlahkan: 5x + 3x = 8x. Konstanta −2 tetap.'},
+    {level:'Menengah',question:'Bentuk sederhana dari 4a + 7 − 2a + 5 adalah …',options:['2a + 12','6a + 12','2a + 2','6a + 2'],answer:'2a + 12',explanation:'Gabungkan suku sejenis: 4a − 2a = 2a dan 7 + 5 = 12. Hasilnya 2a + 12.'},
+    {level:'Tantangan',question:'Hasil pengembangan dari 3(2x − 4) adalah …',options:['6x − 12','6x − 4','5x − 12','6x + 12'],answer:'6x − 12',explanation:'Gunakan sifat distributif: 3 × 2x = 6x dan 3 × (−4) = −12. Jadi hasilnya 6x − 12.'},
+    {level:'Tantangan',question:'Nilai 2p² − 3q untuk p = 3 dan q = 4 adalah …',options:['0','6','12','24'],answer:'6',explanation:'Substitusikan nilai: 2(3²) − 3(4) = 2(9) − 12 = 18 − 12 = 6.'},
+    {level:'Tantangan',question:'Harga satu buku adalah Rp x. Jika membeli 5 buku dan membayar biaya sampul Rp4.000 satu kali, bentuk aljabar total biaya adalah …',options:['5x + 4.000','5(x + 4.000)','x + 20.000','4.000x + 5'],answer:'5x + 4.000',explanation:'Biaya lima buku adalah 5 × x = 5x. Biaya sampul hanya dibayar satu kali, yaitu Rp4.000. Totalnya 5x + 4.000.'}
+  ]
+}
+
+,{
+  id:'kelas-vii-peluang-dasar',
+  title:'Peluang Dasar',
+  grade:'VII',
+  description:'Latihan bertahap tentang ruang sampel, kejadian, peluang teoretis, komplemen, dan frekuensi relatif.',
+  questions:[
+    {level:'Dasar',question:'Ruang sampel pelemparan satu koin yang memiliki sisi angka dan gambar adalah …',options:['{angka, gambar}','{1, 2}','{angka saja}','{gambar saja}'],answer:'{angka, gambar}',explanation:'Satu koin memiliki dua hasil yang mungkin, yaitu angka dan gambar. Keduanya membentuk ruang sampel.'},
+    {level:'Dasar',question:'Sebuah dadu adil bersisi enam dilempar. Banyak titik sampel dalam ruang sampelnya adalah …',options:['4','5','6','7'],answer:'6',explanation:'Ruang sampel dadu adalah {1, 2, 3, 4, 5, 6}, sehingga terdapat enam titik sampel.'},
+    {level:'Dasar',question:'Pada pelemparan sebuah dadu adil, peluang muncul bilangan ganjil adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/2',explanation:'Bilangan ganjil adalah {1, 3, 5}, ada 3 hasil dari 6 hasil yang sama mungkin. Peluangnya 3/6 = 1/2.'},
+    {level:'Menengah',question:'Pada pelemparan sebuah dadu adil, peluang muncul angka lebih dari 4 adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/3',explanation:'Angka yang lebih dari 4 adalah {5, 6}. Ada 2 hasil yang mendukung dari 6 hasil, sehingga peluangnya 2/6 = 1/3.'},
+    {level:'Menengah',question:'Pada pelemparan sebuah dadu bersisi enam, peluang muncul angka 8 adalah …',options:['0','1/6','1/2','1'],answer:'0',explanation:'Angka 8 tidak terdapat dalam ruang sampel dadu {1, 2, 3, 4, 5, 6}. Kejadian ini mustahil sehingga peluangnya 0.'},
+    {level:'Menengah',question:'Jika peluang kejadian A adalah 3/8, peluang kejadian bukan A adalah …',options:['3/8','5/8','1/8','8/3'],answer:'5/8',explanation:'Peluang komplemen memenuhi P(bukan A) = 1 − P(A) = 1 − 3/8 = 5/8.'},
+    {level:'Menengah',question:'Dalam 40 kali pelemparan koin, sisi gambar muncul 18 kali. Frekuensi relatif sisi gambar adalah …',options:['18%','40%','45%','55%'],answer:'45%',explanation:'Frekuensi relatif = banyak kemunculan ÷ banyak percobaan = 18/40 = 0,45 = 45%.'},
+    {level:'Tantangan',question:'Dua koin adil dilempar bersamaan. Ruang sampel pasangan berurutan yang benar adalah …',options:['{(A,A), (A,G), (G,A), (G,G)}','{(A,A), (G,G)}','{A, G}','{(A,G), (G,A), (G,G)}'],answer:'{(A,A), (A,G), (G,A), (G,G)}',explanation:'Setiap koin memiliki dua kemungkinan. Pasangan berurutan menghasilkan empat hasil: AA, AG, GA, dan GG.'},
+    {level:'Tantangan',question:'Dua koin adil dilempar bersamaan. Peluang muncul tepat satu sisi gambar adalah …',options:['1/4','1/3','1/2','3/4'],answer:'1/2',explanation:'Hasil tepat satu gambar adalah (A,G) dan (G,A), yaitu 2 dari 4 hasil yang sama mungkin. Peluangnya 2/4 = 1/2.'},
+    {level:'Tantangan',question:'Pernyataan yang tepat tentang peluang 1/6 munculnya angka 6 pada dadu adil adalah …',options:['Angka 6 pasti muncul tepat sekali setiap enam lemparan','Angka 6 tidak mungkin muncul berurutan','Peluang 1/6 tidak menjamin angka 6 muncul tepat sekali dalam setiap enam lemparan','Angka 6 hanya dapat muncul pada lemparan keenam'],answer:'Peluang 1/6 tidak menjamin angka 6 muncul tepat sekali dalam setiap enam lemparan',explanation:'Peluang menyatakan ukuran kemungkinan, bukan jadwal hasil. Dalam enam lemparan, angka 6 dapat muncul nol kali, sekali, atau lebih dari sekali.'}
+  ]
+}
+
+,
+{
+  id:'kelas-vii-data',
+  title:'Penyajian dan Analisis Data',
+  grade:'VII',
+  description:'Latihan bertahap tentang tabel frekuensi, diagram, mean, median, modus, jangkauan, dan penafsiran data.',
+  questions:[
+    {level:'Dasar',question:'Data banyak buku yang dibaca 7 siswa adalah 2, 3, 3, 4, 5, 5, 6. Mean data tersebut adalah …',options:['3','4','5','6'],answer:'4',explanation:'Jumlah data = 2 + 3 + 3 + 4 + 5 + 5 + 6 = 28. Mean = 28 ÷ 7 = 4 buku.'},
+    {level:'Dasar',question:'Median dari data terurut 2, 3, 3, 4, 5, 5, 6 adalah …',options:['3','4','5','6'],answer:'4',explanation:'Ada tujuh data. Median adalah data keempat setelah diurutkan, yaitu 4.'},
+    {level:'Dasar',question:'Modus dari data 2, 3, 3, 4, 5, 5, 6 adalah …',options:['2 dan 6','3 saja','5 saja','3 dan 5'],answer:'3 dan 5',explanation:'Nilai 3 muncul dua kali dan nilai 5 juga muncul dua kali. Keduanya paling sering muncul, sehingga data memiliki dua modus.'},
+    {level:'Menengah',question:'Jangkauan data 2, 3, 3, 4, 5, 5, 6 adalah …',options:['3','4','5','6'],answer:'4',explanation:'Jangkauan = nilai terbesar − nilai terkecil = 6 − 2 = 4.'},
+    {level:'Menengah',question:'Rata-rata dari 4, 6, 8, dan 10 adalah …',options:['6','7','8','9'],answer:'7',explanation:'Jumlah data = 4 + 6 + 8 + 10 = 28. Banyak data 4, sehingga mean = 28 ÷ 4 = 7.'},
+    {level:'Menengah',question:'Median dari data 2, 4, 7, dan 9 adalah …',options:['4','5','5,5','7'],answer:'5,5',explanation:'Banyak data genap, jadi median adalah rata-rata dua nilai tengah: (4 + 7) ÷ 2 = 5,5.'},
+    {level:'Menengah',question:'Dalam survei 40 siswa, 10 siswa memilih berjalan kaki. Persentase siswa yang berjalan kaki adalah …',options:['10%','20%','25%','40%'],answer:'25%',explanation:'Persentase = 10 ÷ 40 × 100% = 25%.'},
+    {level:'Tantangan',question:'Dari 20 siswa, 8 memilih naik motor. Besar sudut sektor diagram lingkaran untuk kategori tersebut adalah …',options:['72°','90°','120°','144°'],answer:'144°',explanation:'Sudut sektor = frekuensi ÷ jumlah data × 360° = 8 ÷ 20 × 360° = 144°.'},
+    {level:'Tantangan',question:'Diagram yang paling sesuai untuk menunjukkan perubahan suhu setiap jam selama satu hari adalah …',options:['Diagram batang kategori','Diagram garis','Diagram lingkaran','Tabel tanpa urutan waktu'],answer:'Diagram garis',explanation:'Diagram garis sesuai untuk menunjukkan perubahan nilai menurut urutan waktu. Titik pengamatan dihubungkan secara berurutan.'},
+    {level:'Tantangan',question:'Penelitian kebiasaan olahraga seluruh siswa hanya mengambil sampel dari anggota klub olahraga. Masalah utama sampel tersebut adalah …',options:['Sampel pasti terlalu besar','Sampel tidak memiliki data numerik','Sampel berpotensi bias dan tidak mewakili seluruh siswa','Semua anggota klub pasti menjawab sama'],answer:'Sampel berpotensi bias dan tidak mewakili seluruh siswa',explanation:'Anggota klub olahraga cenderung lebih aktif berolahraga daripada siswa umum. Sampel seperti ini berpotensi bias sehingga kesimpulannya tidak mewakili seluruh siswa.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
