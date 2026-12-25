@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { saveVerifiedSession, readOfflineSession, saveOfflineLessons, readOfflineLessons } from '../src/offline.js'
+import { saveVerifiedSession, readOfflineSession, saveOfflineLessons, readOfflineLessons, removeOfflineLesson, MAX_OFFLINE_LESSONS, MAX_OFFLINE_LESSONS_BYTES } from '../src/offline.js'
 
 function storageMock() {
   const map = new Map()
@@ -24,4 +24,18 @@ test('offline lesson packages are stored and restored per student', () => {
   assert.equal(saveOfflineLessons(storage,'s1',lessons),true)
   assert.deepEqual(readOfflineLessons(storage,'s1'),lessons)
   assert.deepEqual(readOfflineLessons(storage,'s2'),[])
+})
+
+test('offline storage enforces lesson-count and size limits and supports removal', () => {
+  const storage=storageMock()
+  const lessons=Array.from({length:MAX_OFFLINE_LESSONS},(_,i)=>({id:'m'+i,judul:'Materi '+i}))
+  assert.equal(saveOfflineLessons(storage,'s1',lessons),true)
+  assert.equal(saveOfflineLessons(storage,'s1',[...lessons,{id:'overflow'}]),false)
+  assert.equal(removeOfflineLesson(storage,'s1','m0'),true)
+  assert.equal(readOfflineLessons(storage,'s1').length,MAX_OFFLINE_LESSONS-1)
+  assert.equal(saveOfflineLessons(storage,'s1',[{id:'huge',konten:'x'.repeat(MAX_OFFLINE_LESSONS_BYTES)}]),false)
+})
+test('offline package storage failure is reported without throwing', () => {
+  const storage={getItem:()=>null,setItem:()=>{throw new Error('quota exceeded')}}
+  assert.equal(saveOfflineLessons(storage,'s1',[{id:'m1'}]),false)
 })
