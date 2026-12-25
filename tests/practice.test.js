@@ -168,3 +168,19 @@ test('paket pola bilangan dan bentuk aljabar kelas VII memiliki 10 soal bertingk
     assert.ok(q.explanation.length>30)
   }
 })
+
+
+test('paket peluang dasar kelas VII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-peluang-dasar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['{angka, gambar}','6','1/2','1/3','0','5/8','45%','{(A,A), (A,G), (G,A), (G,G)}','1/2','Peluang 1/6 tidak menjamin angka 6 muncul tepat sekali dalam setiap enam lemparan'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
