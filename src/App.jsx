@@ -1,3 +1,4 @@
+import { evaluateMath } from './math.js'
 import React, { useEffect, useMemo, useState } from 'react'
 import { supabase, isSupabaseConfigured } from './supabase'
 
@@ -15,16 +16,7 @@ const lessons = [
 ]
 function readSaved(){try{const value=JSON.parse(localStorage.getItem('mmid_saved')||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch{return []}}
 function readProgress(){try{const value=JSON.parse(localStorage.getItem('mmid_progress')||'{"answered":0,"correct":0}');return {answered:Math.max(0,Number(value.answered)||0),correct:Math.max(0,Number(value.correct)||0)}}catch{return {answered:0,correct:0}}}
-function evaluateMath(expression){
-  const tokens=expression.match(/\d+(?:\.\d+)?|[()+*/%\-]/g)||[]
-  if(tokens.join('')!==expression.replace(/\s+/g,''))throw new Error('Karakter tidak diizinkan')
-  let i=0
-  const primary=()=>{const t=tokens[i++];if(t==='('){const v=add();if(tokens[i++]!==')')throw new Error('Kurung belum lengkap');return v}if(t==='-')return -primary();if(t==='+')return primary();if(t===undefined||!/^\d/.test(t))throw new Error('Angka tidak valid');return Number(t)}
-  const term=()=>{let v=primary();while(tokens[i]==='*'||tokens[i]==='/'||tokens[i]==='%'){const op=tokens[i++],b=primary();if((op==='/'||op==='%')&&b===0)throw new Error('Tidak boleh dibagi nol');v=op==='*'?v*b:op==='/'?v/b:v%b}return v}
-  const add=()=>{let v=term();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],b=term();v=op==='+'?v+b:v-b}return v}
-  if(!tokens.length)throw new Error('Masukkan perhitungan')
-  const value=add();if(i!==tokens.length||!Number.isFinite(value))throw new Error('Perhitungan tidak valid');return value
-}
+
 function deviceId(){
   let id=localStorage.getItem('mmid_device_id')
   if(!id){id=crypto.randomUUID();localStorage.setItem('mmid_device_id',id)}
