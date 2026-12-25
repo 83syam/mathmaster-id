@@ -17,7 +17,7 @@ Build dan deployment terakhir yang diperiksa berhasil pada GitHub Actions run #9
 | Aktivasi siswa | Kode acak format XXXX-XXXX-XXXX, nama siswa, dan pilihan kelas VII–XII | Terimplementasi; perlu uji end-to-end |
 | Identitas siswa | Tidak menggunakan ID siswa atau PIN untuk login | Sesuai keputusan proyek |
 | Sesi dan lisensi | Sesi anonim Supabase, validasi perangkat dan lisensi melalui `mm-auth-siswa`; batas dua perangkat aktif | Online terimplementasi |
-| Lisensi offline | Server mengembalikan batas verifikasi offline tujuh hari, tetapi pemulihan sesi aplikasi masih memanggil server | Belum memenuhi alur offline penuh |
+| Lisensi offline | Aplikasi menyimpan bukti sesi dan batas lisensi/verifikasi tujuh hari; saat offline, sesi lokal dapat dipulihkan selama kedua batas belum lewat | Implementasi dasar; perlu uji perangkat dan skenario pencabutan saat kembali online |
 | Daftar materi | Memuat materi berstatus diterbitkan sesuai kelas siswa | Terimplementasi |
 | Pembaca materi | Menampilkan tujuan pembelajaran dan konten terstruktur dari versi terbit | Implementasi dasar tersedia |
 | Latihan | Satu unit pilot Bilangan Bulat kelas VII dengan lima soal bertingkat, pilihan jawaban, umpan balik, dan pembahasan; menu latihan kelas lain menampilkan pemberitahuan, bukan soal kelas VII | Pilot lokal tersedia |
@@ -26,7 +26,7 @@ Build dan deployment terakhir yang diperiksa berhasil pada GitHub Actions run #9
 | Catatan | Disimpan di localStorage perangkat | Lokal |
 | Attalla | Tampilan percakapan prototipe; belum terhubung ke mesin jawaban | Prototipe |
 | Kalkulator | Evaluator aritmetika frontend dengan pengujian unit | Fitur dasar tersedia |
-| PWA/offline | Service worker menyimpan app shell dan aset same-origin; API Supabase dan paket materi belum disimpan untuk belajar offline | Belum selesai |
+| PWA/offline | App shell disimpan service worker; materi terbit dapat disimpan lokal per siswa melalui tombol Unduh offline dan dibuka saat offline | Implementasi dasar; perlu uji unduh, buka, kapasitas perangkat, dan pemulihan koneksi |
 | Build/deploy | GitHub Actions menjalankan pengujian dan build/deploy Pages | Run #90 berhasil |
 
 ## Prioritas pengerjaan
