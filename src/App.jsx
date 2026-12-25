@@ -1,6 +1,7 @@
 import { evaluateMath } from './math.js'
 import { practiceUnits } from './practice.js'
 import { readStudentProgress, saveStudentProgress, readPracticeQueue, enqueuePracticeResult, removeSyncedPracticeResults } from './progress.js'
+import { saveVerifiedSession, readOfflineSession, saveOfflineLessons, readOfflineLessons } from './offline.js'
 import React, { useEffect, useMemo, useState } from 'react'
 import { supabase, isSupabaseConfigured } from './supabase'
 
@@ -84,12 +85,25 @@ export default function App(){
     try{
       if(!isSupabaseConfigured) throw new Error('Supabase belum dikonfigurasi.')
       const {data:{session}}=await supabase.auth.getSession()
+      if(!navigator.onLine){
+        const offlineStudent=readOfflineSession(localStorage)
+        if(offlineStudent&&active)setStudent(offlineStudent)
+        else if(active)setMessage('Hubungkan internet untuk memverifikasi lisensi. Akses offline tujuh hari mungkin telah berakhir.')
+        return
+      }
       if(session){
         const {data,error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'session',device_id:deviceId()}})
         if(error||!data?.success) throw error||new Error(data?.error||'Sesi tidak aktif.')
+        saveVerifiedSession(localStorage,data.siswa,data.lisensi)
         if(active) setStudent(data.siswa)
       }
-    }catch(e){if(active)setMessage(e.message||'Tidak dapat memulihkan sesi.')}
+    }catch(e){
+      if(active&&!navigator.onLine){
+        const offlineStudent=readOfflineSession(localStorage)
+        if(offlineStudent)setStudent(offlineStudent)
+        else setMessage('Lisensi offline tidak tersedia atau sudah melewati tujuh hari. Hubungkan internet.')
+      }else if(active)setMessage(e.message||'Tidak dapat memulihkan sesi.')
+    }
     finally{if(active)setReady(true)}
   })();return()=>{active=false}},[])
   async function login(e){
@@ -107,6 +121,7 @@ export default function App(){
       }})
       if(error) throw error
       if(!data?.success) throw new Error(data?.error||'Aktivasi kode gagal.')
+      saveVerifiedSession(localStorage,data.siswa,data.lisensi)
       setStudent(data.siswa);setAccessCode('')
     }catch(e){setMessage(e.message||'Aktivasi gagal. Periksa kode dan koneksi internet.')}
   }
@@ -150,14 +165,28 @@ export default function App(){
     if(!student||page!=='curriculum')return
     let active=true
     setLessonsLoading(true);setLessonError('')
+    if(!navigator.onLine){
+      const cached=readOfflineLessons(localStorage,student.id)
+      setServerLessons(cached)
+      setLessonError(cached.length?'Mode offline: menampilkan materi yang tersimpan di perangkat.':'Belum ada materi yang diunduh untuk akses offline.')
+      setLessonsLoading(false)
+      return()=>{active=false}
+    }
     supabase.functions.invoke('mm-auth-siswa',{body:{action:'lessons',device_id:deviceId()}})
       .then(({data,error})=>{
         if(!active)return
         if(error)throw error
         if(!data?.success)throw new Error(data?.error||'Materi belum dapat dimuat')
-        setServerLessons(Array.isArray(data.lessons)?data.lessons:[])
+        const lessons=Array.isArray(data.lessons)?data.lessons:[]
+        setServerLessons(lessons)
+        saveVerifiedSession(localStorage,student,data.lisensi)
       })
-      .catch(e=>{if(active)setLessonError(e.message||'Gagal memuat materi')})
+      .catch(e=>{
+        if(!active)return
+        const cached=readOfflineLessons(localStorage,student.id)
+        if(cached.length){setServerLessons(cached);setLessonError('Server tidak terjangkau: menampilkan materi offline yang tersimpan.')}
+        else setLessonError(e.message||'Gagal memuat materi')
+      })
       .finally(()=>{if(active)setLessonsLoading(false)})
     return()=>{active=false}
   },[student,page])
@@ -205,7 +234,7 @@ export default function App(){
     {!ready?<section className="welcome-layout"><div className="welcome-copy"><h1>Menyiapkan ruang belajar...</h1><p>Memeriksa sesi dan lisensi siswa.</p></div></section>:!student?<section className="welcome-layout"><div className="welcome-copy"><div className="welcome-brandline"><span className="welcome-symbol">∑</span><span><b>MATHMASTER ID</b><small>SYAM SATHORIK · 4S LEARNING</small></span></div><span className="eyebrow">BELAJAR MATEMATIKA JADI LEBIH MUDAH</span><h1>Pahami konsep.<br/><em>Taklukkan tantangan.</em></h1><p>Ruang belajar interaktif kelas VII–XII. Jelajahi materi visual, tantangan harian, latihan bertahap, dan pendamping belajar Attalla.</p><div className="welcome-pills"><span>✦ Materi visual</span><span>◎ Latihan adaptif</span><span>♧ Progres belajar</span></div><div className="welcome-equation"><span>2x + 5 = 17</span><b>x = 6</b><small>Matematika jadi lebih menyenangkan.</small></div></div>
       <form className="login-card" onSubmit={login}><div className="card-kicker">KODE AKSES SISWA</div><h2>Mulai belajar</h2><p className="muted">Masukkan kode acak dari Owner MathMaster ID, lalu pilih kelasmu.</p><label>Nama siswa<input autoComplete="name" value={studentName} onChange={e=>setStudentName(e.target.value)} maxLength={80} placeholder="Nama lengkap" required/></label><label>Kode akses<input autoComplete="off" autoCapitalize="characters" value={accessCode} onChange={e=>setAccessCode(e.target.value.toUpperCase())} placeholder="XXXX-XXXX-XXXX" maxLength={14} required/></label><label>Kelas<select value={studentClass} onChange={e=>setStudentClass(e.target.value)}>{['VII','VIII','IX','X','XI','XII'].map(k=><option key={k} value={k}>Kelas {k}</option>)}</select></label><button className="primary full" disabled={!isSupabaseConfigured}>Aktifkan kode & mulai →</button>{message&&<div className="form-message">{message}</div>}<small className="tiny">Kode unik diverifikasi oleh server. Satu lisensi dapat digunakan maksimal pada dua perangkat.</small></form></section>:<section className="content">
       {page==='home'&&<><div className="hero-card"><div><span className="eyebrow pale">✦ RUANG BELAJAR PRIBADI</span><h1>Halo, {student.nama}!</h1><p>Setiap langkah kecil membawamu lebih dekat pada penguasaan matematika.</p><button className="hero-button" onClick={()=>setPage('curriculum')}>Mulai petualangan →</button><div className="hero-meta"><span>TINGKAT KELAS {student.kelas}</span><span>•</span><span>4S LEARNING JOURNEY</span></div></div><div className="hero-orbit"><div className="orbit-ring"/><div className="math-orb">∑<small>4S</small></div></div></div><div className="student-stats"><article><span>◷</span><small>Target hari ini</small><b>15 menit</b></article><article><span>✧</span><small>Materi tersedia</small><b>Siap dijelajahi</b></article><article><span>◎</span><small>Perjalanan belajar</small><b>Terus bertumbuh</b></article></div><div className="section-head"><h2>Jelajahi ruang belajarmu</h2><p>Pilih aktivitas yang ingin kamu mulai.</p></div><div className="quick-grid">{modules.slice(1,5).map(m=><button className="quick-card" key={m[0]} onClick={()=>setPage(m[0])}><span className="quick-icon">{({curriculum:"▤",visual:"◈",practice:"✎",calculator:"＋",notes:"▧",progress:"↗",attalla:"✦",settings:"⚙"})[m[0]]||"✧"}</span><b>{m[1]}</b><small>Jelajahi sekarang <span>→</span></small></button>)}</div></>}
-      {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Materi resmi ditampilkan setelah melalui pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi terbit..."/>{lessonsLoading&&<div className="notice">Memuat materi untuk kelas {student.kelas}…</div>}{lessonError&&<div className="notice" role="alert">{lessonError}</div>}<div className="lesson-grid">{serverLessons.filter(x=>(x.judul+' '+(x.deskripsi||'')+' '+(x.bab||'')).toLowerCase().includes(query.toLowerCase())).map(x=><article className="lesson-card" key={x.id}><span className="tag">KELAS {x.kelas} · {x.mata_pelajaran}</span><h3>{x.judul}</h3><p>{x.deskripsi||x.bab||'Materi pembelajaran resmi MathMaster ID.'}</p><button className="secondary" disabled={lessonActionBusy} onClick={async()=>{setLessonActionBusy(true);setMessage('');try{const {data,error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'save_progress',device_id:deviceId(),materi_id:x.id,aktivitas:'materi_dibuka',progres:0}});if(error||!data?.success)throw error||new Error(data?.error||'Gagal membuka materi');setSelectedLesson(x)}catch(e){setMessage(e.message||'Riwayat belum tersimpan.')}finally{setLessonActionBusy(false)}}}>Buka materi →</button></article>)}{!lessonsLoading&&!lessonError&&serverLessons.length===0&&<div className="notice">Belum ada materi resmi yang diterbitkan untuk kelas {student.kelas}. Materi contoh tidak ditampilkan sebagai kurikulum resmi.</div>}</div>{selectedLesson&&<article className="lesson-reader"><button className="secondary" onClick={()=>setSelectedLesson(null)}>← Kembali ke daftar materi</button><span className="tag">KELAS {selectedLesson.kelas} · {selectedLesson.mata_pelajaran}</span><h2>{selectedLesson.judul}</h2><p>{selectedLesson.deskripsi||selectedLesson.bab||'Materi resmi MathMaster ID.'}</p><h3>Tujuan dan isi pembelajaran</h3>{(()=>{const version=Array.isArray(selectedLesson.mm_versi_materi)?selectedLesson.mm_versi_materi[0]:selectedLesson.mm_versi_materi;const objectives=version?.tujuan_pembelajaran;const content=version?.konten;return <>{objectives&&<section className="lesson-objectives"><h3>Tujuan pembelajaran</h3>{renderLessonContent(objectives,'objectives')}</section>}{content?renderLessonContent(content,'lesson-content'):<p>Konten lengkap belum tersedia pada versi terbit ini. Silakan hubungi pengelola materi.</p>}</>})()}</article>}{message&&<div className="notice" role="status">{message}</div>}</>}
+      {page==='curriculum'&&<><div className="page-intro"><h1>Jelajahi materi</h1><p>Materi resmi ditampilkan setelah melalui pemeriksaan dan persetujuan Owner.</p></div><input aria-label="Cari materi" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari materi terbit..."/>{lessonsLoading&&<div className="notice">Memuat materi untuk kelas {student.kelas}…</div>}{lessonError&&<div className="notice" role="alert">{lessonError}</div>}<div className="lesson-grid">{serverLessons.filter(x=>(x.judul+' '+(x.deskripsi||'')+' '+(x.bab||'')).toLowerCase().includes(query.toLowerCase())).map(x=><article className="lesson-card" key={x.id}><span className="tag">KELAS {x.kelas} · {x.mata_pelajaran}</span><h3>{x.judul}</h3><p>{x.deskripsi||x.bab||'Materi pembelajaran resmi MathMaster ID.'}</p><button className="secondary" disabled={lessonActionBusy} onClick={async()=>{setLessonActionBusy(true);setMessage('');try{if(navigator.onLine){const {data,error}=await supabase.functions.invoke('mm-auth-siswa',{body:{action:'save_progress',device_id:deviceId(),materi_id:x.id,aktivitas:'materi_dibuka',progres:0}});if(error||!data?.success)throw error||new Error(data?.error||'Gagal membuka materi')}setSelectedLesson(x)}catch(e){setMessage(e.message||'Riwayat belum tersimpan.')}finally{setLessonActionBusy(false)}}}>Buka materi →</button><button className="secondary" onClick={()=>{const current=readOfflineLessons(localStorage,student.id);const next=[...current.filter(item=>item.id!==x.id),x];if(saveOfflineLessons(localStorage,student.id,next))setMessage('Materi tersimpan untuk dibaca offline.');else setMessage('Penyimpanan perangkat penuh atau tidak tersedia.')}}>Unduh offline ↓</button></article>)}{!lessonsLoading&&!lessonError&&serverLessons.length===0&&<div className="notice">Belum ada materi resmi yang diterbitkan untuk kelas {student.kelas}. Materi contoh tidak ditampilkan sebagai kurikulum resmi.</div>}</div>{selectedLesson&&<article className="lesson-reader"><button className="secondary" onClick={()=>setSelectedLesson(null)}>← Kembali ke daftar materi</button><span className="tag">KELAS {selectedLesson.kelas} · {selectedLesson.mata_pelajaran}</span><h2>{selectedLesson.judul}</h2><p>{selectedLesson.deskripsi||selectedLesson.bab||'Materi resmi MathMaster ID.'}</p><h3>Tujuan dan isi pembelajaran</h3>{(()=>{const version=Array.isArray(selectedLesson.mm_versi_materi)?selectedLesson.mm_versi_materi[0]:selectedLesson.mm_versi_materi;const objectives=version?.tujuan_pembelajaran;const content=version?.konten;return <>{objectives&&<section className="lesson-objectives"><h3>Tujuan pembelajaran</h3>{renderLessonContent(objectives,'objectives')}</section>}{content?renderLessonContent(content,'lesson-content'):<p>Konten lengkap belum tersedia pada versi terbit ini. Silakan hubungi pengelola materi.</p>}</>})()}</article>}{message&&<div className="notice" role="status">{message}</div>}</>}
       {page==='visual'&&<div className="visual-card"><div><span className="tag">VISUAL BELAJAR</span><h3>Garis bilangan</h3><p>Bilangan yang berada lebih ke kanan memiliki nilai lebih besar.</p></div></div>}
       {page==='practice'&&(student.kelas!=='VII'?<div className="notice">Latihan yang tersedia saat ini adalah pilot Bilangan Bulat kelas VII. Materi latihan untuk kelas {student.kelas} sedang disiapkan dan tidak akan diganti dengan soal kelas lain.</div>:<div className="practice-card"><span className="tag">KELAS {practiceUnit.grade} · {practiceUnit.title.toUpperCase()}</span><h3>{practiceQuestion.question}</h3><p>Soal {practiceIndex+1} dari {practiceUnit.questions.length} · Tingkat {practiceQuestion.level}</p><div className="practice-options">{practiceQuestion.options.map((option,index)=><button type="button" key={option} disabled={Boolean(practiceChoice)} className={practiceChoice===option?'selected':''} onClick={()=>answerPractice(option)}>{String.fromCharCode(65+index)}. {option}</button>)}</div>{practiceFeedback&&<div className="notice" role="status"><b>{practiceFeedback.correct?'Jawaban benar!':'Belum tepat.'}</b><p>{practiceFeedback.explanation}</p><button className="primary" onClick={nextPractice}>{practiceIndex+1===practiceUnit.questions.length?'Ulangi dari awal':'Soal berikutnya →'}</button></div>}<small>Jawaban tersimpan aman di perangkat ini. {pendingPractice} hasil menunggu sinkronisasi.</small>{syncMessage&&<small role="status">{syncMessage}</small>}</div>)}
       {page==='calculator'&&<div className="calculator"><input value={calc} onChange={e=>setCalc(e.target.value)} placeholder="Contoh: (12 + 8) / 4"/><button className="primary" onClick={calcNow}>Hitung</button><div className="calc-result">{result}</div></div>}
