@@ -131,3 +131,14 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Materi sumber tetap DRAF; audit internal bukan pemeriksaan independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build terbaru, uji perangkat, atau kesiapan pilot.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+
+## Catatan pekerjaan lanjutan — 24 Desember 2026 (audit Teorema Pythagoras kelas VIII)
+- Melakukan hitung ulang internal pada `materi/kelas-viii/teorema-pythagoras.md`, mencakup konsep dan syarat teorema, contoh, 10 latihan utama, 15 latihan tambahan, pengayaan, serta klaim numerik pendukung.
+- Hasil hitung ulang: seluruh 10/10 kunci latihan utama dan 15/15 kunci latihan tambahan konsisten; contoh dan klaim pengayaan yang diperiksa juga konsisten.
+- Catatan tindak lanjut mencakup verifikasi diagram, urutan uji kebalikan teorema, pembulatan akar, konsistensi satuan koordinat, derivasi diagonal kubus, aksesibilitas ponsel, CP/ATP, dan uji pembelajaran.
+- Laporan disimpan di `docs/audit-awal-matematika-kelas-viii-teorema-pythagoras.md`. Berkas materi sumber tidak diubah dan tetap DRAF.
+- Audit ini adalah hitung ulang internal, bukan pemeriksaan matematika independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit dokumen belum membuktikan integrasi bab ke aplikasi, kelulusan build terkini, uji perangkat, atau kesiapan pilot.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, konfigurasi deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
