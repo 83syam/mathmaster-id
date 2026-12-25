@@ -137,3 +137,18 @@ test('paket bangun datar kelas VII memiliki 10 soal bertingkat dan kunci benar',
     assert.ok(q.explanation.length>30)
   }
 })
+
+test('paket pengukuran dan skala kelas VII memiliki 10 soal dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-vii-pengukuran-skala')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['3.600 m','2,45 m','4.250 g','200 menit','24.000 cm²','3.500 mL','1 km','1 : 200.000','510 cm','Karena luas memiliki dua dimensi yang masing-masing dikonversi 100'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
