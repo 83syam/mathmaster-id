@@ -86,6 +86,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Sebuah sudut 84° dibagi dua sama besar oleh pembagi sudut. Besar setiap bagian adalah …',options:['21°','32°','42°','48°'],answer:'42°',explanation:'Pembagi sudut membagi sudut menjadi dua bagian sama besar. Jadi 84° ÷ 2 = 42°.'}
   ]
 }
+,
+{
+  id:'kelas-vii-bangun-datar',
+  title:'Bangun Datar: Keliling, Luas, dan Sudut',
+  grade:'VII',
+  description:'Latihan bertahap tentang sudut segitiga dan segiempat, keliling, luas, serta penerapan pengukuran.',
+  questions:[
+    {level:'Dasar',question:'Dua sudut sebuah segitiga adalah 45° dan 65°. Besar sudut ketiga adalah …',options:['60°','70°','80°','90°'],answer:'70°',explanation:'Jumlah sudut dalam segitiga adalah 180°. Sudut ketiga = 180° − 45° − 65° = 70°.'},
+    {level:'Dasar',question:'Keliling segitiga dengan panjang sisi 5 cm, 7 cm, dan 9 cm adalah …',options:['19 cm','20 cm','21 cm','22 cm'],answer:'21 cm',explanation:'Keliling adalah jumlah panjang semua sisi: 5 + 7 + 9 = 21 cm.'},
+    {level:'Dasar',question:'Luas segitiga dengan alas 10 cm dan tinggi tegak lurus 8 cm adalah …',options:['18 cm²','40 cm²','80 cm²','160 cm²'],answer:'40 cm²',explanation:'Luas segitiga = 1/2 × alas × tinggi = 1/2 × 10 × 8 = 40 cm².'},
+    {level:'Menengah',question:'Persegi memiliki sisi 11 cm. Kelilingnya adalah …',options:['22 cm','33 cm','44 cm','121 cm'],answer:'44 cm',explanation:'Keliling persegi = 4 × sisi = 4 × 11 = 44 cm.'},
+    {level:'Menengah',question:'Persegi panjang memiliki panjang 12 m dan lebar 7 m. Luasnya adalah …',options:['19 m²','38 m²','84 m²','168 m²'],answer:'84 m²',explanation:'Luas persegi panjang = panjang × lebar = 12 × 7 = 84 m².'},
+    {level:'Menengah',question:'Jajar genjang memiliki alas 15 cm dan tinggi tegak lurus 6 cm. Luasnya adalah …',options:['21 cm²','45 cm²','90 cm²','180 cm²'],answer:'90 cm²',explanation:'Luas jajar genjang = alas × tinggi tegak lurus = 15 × 6 = 90 cm².'},
+    {level:'Menengah',question:'Belah ketupat memiliki diagonal 10 cm dan 12 cm. Luasnya adalah …',options:['22 cm²','60 cm²','120 cm²','240 cm²'],answer:'60 cm²',explanation:'Luas belah ketupat = 1/2 × diagonal pertama × diagonal kedua = 1/2 × 10 × 12 = 60 cm².'},
+    {level:'Tantangan',question:'Trapesium memiliki dua sisi sejajar 7 cm dan 13 cm serta tinggi 4 cm. Luasnya adalah …',options:['20 cm²','32 cm²','40 cm²','80 cm²'],answer:'40 cm²',explanation:'Luas trapesium = 1/2 × jumlah sisi sejajar × tinggi = 1/2 × (7 + 13) × 4 = 40 cm².'},
+    {level:'Tantangan',question:'Tiga sudut sebuah segiempat adalah 70°, 95°, dan 105°. Sudut keempat adalah …',options:['80°','90°','100°','110°'],answer:'90°',explanation:'Jumlah sudut dalam segiempat adalah 360°. Sudut keempat = 360° − (70° + 95° + 105°) = 90°.'},
+    {level:'Tantangan',question:'Taman berbentuk persegi panjang berukuran 18 m × 12 m akan dipasang pagar di sekelilingnya. Panjang pagar yang diperlukan adalah …',options:['30 m','48 m','60 m','216 m'],answer:'60 m',explanation:'Panjang pagar sama dengan keliling taman: 2 × (18 + 12) = 60 m.'}
+  ]
+}
 ]
 
 export function getPracticeUnitsForGrade(grade) {
