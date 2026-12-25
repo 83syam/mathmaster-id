@@ -165,3 +165,14 @@ Persentase keseluruhan hanya boleh dinaikkan setelah fitur diuji, bukan hanya se
 - Audit ini adalah pemeriksaan internal, bukan review independen, validasi CP/ATP, uji guru/siswa, atau persetujuan Owner.
 - Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build fungsional terbaru, atau uji perangkat.
 - Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
+
+
+
+## Catatan pekerjaan lanjutan — 25 Desember 2026 (audit lima bab kelas IX)
+- Menghitung ulang 56 kunci latihan dari lima bab: bilangan berpangkat/bentuk akar (14), kesebangunan/kekongruenan (10), lingkaran/bangun ruang sisi lengkung (10), perubahan skala (12), serta statistika/peluang lanjutan (10).
+- Hasil hitung ulang internal: 56/56 kunci konsisten. Tidak ditemukan kesalahan hitung pada butir yang diperiksa.
+- Catatan editor: pertegas domain sifat pangkat/akar, arah faktor skala, gambar tinggi dan garis pelukis kerucut, serta konsistensi konvensi kuartil dan asumsi independensi peluang.
+- Laporan tersimpan di `docs/audit-awal-matematika-kelas-ix-pangkat-kesebangunan-lingkaran-skala-statistika.md`. Materi sumber tidak diubah dan tetap DRAF.
+- Audit internal bukan pemeriksaan independen, validasi CP/ATP, review guru/editor, uji siswa, atau persetujuan Owner.
+- Progres keseluruhan tetap **35%**; audit materi belum membuktikan integrasi aplikasi, build fungsional, atau uji perangkat.
+- Tidak ada perubahan Supabase, autentikasi, lisensi, deployment, atau proyek SATHORIK/Warung. Tidak ada layanan berbayar/langganan digunakan.
