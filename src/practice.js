@@ -243,6 +243,26 @@ export const practiceUnits = [{
   ]
 }
 
+
+,{
+  id:'kelas-viii-bangun-ruang',
+  title:'Bangun Ruang Sisi Datar',
+  grade:'VIII',
+  description:'Latihan unsur bangun ruang, luas permukaan, volume, prisma, limas, dan konversi satuan.',
+  questions:[
+    {level:'Dasar',question:'Sebuah kubus memiliki berapa sisi, rusuk, dan titik sudut?',options:['6 sisi, 12 rusuk, 8 titik sudut','6 sisi, 8 rusuk, 12 titik sudut','8 sisi, 12 rusuk, 6 titik sudut','4 sisi, 8 rusuk, 4 titik sudut'],answer:'6 sisi, 12 rusuk, 8 titik sudut',explanation:'Kubus memiliki enam sisi berbentuk persegi, dua belas rusuk sama panjang, dan delapan titik sudut.'},
+    {level:'Dasar',question:'Volume kubus dengan panjang rusuk 5 cm adalah …',options:['25 cm³','75 cm³','125 cm³','150 cm³'],answer:'125 cm³',explanation:'Volume kubus V = s³. Dengan s = 5 cm, V = 5 × 5 × 5 = 125 cm³.'},
+    {level:'Dasar',question:'Balok berukuran panjang 8 cm, lebar 5 cm, dan tinggi 3 cm. Volumenya adalah …',options:['40 cm³','80 cm³','120 cm³','158 cm³'],answer:'120 cm³',explanation:'Volume balok V = p × l × t = 8 × 5 × 3 = 120 cm³.'},
+    {level:'Menengah',question:'Luas permukaan kubus dengan rusuk 4 cm adalah …',options:['64 cm²','80 cm²','96 cm²','128 cm²'],answer:'96 cm²',explanation:'Luas permukaan kubus = 6s² = 6 × 4² = 6 × 16 = 96 cm².'},
+    {level:'Menengah',question:'Luas permukaan balok berukuran 8 cm × 5 cm × 3 cm adalah …',options:['120 cm²','158 cm²','164 cm²','240 cm²'],answer:'158 cm²',explanation:'LP = 2(pl + pt + lt) = 2(40 + 24 + 15) = 2 × 79 = 158 cm².'},
+    {level:'Menengah',question:'Prisma tegak memiliki luas alas 12 cm², keliling alas 16 cm, dan tinggi 10 cm. Luas permukaannya adalah …',options:['120 cm²','144 cm²','184 cm²','200 cm²'],answer:'184 cm²',explanation:'Luas permukaan prisma tegak = 2 × luas alas + keliling alas × tinggi = 2(12) + 16(10) = 24 + 160 = 184 cm².'},
+    {level:'Menengah',question:'Volume limas dengan luas alas 36 cm² dan tinggi tegak 9 cm adalah …',options:['108 cm³','162 cm³','324 cm³','972 cm³'],answer:'108 cm³',explanation:'Volume limas = 1/3 × luas alas × tinggi tegak = 1/3 × 36 × 9 = 108 cm³.'},
+    {level:'Tantangan',question:'Akuarium tanpa tutup berbentuk balok berukuran 60 cm × 30 cm × 40 cm. Luas kaca minimum untuk alas dan keempat sisi adalah …',options:['7.200 cm²','8.400 cm²','9.000 cm²','10.800 cm²'],answer:'9.000 cm²',explanation:'Luas kaca = alas 60×30 + dua sisi 60×40 + dua sisi 30×40 = 1.800 + 4.800 + 2.400 = 9.000 cm².'},
+    {level:'Tantangan',question:'Sebuah limas beralas persegi dengan sisi 10 cm memiliki tinggi tegak 12 cm dan tinggi sisi tegak 13 cm. Luas permukaannya adalah …',options:['260 cm²','300 cm²','360 cm²','400 cm²'],answer:'360 cm²',explanation:'Luas alas = 10×10 = 100 cm². Luas empat segitiga = 4 × (1/2 × 10 × 13) = 260 cm². Total = 360 cm².'},
+    {level:'Tantangan',question:'Volume sebuah balok 240 cm³. Jika panjangnya 10 cm dan lebarnya 6 cm, tingginya adalah …',options:['2 cm','4 cm','6 cm','8 cm'],answer:'4 cm',explanation:'V = p × l × t, sehingga t = 240 ÷ (10 × 6) = 240 ÷ 60 = 4 cm.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
