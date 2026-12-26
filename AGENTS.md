@@ -1,6 +1,6 @@
 # Batasan Kerja Wajib — MathMaster ID
 
-Instruksi ini berlaku untuk setiap AI coding agent, kontributor, dan otomatisasi yang bekerja di repositori ini. Jika instruksi teknis bertentangan dengan batasan pemilik, batasan pemilik yang berlaku.
+Instruksi ini berlaku untuk setiap AI coding agent, kontributor, dan otomatisasi yang bekerja di repositori ini. Sebelum mengubah kode, materi, konfigurasi, atau workflow, baca dan patuhi file ini. Jika instruksi teknis bertentangan dengan batasan pemilik, batasan pemilik yang berlaku.
 
 ## 1. Prinsip biaya: wajib gratis
 - Pertahankan seluruh pengembangan pada layanan dan paket gratis yang sudah digunakan.
@@ -21,7 +21,7 @@ Instruksi ini berlaku untuk setiap AI coding agent, kontributor, dan otomatisasi
 ## 3. Data dan layanan SATHORIK / Supabase
 - Pertahankan Supabase pada paket Free. Tidak boleh upgrade, mengaktifkan add-on, atau mengubah billing.
 - Jangan mengubah, menghapus, memindahkan, atau memigrasikan tabel/data aplikasi Warung dan data SATHORIK lain.
-- Operasi MathMaster hanya boleh menyentuh objek yang jelas merupakan milik MathMaster (awalan `mm_ `) dan hanya jika memang diperlukan.
+- Operasi MathMaster hanya boleh menyentuh objek yang jelas merupakan milik MathMaster (awalan `mm_`) dan hanya jika memang diperlukan.
 - Jangan menjalankan SQL destruktif, reset database, drop/truncate, penghapusan storage, atau migrasi berisiko tanpa persetujuan eksplisit pemilik.
 - Jangan menaruh secret, service-role key, token, password, atau kredensial di kode, log, commit, dokumentasi, atau artefak. Gunakan konfigurasi rahasia yang sudah tersedia; jangan meminta atau menampilkan secret kepada siswa.
 
@@ -42,7 +42,8 @@ Instruksi ini berlaku untuk setiap AI coding agent, kontributor, dan otomatisasi
 
 ## 6. Cara bekerja dan batas perubahan
 - Kembangkan secara bertahap: materi dan fitur yang bernilai, uji, perbaiki, lalu lanjutkan.
-- Stabilitas, ketepatan matematika, kelengkapan materi, fitur bermanfaat, dan pengalaman siswa harus seimbang.
+- Jangan menunda pengembangan fitur bermanfaat hanya karena seluruh materi kelas VII–XII belum selesai. Fitur yang sejalan dengan tujuan aplikasi boleh dikembangkan bertahap selama tidak melanggar batas biaya, data, akses, dan persetujuan publikasi.
+- Stabilitas, ketepatan matematika, kelengkapan materi, penambahan fitur bermanfaat, dan pengalaman siswa harus seimbang.
 - Jangan mengulang audit yang sudah selesai tanpa alasan baru. Jangan membuat fitur keamanan, penyimpanan, atau kompleksitas yang tidak memberi nilai nyata.
 - Pertahankan kompatibilitas aplikasi dan dukungan Android/perangkat siswa.
 - Jangan menghapus atau mengganti file/data penting tanpa memahami dampak dan memperoleh persetujuan.
