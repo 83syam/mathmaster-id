@@ -223,3 +223,24 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
 })
+
+test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-viii-spldv')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VIII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['(6, 4)','3','2x + 3y = 12','4','2','Rp3.500','8','Rp9.000','13,5','Tak terhingga banyak solusi'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv'])
+  assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+  assert.equal(getPracticeUnitsForGrade('IX').length,0)
+})
