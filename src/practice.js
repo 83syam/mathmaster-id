@@ -223,6 +223,26 @@ export const practiceUnits = [{
   ]
 }
 
+
+,{
+  id:'kelas-viii-relasi-fungsi',
+  title:'Relasi, Fungsi, dan Grafik',
+  grade:'VIII',
+  description:'Latihan domain, kodomain, range, aturan fungsi, gradien, dan penafsiran grafik linear.',
+  questions:[
+    {level:'Dasar',question:'Relasi disebut fungsi jika …',options:['Setiap anggota domain memiliki tepat satu pasangan di kodomain','Setiap anggota kodomain harus memiliki pasangan','Setiap anggota domain memiliki dua pasangan','Domain dan kodomain harus sama'],answer:'Setiap anggota domain memiliki tepat satu pasangan di kodomain',explanation:'Syarat fungsi adalah setiap input pada domain dipasangkan dengan tepat satu output. Output yang sama boleh berasal dari beberapa input.'},
+    {level:'Dasar',question:'Diketahui f(x) = 2x + 3. Nilai f(4) adalah …',options:['8','9','11','14'],answer:'11',explanation:'Substitusikan x = 4: f(4) = 2(4) + 3 = 8 + 3 = 11.'},
+    {level:'Dasar',question:'Domain dari pasangan berurutan {(1, a), (2, b), (3, a)} adalah …',options:['{a, b}','{1, 2, 3}','{1, a, 2, b, 3}','{a, 1}'],answer:'{1, 2, 3}',explanation:'Domain adalah himpunan komponen pertama dari setiap pasangan berurutan, yaitu 1, 2, dan 3.'},
+    {level:'Menengah',question:'Domain {1, 2, 3}, kodomain {2, 4, 6, 8}, dengan f(x) = 2x. Range fungsi tersebut adalah …',options:['{1, 2, 3}','{2, 4, 6}','{2, 4, 6, 8}','{4, 6, 8}'],answer:'{2, 4, 6}',explanation:'Hitung f(1)=2, f(2)=4, dan f(3)=6. Range adalah hasil yang benar-benar diperoleh, yaitu {2, 4, 6}; 8 hanya anggota kodomain.'},
+    {level:'Menengah',question:'Gradien garis yang melalui titik (1, 3) dan (3, 7) adalah …',options:['1','2','3','4'],answer:'2',explanation:'m = (7 − 3) ÷ (3 − 1) = 4 ÷ 2 = 2.'},
+    {level:'Menengah',question:'Garis dengan persamaan y = −3x + 5 memiliki gradien …',options:['−3','−1','3','5'],answer:'−3',explanation:'Pada bentuk y = mx + c, gradien adalah koefisien x. Jadi m = −3.'},
+    {level:'Menengah',question:'Jika f(x) = 3x − 2, nilai x ketika f(x) = 10 adalah …',options:['2','3','4','5'],answer:'4',explanation:'3x − 2 = 10, sehingga 3x = 12 dan x = 4.'},
+    {level:'Tantangan',question:'Biaya perjalanan terdiri atas biaya awal Rp5.000 dan Rp3.000 per kilometer. Model biaya untuk jarak x kilometer adalah …',options:['y = 5.000x + 3.000','y = 3.000x + 5.000','y = 8.000x','y = 3.000 + 5.000'],answer:'y = 3.000x + 5.000',explanation:'Biaya per kilometer menjadi koefisien x, yaitu 3.000, sedangkan biaya awal adalah konstanta 5.000. Jadi y = 3.000x + 5.000.'},
+    {level:'Tantangan',question:'Sebuah garis melalui titik (0, 4) dan memiliki gradien 2. Persamaan garisnya adalah …',options:['y = 4x + 2','y = 2x + 4','y = 2x − 4','y = −2x + 4'],answer:'y = 2x + 4',explanation:'Bentuk garis y = mx + c. Gradien m = 2 dan titik potong sumbu-y c = 4, sehingga y = 2x + 4.'},
+    {level:'Tantangan',question:'Relasi {(1, a), (1, b), (2, c)} dari domain {1, 2} bukan fungsi karena …',options:['Kodomain memiliki tiga anggota','Input 1 memiliki dua output berbeda','Input 2 hanya memiliki satu output','Ada dua input berbeda'],answer:'Input 1 memiliki dua output berbeda',explanation:'Dalam fungsi, satu input tidak boleh dipasangkan dengan dua output berbeda. Pada relasi ini input 1 dipasangkan dengan a dan b.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
