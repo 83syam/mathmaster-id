@@ -262,7 +262,7 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
 })
 
 test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kelas lain', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -283,7 +283,7 @@ test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', 
 })
 
 test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
 })
 
