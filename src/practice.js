@@ -203,6 +203,26 @@ export const practiceUnits = [{
   ]
 }
 
+
+,{
+  id:'kelas-viii-pythagoras',
+  title:'Teorema Pythagoras dan Penerapannya',
+  grade:'VIII',
+  description:'Latihan bertahap mengenali hipotenusa, mencari sisi segitiga siku-siku, menguji tripel, dan menyelesaikan masalah jarak.',
+  questions:[
+    {level:'Dasar',question:'Pada segitiga siku-siku, sisi yang berhadapan dengan sudut 90° disebut …',options:['Sisi alas','Hipotenusa atau sisi miring','Garis tinggi','Garis bagi'],answer:'Hipotenusa atau sisi miring',explanation:'Hipotenusa berhadapan dengan sudut siku-siku dan merupakan sisi terpanjang pada segitiga siku-siku.'},
+    {level:'Dasar',question:'Jika dua sisi siku-siku panjangnya 3 cm dan 4 cm, panjang hipotenusa adalah …',options:['5 cm','6 cm','7 cm','12 cm'],answer:'5 cm',explanation:'c² = 3² + 4² = 9 + 16 = 25, sehingga c = √25 = 5 cm.'},
+    {level:'Dasar',question:'Hipotenusa 13 cm dan salah satu sisi siku-siku 5 cm. Panjang sisi siku-siku lainnya adalah …',options:['8 cm','10 cm','12 cm','18 cm'],answer:'12 cm',explanation:'b² = 13² − 5² = 169 − 25 = 144, sehingga b = √144 = 12 cm.'},
+    {level:'Menengah',question:'Manakah kelompok panjang sisi yang membentuk segitiga siku-siku?',options:['(4, 5, 6)','(6, 8, 10)','(5, 6, 8)','(7, 8, 9)'],answer:'(6, 8, 10)',explanation:'6² + 8² = 36 + 64 = 100 = 10². Jadi kelompok (6, 8, 10) memenuhi teorema Pythagoras.'},
+    {level:'Menengah',question:'Sebuah persegi panjang berukuran 9 cm × 12 cm. Panjang diagonalnya adalah …',options:['13 cm','15 cm','18 cm','21 cm'],answer:'15 cm',explanation:'Diagonal menjadi hipotenusa segitiga dengan kaki 9 cm dan 12 cm. d = √(9² + 12²) = √225 = 15 cm.'},
+    {level:'Menengah',question:'Sebuah tangga 10 m disandarkan pada dinding. Kaki tangga berjarak 6 m dari dinding. Tinggi ujung tangga pada dinding adalah …',options:['6 m','7 m','8 m','9 m'],answer:'8 m',explanation:'Tangga adalah hipotenusa. Tinggi² = 10² − 6² = 100 − 36 = 64, sehingga tinggi = 8 m.'},
+    {level:'Menengah',question:'Jarak mendatar dan tegak lurus antara dua titik masing-masing 7 km dan 24 km. Jarak lurus kedua titik adalah …',options:['25 km','28 km','31 km','576 km'],answer:'25 km',explanation:'Jarak = √(7² + 24²) = √(49 + 576) = √625 = 25 km.'},
+    {level:'Tantangan',question:'Sebuah persegi memiliki sisi 10 cm. Panjang diagonalnya dalam bentuk akar paling sederhana adalah …',options:['10√2 cm','20√2 cm','100√2 cm','5√2 cm'],answer:'10√2 cm',explanation:'Diagonal² = 10² + 10² = 200. Diagonal = √200 = √(100 × 2) = 10√2 cm.'},
+    {level:'Tantangan',question:'Tiga sisi suatu segitiga adalah 5 cm, 6 cm, dan 8 cm. Apakah segitiga tersebut siku-siku?',options:['Ya, karena 5 + 6 = 11','Ya, karena 5² + 6² = 8²','Tidak, karena 5² + 6² ≠ 8²','Tidak, karena semua sisinya berbeda'],answer:'Tidak, karena 5² + 6² ≠ 8²',explanation:'Sisi terpanjang adalah 8 cm. 5² + 6² = 25 + 36 = 61, sedangkan 8² = 64. Karena tidak sama, segitiga bukan siku-siku.'},
+    {level:'Tantangan',question:'Diagonal alas sebuah balok 10 cm dan tingginya 24 cm. Panjang diagonal ruang balok adalah …',options:['24 cm','25 cm','26 cm','34 cm'],answer:'26 cm',explanation:'Diagonal ruang menjadi hipotenusa segitiga dengan kaki diagonal alas 10 cm dan tinggi 24 cm. D = √(10² + 24²) = √676 = 26 cm.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
