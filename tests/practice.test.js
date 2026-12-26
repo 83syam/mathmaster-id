@@ -219,7 +219,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
     'kelas-vii-data'
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   for (const grade of ['IX','X','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
@@ -265,4 +265,24 @@ test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kela
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
+})
+
+test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-viii-relasi-fungsi')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VIII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['Setiap anggota domain memiliki tepat satu pasangan di kodomain','11','{1, 2, 3}','{2, 4, 6}','2','−3','4','y = 3.000x + 5.000','y = 2x + 4','Input 1 memiliki dua output berbeda'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
+  assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
 })
