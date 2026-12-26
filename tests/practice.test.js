@@ -64,7 +64,7 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,2)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,4)
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
@@ -219,7 +219,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
     'kelas-vii-data'
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   for (const grade of ['IX','X','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
@@ -241,7 +241,7 @@ test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembah
 })
 
 test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -262,7 +262,7 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
 })
 
 test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kelas lain', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -283,6 +283,28 @@ test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', 
 })
 
 test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+})
+
+
+test('paket bangun ruang sisi datar kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-viii-bangun-ruang')
+  assert.ok(unit)
+  assert.equal(unit.grade,'VIII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['6 sisi, 12 rusuk, 8 titik sudut','125 cm³','120 cm³','96 cm²','158 cm²','184 cm²','108 cm³','9.000 cm²','360 cm²','4 cm'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+test('katalog kelas VIII menampilkan empat unit latihan sesuai jenjang', () => {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi','kelas-viii-bangun-ruang'])
+  assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+  assert.ok(getPracticeUnitsForGrade('VIII').every(unit=>unit.grade==='VIII'))
 })

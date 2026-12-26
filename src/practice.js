@@ -181,10 +181,8 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Diagram yang paling sesuai untuk menunjukkan perubahan suhu setiap jam selama satu hari adalah …',options:['Diagram batang kategori','Diagram garis','Diagram lingkaran','Tabel tanpa urutan waktu'],answer:'Diagram garis',explanation:'Diagram garis sesuai untuk menunjukkan perubahan nilai menurut urutan waktu. Titik pengamatan dihubungkan secara berurutan.'},
     {level:'Tantangan',question:'Penelitian kebiasaan olahraga seluruh siswa hanya mengambil sampel dari anggota klub olahraga. Masalah utama sampel tersebut adalah …',options:['Sampel pasti terlalu besar','Sampel tidak memiliki data numerik','Sampel berpotensi bias dan tidak mewakili seluruh siswa','Semua anggota klub pasti menjawab sama'],answer:'Sampel berpotensi bias dan tidak mewakili seluruh siswa',explanation:'Anggota klub olahraga cenderung lebih aktif berolahraga daripada siswa umum. Sampel seperti ini berpotensi bias sehingga kesimpulannya tidak mewakili seluruh siswa.'}
   ]
-}
-
-
-,{
+},
+{
   id:'kelas-viii-spldv',
   title:'Sistem Persamaan Linear Dua Variabel (SPLDV)',
   grade:'VIII',
@@ -240,6 +238,26 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Biaya perjalanan terdiri atas biaya awal Rp5.000 dan Rp3.000 per kilometer. Model biaya untuk jarak x kilometer adalah …',options:['y = 5.000x + 3.000','y = 3.000x + 5.000','y = 8.000x','y = 3.000 + 5.000'],answer:'y = 3.000x + 5.000',explanation:'Biaya per kilometer menjadi koefisien x, yaitu 3.000, sedangkan biaya awal adalah konstanta 5.000. Jadi y = 3.000x + 5.000.'},
     {level:'Tantangan',question:'Sebuah garis melalui titik (0, 4) dan memiliki gradien 2. Persamaan garisnya adalah …',options:['y = 4x + 2','y = 2x + 4','y = 2x − 4','y = −2x + 4'],answer:'y = 2x + 4',explanation:'Bentuk garis y = mx + c. Gradien m = 2 dan titik potong sumbu-y c = 4, sehingga y = 2x + 4.'},
     {level:'Tantangan',question:'Relasi {(1, a), (1, b), (2, c)} dari domain {1, 2} bukan fungsi karena …',options:['Kodomain memiliki tiga anggota','Input 1 memiliki dua output berbeda','Input 2 hanya memiliki satu output','Ada dua input berbeda'],answer:'Input 1 memiliki dua output berbeda',explanation:'Dalam fungsi, satu input tidak boleh dipasangkan dengan dua output berbeda. Pada relasi ini input 1 dipasangkan dengan a dan b.'}
+  ]
+}
+
+
+,{
+  id:'kelas-viii-bangun-ruang',
+  title:'Bangun Ruang Sisi Datar',
+  grade:'VIII',
+  description:'Latihan unsur bangun ruang, luas permukaan, volume, prisma, dan limas.',
+  questions:[
+    {level:'Dasar',question:'Sebuah kubus memiliki berapa sisi, rusuk, dan titik sudut?',options:['6 sisi, 12 rusuk, 8 titik sudut','6 sisi, 8 rusuk, 12 titik sudut','8 sisi, 12 rusuk, 6 titik sudut','4 sisi, 8 rusuk, 4 titik sudut'],answer:'6 sisi, 12 rusuk, 8 titik sudut',explanation:'Kubus memiliki enam sisi berbentuk persegi, dua belas rusuk sama panjang, dan delapan titik sudut.'},
+    {level:'Dasar',question:'Volume kubus dengan panjang rusuk 5 cm adalah …',options:['25 cm³','75 cm³','125 cm³','150 cm³'],answer:'125 cm³',explanation:'Volume kubus V = s³. Dengan s = 5 cm, V = 5 × 5 × 5 = 125 cm³.'},
+    {level:'Dasar',question:'Balok berukuran panjang 8 cm, lebar 5 cm, dan tinggi 3 cm. Volumenya adalah …',options:['40 cm³','80 cm³','120 cm³','158 cm³'],answer:'120 cm³',explanation:'Volume balok V = p × l × t = 8 × 5 × 3 = 120 cm³.'},
+    {level:'Menengah',question:'Luas permukaan kubus dengan rusuk 4 cm adalah …',options:['64 cm²','80 cm²','96 cm²','128 cm²'],answer:'96 cm²',explanation:'Luas permukaan kubus = 6s² = 6 × 4² = 6 × 16 = 96 cm².'},
+    {level:'Menengah',question:'Luas permukaan balok berukuran 8 cm × 5 cm × 3 cm adalah …',options:['120 cm²','158 cm²','164 cm²','240 cm²'],answer:'158 cm²',explanation:'LP = 2(pl + pt + lt) = 2(40 + 24 + 15) = 2 × 79 = 158 cm².'},
+    {level:'Menengah',question:'Prisma tegak memiliki luas alas 12 cm², keliling alas 16 cm, dan tinggi 10 cm. Luas permukaannya adalah …',options:['120 cm²','144 cm²','184 cm²','200 cm²'],answer:'184 cm²',explanation:'Luas permukaan prisma tegak = 2 × luas alas + keliling alas × tinggi = 2(12) + 16(10) = 24 + 160 = 184 cm².'},
+    {level:'Menengah',question:'Volume limas dengan luas alas 36 cm² dan tinggi tegak 9 cm adalah …',options:['108 cm³','162 cm³','324 cm³','972 cm³'],answer:'108 cm³',explanation:'Volume limas = 1/3 × luas alas × tinggi tegak = 1/3 × 36 × 9 = 108 cm³.'},
+    {level:'Tantangan',question:'Akuarium tanpa tutup berbentuk balok berukuran 60 cm × 30 cm × 40 cm. Luas kaca minimum untuk alas dan keempat sisi adalah …',options:['7.200 cm²','8.400 cm²','9.000 cm²','10.800 cm²'],answer:'9.000 cm²',explanation:'Luas kaca = alas 60×30 + dua sisi 60×40 + dua sisi 30×40 = 1.800 + 4.800 + 2.400 = 9.000 cm².'},
+    {level:'Tantangan',question:'Sebuah limas beralas persegi dengan sisi 10 cm memiliki tinggi limas 12 cm dan tinggi segitiga sisi tegak 13 cm. Luas permukaannya adalah …',options:['260 cm²','300 cm²','360 cm²','400 cm²'],answer:'360 cm²',explanation:'Luas alas = 10×10 = 100 cm². Luas empat segitiga = 4 × (1/2 × 10 × 13) = 260 cm². Total = 360 cm².'},
+    {level:'Tantangan',question:'Volume sebuah balok 240 cm³. Jika panjangnya 10 cm dan lebarnya 6 cm, tingginya adalah …',options:['2 cm','4 cm','6 cm','8 cm'],answer:'4 cm',explanation:'V = p × l × t, sehingga t = 240 ÷ (10 × 6) = 240 ÷ 60 = 4 cm.'}
   ]
 }
 
