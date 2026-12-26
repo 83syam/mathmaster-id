@@ -183,6 +183,26 @@ export const practiceUnits = [{
   ]
 }
 
+
+,{
+  id:'kelas-viii-spldv',
+  title:'Sistem Persamaan Linear Dua Variabel (SPLDV)',
+  grade:'VIII',
+  description:'Latihan bertahap tentang makna solusi, substitusi, eliminasi, dan pemodelan masalah sehari-hari.',
+  questions:[
+    {level:'Dasar',question:'Pasangan (x, y) yang memenuhi x + y = 10 dan x − y = 2 adalah …',options:['(5, 5)','(6, 4)','(4, 6)','(7, 3)'],answer:'(6, 4)',explanation:'Jumlah 6 + 4 = 10 dan selisih 6 − 4 = 2. Jadi pasangan (6, 4) memenuhi kedua persamaan.'},
+    {level:'Dasar',question:'Jika x + y = 7 dan x = 4, nilai y adalah …',options:['2','3','4','11'],answer:'3',explanation:'Substitusikan x = 4 ke x + y = 7: 4 + y = 7, sehingga y = 3.'},
+    {level:'Dasar',question:'Manakah yang merupakan persamaan linear dua variabel?',options:['x² + y = 5','2x + 3y = 12','x + 1 = 4','xy = 8'],answer:'2x + 3y = 12',explanation:'Persamaan linear dua variabel memiliki dua variabel berpangkat satu dan tidak memuat hasil kali ant variabel. Bentuk 2x + 3y = 12 memenuhi ciri tersebut.'},
+    {level:'Menengah',question:'Selesaikan sistem x + y = 7 dan 2x + y = 11. Nilai x adalah …',options:['2','3','4','5'],answer:'4',explanation:'Kurangkan persamaan pertama dari persamaan kedua: x = 11 − 7 = 4. Substitusi memberi y = 3.'},
+    {level:'Menengah',question:'Selesaikan sistem 3x + 2y = 16 dan x + y = 6. Nilai y adalah …',options:['1','2','3','4'],answer:'2',explanation:'Dari x + y = 6, x = 6 − y. Substitusi: 3(6 − y) + 2y = 16, sehingga 18 − y = 16 dan y = 2.'},
+    {level:'Menengah',question:'Harga satu buku dan dua pensil adalah Rp14.000. Harga satu buku sama dengan harga dua pensil. Harga satu pensil adalah …',options:['Rp2.000','Rp3.000','Rp3.500','Rp7.000'],answer:'Rp3.500',explanation:'Misalkan harga buku b dan pensil p. Diketahui b + 2p = 14.000 dan b = 2p. Maka 4p = 14.000 sehingga p = Rp3.500.'},
+    {level:'Menengah',question:'Jika 2x + y = 13 dan x − y = 2, nilai x + y adalah …',options:['7','8','9','10'],answer:'8',explanation:'Dari x − y = 2, y = x − 2. Substitusi: 2x + x − 2 = 13, jadi x = 5 dan y = 3. Maka x + y = 8.'},
+    {level:'Tantangan',question:'Dua tiket dewasa dan tiga tiket anak berharga Rp36.000. Satu tiket dewasa lebih mahal Rp3.000 daripada tiket anak. Harga satu tiket dewasa adalah …',options:['Rp6.000','Rp7.000','Rp9.000','Rp12.000'],answer:'Rp9.000',explanation:'Misalkan harga dewasa d dan anak a. 2d + 3a = 36.000 dan d − a = 3.000. Substitusi d = a + 3.000: 5a + 6.000 = 36.000, sehingga a = 6.000 dan d = 9.000.'},
+    {level:'Tantangan',question:'Jumlah dua bilangan adalah 18. Bilangan pertama tiga kali bilangan kedua. Bilangan pertama adalah …',options:['4,5','9','12','13,5'],answer:'13,5',explanation:'Misalkan bilangan pertama x dan kedua y. x + y = 18 serta x = 3y. Maka 4y = 18, y = 4,5, dan x = 13,5.'},
+    {level:'Tantangan',question:'Sistem 2x + 4y = 12 dan x + 2y = 6 memiliki …',options:['Tidak ada solusi','Tepat satu solusi','Tak terhingga banyak solusi','Tepat dua solusi'],answer:'Tak terhingga banyak solusi',explanation:'Persamaan pertama adalah dua kali persamaan kedua. Keduanya mewakili garis yang sama, sehingga setiap pasangan yang memenuhi x + 2y = 6 menjadi solusi; jumlahnya tak terhingga.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
