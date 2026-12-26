@@ -64,8 +64,8 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,0)
-  assert.equal(getDefaultPracticeUnit('VIII'),null)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,1)
+  assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
 
@@ -219,7 +219,8 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
     'kelas-vii-data'
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
-  for (const grade of ['VIII','IX','X','XI','XII']) {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv'])
+  for (const grade of ['IX','X','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
 })
