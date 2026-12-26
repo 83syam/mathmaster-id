@@ -1,57 +1,57 @@
 # Peta Kesiapan Aplikasi — MathMaster ID
 
-**Tanggal pembaruan:** 25 Desember 2026  
-**Sumber:** inspeksi repository `main` pada `src/App.jsx`, `src/practice.js`, `src/math.js`, `src/supabase.js`, `supabase/functions/mm-auth-siswa/index.ts`, `public/sw.js`, `package.json`, dan workflow GitHub Pages.
+**Tanggal pembaruan:** 26 Desember 2026  
+**Dasar pemeriksaan:** kode pada branch `main`, khususnya `src/App.jsx`, `src/practice.js`, `src/progress.js`, `src/offline.js`, `supabase/functions/mm-auth-siswa/index.ts`, dan pengujian di `tests/`.
 
-## Ringkasan
+## Ringkasan kondisi
 
-MathMaster ID sudah memiliki kerangka React/Vite, aktivasi siswa memakai kode akses acak, validasi sesi/lisensi melalui Supabase Edge Function, pemuatan materi terbit, pembaca materi terstruktur, kalkulator, dan pilot latihan Bilangan Bulat kelas VII.
+MathMaster ID telah memiliki alur aktivasi dengan kode akses acak, pemilihan kelas VII–XII, katalog 10 unit latihan kelas VII berisi 95 soal, penyimpanan hasil latihan lokal, antrean sinkronisasi ke server, ringkasan progres server, serta penyimpanan materi terbit untuk dibaca offline.
 
-Build dan deployment terakhir yang diperiksa berhasil pada GitHub Actions run #90. Status build bukan bukti bahwa seluruh alur sudah lulus uji fungsional di perangkat Android.
+Status build dan tes otomatis terbaru yang diperiksa: **berhasil** pada commit `50babb2b0b9aa5fa0696a060e258646302e94652`. Ini membuktikan pemeriksaan teknis di CI pada commit tersebut lulus; bukan bukti bahwa seluruh skenario telah diuji pada perangkat Android nyata atau seluruh materi telah disahkan.
 
-## Status fitur berdasarkan kode yang diperiksa
+## Status fitur berdasarkan implementasi yang diperiksa
 
-| Area | Kondisi saat ini | Status |
+| Area | Kondisi terverifikasi dari kode | Batasan / pekerjaan tersisa |
 |---|---|---|
-| Frontend | React 19 + Vite 7; aplikasi utama di `src/App.jsx` | Kerangka aktif |
-| Aktivasi siswa | Kode acak format XXXX-XXXX-XXXX, nama siswa, dan pilihan kelas VII–XII | Terimplementasi; perlu uji end-to-end |
-| Identitas siswa | Tidak menggunakan ID siswa atau PIN untuk login | Sesuai keputusan proyek |
-| Sesi dan lisensi | Sesi anonim Supabase, validasi perangkat dan lisensi melalui `mm-auth-siswa`; batas dua perangkat aktif | Online terimplementasi |
-| Lisensi offline | Aplikasi menyimpan bukti sesi dan batas lisensi/verifikasi tujuh hari; saat offline, sesi lokal dapat dipulihkan selama kedua batas belum lewat | Implementasi dasar; perlu uji perangkat dan skenario pencabutan saat kembali online |
-| Daftar materi | Memuat materi berstatus diterbitkan sesuai kelas siswa | Terimplementasi |
-| Pembaca materi | Menampilkan tujuan pembelajaran dan konten terstruktur dari versi terbit | Implementasi dasar tersedia |
-| Latihan | Satu unit pilot Bilangan Bulat kelas VII dengan lima soal bertingkat, pilihan jawaban, umpan balik, dan pembahasan; menu latihan kelas lain menampilkan pemberitahuan, bukan soal kelas VII | Pilot lokal tersedia |
-| Progres latihan | Ringkasan jumlah soal dan jawaban benar tersimpan di localStorage dengan kunci terpisah per akun siswa | Lokal per akun siswa; belum disinkronkan |
-| Riwayat server | Endpoint `save_progress` dapat mencatat aktivitas materi; belum digunakan untuk menyinkronkan hasil setiap jawaban latihan | Sebagian |
-| Catatan | Disimpan di localStorage perangkat | Lokal |
-| Attalla | Tampilan percakapan prototipe; belum terhubung ke mesin jawaban | Prototipe |
-| Kalkulator | Evaluator aritmetika frontend dengan pengujian unit | Fitur dasar tersedia |
-| PWA/offline | App shell disimpan service worker; materi terbit dapat disimpan lokal per siswa melalui tombol Unduh offline dan dibuka saat offline | Implementasi dasar; perlu uji unduh, buka, kapasitas perangkat, dan pemulihan koneksi |
-| Build/deploy | GitHub Actions menjalankan pengujian dan build/deploy Pages | Run #90 berhasil |
+| Frontend | React 19 + Vite 7; halaman belajar, kurikulum, visual, latihan, kalkulator, catatan, progres, Attalla, dan pengaturan tersedia | Uji alur penggunaan menyeluruh pada Android masih diperlukan |
+| Aktivasi siswa | Kode acak format XXXX-XXXX-XXXX, nama, dan pilihan kelas VII–XII; tidak meminta ID siswa atau PIN | Panel Owner untuk membuat, melihat sekali, memperpanjang, dan mencabut kode perlu dipastikan lengkap |
+| Sesi dan lisensi | Verifikasi sesi melalui Edge Function; perangkat dibatasi maksimal dua perangkat aktif | Perlu uji end-to-end untuk aktivasi, login ulang, logout, pencabutan, dan batas perangkat |
+| Materi kurikulum | Folder materi tersedia untuk kelas VII–XII; materi terbit diambil berdasarkan kelas dan status publikasi | Ketersediaan file Markdown tidak sama dengan materi terbit; editor kurikulum, pemeriksa matematika, dan persetujuan Owner tetap wajib |
+| Latihan kelas VII | 10 unit, total 95 soal; tiap unit memiliki soal bertingkat, empat opsi, kunci, dan pembahasan; filter mencegah soal kelas VII tampil untuk kelas VIII–XII | Perlu telaah independen atas substansi dan keterkaitan dengan tujuan pembelajaran; bank latihan kelas VIII–XII belum tersedia |
+| Progres lokal | Ringkasan jumlah dijawab dan benar disimpan per akun siswa di perangkat | Catatan dan progres lokal tidak boleh dianggap otomatis tersedia lintas perangkat |
+| Antrean sinkronisasi | Hasil latihan masuk antrean lokal; pengiriman dilakukan dalam kelompok maksimal 50; item lokal dihapus setelah server mengonfirmasi ID yang diterima | Uji kegagalan jaringan, pengulangan, duplikasi, dan perpindahan perangkat masih perlu dilakukan |
+| Progres server | Edge Function menyimpan hasil latihan dengan ID unik melalui upsert anti-duplikasi dan menyediakan ringkasan jumlah jawaban serta jawaban benar | Ringkasan server masih berupa hitungan agregat, belum laporan rinci per bab/unit atau analisis penguasaan konsep |
+| Materi offline | Materi terbit dapat disimpan per siswa di perangkat; batas 25 materi dan sekitar 2 MB; dapat dihapus satu per satu | Perlu uji perangkat Android, ruang penyimpanan, perubahan versi materi, dan pemulihan koneksi |
+| Lisensi offline | Sesi lokal menyimpan masa berlaku lisensi dan batas verifikasi offline tujuh hari; keduanya diperiksa saat pemulihan offline | Uji pencabutan/kedaluwarsa saat kembali online dan perubahan jam perangkat masih diperlukan |
+| Catatan | Catatan tersimpan di localStorage perangkat | Belum tersinkron lintas perangkat |
+| Attalla | Antarmuka percakapan prototipe | Belum menjadi tutor AI fungsional; jangan mengaktifkan API berbayar |
+| Kalkulator | Evaluator aritmetika frontend dengan pengujian | Fitur dasar; perlu pengujian tambahan untuk input tidak valid dan batas ekspresi |
+| PWA/offline | App shell disimpan service worker; materi yang diunduh dibaca dari penyimpanan lokal | Belum boleh diklaim sebagai pengalaman offline penuh sebelum uji perangkat nyata |
+| Build dan kualitas | GitHub Actions menjalankan tes, build, inventaris materi, dan pemeriksaan berkas kosong | CI tidak menggantikan penelaahan matematika, kurikulum, aksesibilitas, dan uji pengguna |
 
-## Prioritas pengerjaan
+## Prioritas pengerjaan berikutnya
 
-1. Menyelesaikan penyimpanan progres latihan yang tahan offline dan sinkron saat koneksi pulih, dengan penggunaan database hemat dan mekanisme anti-duplikasi.
-2. Memulihkan ringkasan progres siswa dari akun saat login di perangkat lain.
-3. Menyelesaikan paket materi terbit yang dapat diunduh dan dibaca offline.
-4. Memenuhi verifikasi lisensi offline maksimum tujuh hari tanpa mengabaikan pencabutan atau kedaluwarsa saat perangkat kembali online.
-5. Memperluas latihan per bab setelah pola pilot dan penyimpanan progres teruji.
-6. Memperluas materi kelas VII–XII mengikuti alur mutu: Penulis → Editor Kurikulum → Pemeriksa Matematika → persetujuan Owner → publikasi.
+1. **Selesaikan dan validasi materi kurikulum kelas VII–XII.** Lengkapi tujuan pembelajaran, prasyarat, penjelasan konsep, contoh bertahap, visual/diagram yang bermakna, latihan formatif, remedial, dan pengayaan.
+2. **Audit mutu matematika secara terarah.** Periksa jawaban, notasi, satuan, asumsi, dan konsistensi contoh; jangan mengulang audit yang sudah selesai tanpa alasan.
+3. **Lengkapi bank latihan kelas VIII–XII** setelah pola latihan kelas VII dan mekanisme penyimpanan/sinkronisasi stabil. Jangan menganggap 95 soal kelas VII mewakili seluruh kurikulum.
+4. **Uji sinkronisasi progres dan akses offline** pada skenario online/offline, batch lebih dari 50 hasil, retry, perangkat kedua, lisensi kedaluwarsa, dan sesi dicabut.
+5. **Pastikan panel Owner dan alur penerbitan** memenuhi persetujuan Owner serta tidak menampilkan materi draf sebagai materi resmi siswa.
+6. **Uji aplikasi pada Android** untuk tampilan responsif, navigasi, input, aksesibilitas, dan performa; perbaiki masalah yang ditemukan.
+7. **Tunda pengembangan fitur tambahan** yang tidak meningkatkan mutu belajar atau kesiapan rilis.
 
-## Prinsip efisiensi dan biaya
+## Alur kendali mutu materi
 
-- Pertahankan paket Supabase Free; tidak melakukan upgrade, add-on, atau tindakan berbayar tanpa persetujuan eksplisit Owner.
-- Optimalkan ukuran data, jumlah permintaan, Storage, bandwidth, dan pemanggilan Edge Function.
-- Simpan aktivitas sementara di perangkat ketika offline; kirim hanya perubahan yang diperlukan saat koneksi pulih.
-- Hindari tabel, log, atau histori tambahan jika struktur yang sudah ada dapat memenuhi kebutuhan.
-- Pantau kuota dan beri tahu Owner sebelum mendekati batas; utamakan optimasi atau alternatif gratis.
-- Jangan mengubah atau menghapus data SATHORIK Warung. Semua perubahan database MathMaster harus dibatasi pada objek berawalan `mm_`.
+Penulis → Editor Kurikulum → Pemeriksa Matematika → persetujuan Owner → publikasi.
 
-## Batasan yang harus dipertahankan
+Materi yang belum disetujui tidak boleh tampil sebagai materi resmi. Perubahan isi harus mempertahankan versi dan catatan perubahan; jangan menghapus riwayat belajar siswa.
 
-- Materi yang belum disetujui dan diterbitkan tidak boleh tampil sebagai materi resmi siswa.
-- Kode akses mentah hanya ditampilkan ketika dibuat; penyimpanan server menggunakan hash.
-- Tidak menambah ID siswa atau PIN.
+## Prinsip biaya, data, dan batasan
+
+- Pertahankan GitHub dan Supabase pada paket gratis; tidak melakukan upgrade, add-on, langganan, atau tindakan yang menimbulkan biaya tanpa persetujuan eksplisit Owner.
+- Semua perubahan database MathMaster dibatasi pada objek berawalan `mm_`.
+- Jangan mengubah atau menghapus tabel maupun data Warung SATHORIK.
+- Tidak menambah ID siswa atau PIN. Kode akses mentah hanya ditampilkan ketika dibuat; server menyimpan hash.
 - Maksimal dua perangkat aktif per siswa.
-- Tidak mengklaim fitur offline, sinkronisasi, pemulihan lintas perangkat, atau pengujian Android selesai sebelum skenario terkait benar-benar diuji.
-- Persentase progres keseluruhan tidak dinaikkan hanya karena build berhasil; perubahan status harus didukung implementasi dan bukti uji.
+- Optimalkan ukuran data, jumlah permintaan, Storage, bandwidth, dan pemanggilan Edge Function.
+- Jangan mengklaim sinkronisasi lintas perangkat, offline penuh, atau kesiapan rilis sebelum skenario terkait benar-benar diuji.
+- Jangan menaikkan persentase progres proyek hanya karena penambahan file atau build berhasil; gunakan bukti implementasi dan pengujian.
