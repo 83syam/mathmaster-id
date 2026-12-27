@@ -46,7 +46,7 @@ jobs:
           node-version: 22
 
       - name: Pasang dependensi
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Jalankan tes otomatis
         run: npm test
