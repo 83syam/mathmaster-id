@@ -220,7 +220,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  assert.equal(getPracticeUnitsForGrade('IX').length, 1)
+  assert.equal(getPracticeUnitsForGrade('IX').length, 2)
   for (const grade of ['X','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
@@ -244,7 +244,7 @@ test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembah
 test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
-  assert.equal(getPracticeUnitsForGrade('IX').length,1)
+  assert.equal(getPracticeUnitsForGrade('IX').length,2)
 })
 
 test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji', () => {
@@ -265,7 +265,7 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
 test('katalog latihan kelas VIII memuat tiga unit tanpa bocor ke kelas lain', () => {
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
-  assert.equal(getPracticeUnitsForGrade('IX').length,1)
+  assert.equal(getPracticeUnitsForGrade('IX').length,2)
 })
 
 test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', () => {
