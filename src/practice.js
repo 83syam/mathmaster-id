@@ -262,6 +262,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-ix-persamaan-kuadrat',
+  title:'Persamaan Kuadrat',
+  grade:'IX',
+  description:'Latihan mengenali bentuk persamaan kuadrat, memfaktorkan, menentukan akar, dan menggunakan diskriminan sederhana.',
+  questions:[
+    {level:'Dasar',question:'Akar-akar persamaan x² − 5x + 6 = 0 adalah …',options:['1 dan 6','2 dan 3','−2 dan −3','−1 dan −6'],answer:'2 dan 3',explanation:'Faktorkan x² − 5x + 6 = (x − 2)(x − 3). Jadi x = 2 atau x = 3.'},
+    {level:'Dasar',question:'Penyelesaian dari x² = 49 adalah …',options:['7 saja','−7 saja','−7 dan 7','49 dan −49'],answer:'−7 dan 7',explanation:'Karena x² = 49, maka x = ±√49 = ±7.'},
+    {level:'Dasar',question:'Bentuk faktor dari x² + 6x + 9 adalah …',options:['(x + 3)(x + 3)','(x − 3)(x − 3)','(x + 9)(x + 1)','(x − 9)(x − 1)'],answer:'(x + 3)(x + 3)',explanation:'Cari dua bilangan yang jumlahnya 6 dan hasil kalinya 9, yaitu 3 dan 3. Maka x² + 6x + 9 = (x + 3)².'},
+    {level:'Menengah',question:'Diskriminan persamaan x² − 4x + 4 = 0 adalah …',options:['0','4','8','16'],answer:'0',explanation:'Untuk ax² + bx + c = 0, diskriminan D = b² − 4ac. Di sini D = (−4)² − 4(1)(4) = 0.'},
+    {level:'Menengah',question:'Persamaan kuadrat yang akar-akarnya 1 dan 4 adalah …',options:['x² − 5x + 4 = 0','x² + 5x + 4 = 0','x² − 4x + 5 = 0','x² + 4x − 5 = 0'],answer:'x² − 5x + 4 = 0',explanation:'Jika akar-akarnya 1 dan 4, persamaan moniknya adalah x² − (1 + 4)x + (1 × 4) = 0.'},
+    {level:'Menengah',question:'Penyelesaian dari 2x² − 8 = 0 adalah …',options:['x = −2 atau x = 2','x = −4 atau x = 4','x = 2 saja','x = −2 saja'],answer:'x = −2 atau x = 2',explanation:'2x² − 8 = 0 → 2x² = 8 → x² = 4, sehingga x = ±2.'},
+    {level:'Menengah',question:'Persamaan x² + 2x − 8 = 0 memiliki akar …',options:['2 dan −4','−2 dan 4','2 dan 4','−2 dan −4'],answer:'2 dan −4',explanation:'Faktorkan menjadi (x + 4)(x − 2) = 0. Jadi x = −4 atau x = 2.'},
+    {level:'Tantangan',question:'Jika jumlah akar persamaan x² − 7x + 10 = 0 adalah …',options:['−7','7','10','−10'],answer:'7',explanation:'Menurut hubungan jumlah akar, untuk ax² + bx + c = 0 jumlah akar = −b/a. Di sini −(−7)/1 = 7.'},
+    {level:'Tantangan',question:'Persamaan x² + 1 = 0 jika dibatasi pada bilangan real memiliki …',options:['Dua akar real berbeda','Satu akar real kembar','Tidak memiliki akar real','Akar real 1 dan −1'],answer:'Tidak memiliki akar real',explanation:'Diskriminannya D = 0² − 4(1)(1) = −4, kurang dari nol. Jadi tidak ada akar real.'},
+    {level:'Tantangan',question:'Sebuah persegi panjang memiliki lebar x cm dan panjang (x + 3) cm. Jika luasnya 40 cm² dan x positif, lebarnya adalah …',options:['4 cm','5 cm','8 cm','10 cm'],answer:'5 cm',explanation:'Luas x(x + 3) = 40, sehingga x² + 3x − 40 = 0 = (x + 8)(x − 5). Solusinya x = −8 atau 5. Karena lebar positif, x = 5 cm.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
