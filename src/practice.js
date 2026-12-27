@@ -243,6 +243,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-ix-pangkat-bentuk-akar',
+  title:'Bilangan Berpangkat dan Bentuk Akar',
+  grade:'IX',
+  description:'Latihan sifat pangkat, pangkat nol dan negatif, penyederhanaan bentuk akar, serta operasi bentuk akar.',
+  questions:[
+    {level:'Dasar',question:'Hasil dari 2³ × 2² adalah …',options:['16','24','32','64'],answer:'32',explanation:'Untuk basis sama, pangkat dijumlahkan: 2³ × 2² = 2⁵ = 32.'},
+    {level:'Dasar',question:'Nilai dari (3²)² adalah …',options:['27','36','81','243'],answer:'81',explanation:'Pangkat dipangkatkan berarti pangkat dikalikan: (3²)² = 3⁴ = 81.'},
+    {level:'Dasar',question:'Nilai dari 5⁰ adalah …',options:['0','1','5','25'],answer:'1',explanation:'Setiap bilangan bukan nol berpangkat nol bernilai 1.'},
+    {level:'Menengah',question:'Bentuk pecahan dari 2⁻³ adalah …',options:['−8','−1/8','1/8','8'],answer:'1/8',explanation:'Pangkat negatif berarti kebalikan: 2⁻³ = 1/2³ = 1/8.'},
+    {level:'Menengah',question:'Nilai dari √144 adalah …',options:['10','11','12','14'],answer:'12',explanation:'Karena 12² = 144 dan akar kuadrat utama bernilai tidak negatif, √144 = 12.'},
+    {level:'Menengah',question:'Bentuk sederhana dari √72 adalah …',options:['2√18','3√8','6√2','8√2'],answer:'6√2',explanation:'Faktorkan 72 = 36 × 2. Maka √72 = √36 × √2 = 6√2.'},
+    {level:'Menengah',question:'Hasil dari 3√5 + 2√5 adalah …',options:['5√5','5√10','6√5','√5'],answer:'5√5',explanation:'Bentuk akar sejenis dapat dijumlahkan dengan menjumlahkan koefisien: (3 + 2)√5 = 5√5.'},
+    {level:'Tantangan',question:'Bentuk rasional dari 2/√3 adalah …',options:['2√3','√3/2','2√3/3','3√2/2'],answer:'2√3/3',explanation:'Kalikan pembilang dan penyebut dengan √3: (2/√3) × (√3/√3) = 2√3/3.'},
+    {level:'Tantangan',question:'Hasil dari (√5 + √2)² adalah …',options:['7 + 2√10','7 + √10','3 + 2√10','7 − 2√10'],answer:'7 + 2√10',explanation:'Gunakan (a + b)² = a² + 2ab + b². Hasilnya 5 + 2√10 + 2 = 7 + 2√10.'},
+    {level:'Tantangan',question:'Jika 2ˣ = 32, nilai x adalah …',options:['3','4','5','6'],answer:'5',explanation:'Karena 32 = 2⁵, maka 2ˣ = 2⁵ sehingga x = 5.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
