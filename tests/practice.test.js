@@ -303,3 +303,19 @@ test('paket bilangan berpangkat dan bentuk akar kelas IX memiliki 10 soal bertin
     assert.ok(q.explanation.length>30)
   }
 })
+
+
+test('paket persamaan kuadrat kelas IX berisi 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-ix-persamaan-kuadrat')
+  assert.ok(unit)
+  assert.equal(unit.grade,'IX')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['2 dan 3','−7 dan 7','(x + 3)(x + 3)','0','x² − 5x + 4 = 0','x = −2 atau x = 2','2 dan −4','7','Tidak memiliki akar real','5 cm'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
