@@ -2,8 +2,8 @@ name: MathMaster ID - Pemeriksaan Otomatis Harian
 
 on:
   schedule:
-    # 08.00 WIB setiap hari (01.00 UTC)
-    - cron: "0 1 * * *"
+    # 08.00 WIB setiap Senin (01.00 UTC); PR dan push tetap diuji langsung.
+    - cron: "0 1 * * 1"
   workflow_dispatch:
   push:
     branches: [main]
@@ -46,7 +46,7 @@ jobs:
           node-version: 22
 
       - name: Pasang dependensi
-        run: npm install
+        run: npm ci
 
       - name: Jalankan tes otomatis
         run: npm test
