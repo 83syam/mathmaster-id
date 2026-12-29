@@ -286,3 +286,19 @@ test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () =>
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
 })
+
+
+test('paket matriks dasar kelas XI memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xi-matriks-dasar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XI')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['2 × 3','7','1 dan 4','[[6, 4], [2, 6]]','[[6, −2], [8, 0]]','2 × 4','[[8, 9], [3, 4]]','10','Tidak memiliki invers karena determinannya 0','[[-5, 2], [3, −1]]'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
