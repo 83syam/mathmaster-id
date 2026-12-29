@@ -218,8 +218,8 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  assert.equal(getPracticeUnitsForGrade('IX').length,1)
-  for (const grade of ['IX','XI','XII']) {
+  assert.equal(getPracticeUnitsForGrade('IX').length,0)
+  for (const grade of ['XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
 })
