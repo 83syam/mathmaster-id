@@ -243,6 +243,26 @@ export const practiceUnits = [{
   ]
 }
 
+,
+{
+  id:'kelas-xi-matriks-dasar',
+  title:'Matriks Dasar dan Operasinya',
+  grade:'XI',
+  description:'Latihan notasi, ordo, elemen, operasi matriks, perkalian, determinan, dan invers matriks 2×2.',
+  questions:[
+    {level:'Dasar',question:'Matriks A = [[1, 2, 3], [4, 5, 6]] memiliki ordo …',options:['2 × 2','2 × 3','3 × 2','3 × 3'],answer:'2 × 3',explanation:'Ordo matriks ditulis banyak baris × banyak kolom. Matriks tersebut memiliki 2 baris dan 3 kolom, jadi ordonya 2 × 3.'},
+    {level:'Dasar',question:'Pada matriks A = [[2, 5], [7, 9]], elemen baris kedua kolom pertama adalah …',options:['2','5','7','9'],answer:'7',explanation:'Elemen a₂₁ berada pada baris kedua dan kolom pertama. Nilainya adalah 7.'},
+    {level:'Dasar',question:'Jika [[x, 2], [3, 4]] = [[1, 2], [3, y]], nilai x dan y berturut-turut adalah …',options:['1 dan 4','2 dan 3','3 dan 2','4 dan 1'],answer:'1 dan 4',explanation:'Dua matriks sama jika setiap elemen yang bersesuaian sama. Maka x = 1 dan y = 4.'},
+    {level:'Menengah',question:'Hasil [[1, 3], [2, 4]] + [[5, 1], [0, 2]] adalah …',options:['[[6, 4], [2, 6]]','[[5, 3], [2, 8]]','[[6, 3], [0, 8]]','[[4, 2], [2, 6]]'],answer:'[[6, 4], [2, 6]]',explanation:'Jumlahkan elemen yang posisinya sama: baris pertama (1+5, 3+1) = (6,4), baris kedua (2+0, 4+2) = (2,6).'},
+    {level:'Menengah',question:'Hasil 2 × [[3, −1], [4, 0]] adalah …',options:['[[6, −2], [8, 0]]','[[5, 1], [6, 2]]','[[6, −1], [8, 0]]','[[3, −2], [4, 0]]'],answer:'[[6, −2], [8, 0]]',explanation:'Perkalian skalar dilakukan pada setiap elemen: 2×3=6, 2×(−1)=−2, 2×4=8, dan 2×0=0.'},
+    {level:'Menengah',question:'Jika A berordo 2 × 3 dan B berordo 3 × 4, ordo hasil AB adalah …',options:['2 × 4','3 × 3','4 × 2','2 × 3'],answer:'2 × 4',explanation:'Perkalian AB dapat dilakukan karena banyak kolom A (3) sama dengan banyak baris B (3). Ordo hasil memakai baris A dan kolom B, yaitu 2 × 4.'},
+    {level:'Menengah',question:'Hasil [[1, 2], [0, 1]] × [[2, 1], [3, 4]] adalah …',options:['[[8, 9], [3, 4]]','[[5, 5], [3, 4]]','[[2, 1], [3, 4]]','[[8, 4], [0, 4]]'],answer:'[[8, 9], [3, 4]]',explanation:'Baris-kolom: elemen pertama 1×2+2×3=8; elemen kedua 1×1+2×4=9; baris kedua menghasilkan 3 dan 4.'},
+    {level:'Tantangan',question:'Determinan matriks [[3, 2], [1, 4]] adalah …',options:['8','10','12','14'],answer:'10',explanation:'Determinan matriks 2×2 [[a,b],[c,d]] adalah ad−bc. Jadi 3×4−2×1 = 12−2 = 10.'},
+    {level:'Tantangan',question:'Matriks [[1, 2], [2, 4]] …',options:['Memiliki invers karena determinannya 4','Tidak memiliki invers karena determinannya 0','Memiliki invers karena semua elemennya positif','Tidak dapat ditentukan determinannya'],answer:'Tidak memiliki invers karena determinannya 0',explanation:'Determinan = 1×4−2×2 = 0. Matriks persegi memiliki invers hanya jika determinannya tidak nol.'},
+    {level:'Tantangan',question:'Invers matriks A = [[1, 2], [3, 5]] adalah …',options:['[[-5, 2], [3, −1]]','[[5, −2], [−3, 1]]','[[1, −2], [−3, 5]]','[[5, 2], [3, 1]]'],answer:'[[-5, 2], [3, −1]]',explanation:'Determinan A = 1×5−2×3 = −1. Rumus invers memberi (1/−1)[[5,−2],[−3,1]] = [[−5,2],[3,−1]].'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
