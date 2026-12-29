@@ -243,6 +243,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-x-fungsi-kuadrat',
+  title:'Fungsi Kuadrat',
+  grade:'X',
+  description:'Latihan mengenali grafik fungsi kuadrat, titik puncak, sumbu simetri, akar, dan nilai fungsi.',
+  questions:[
+    {level:'Dasar',question:'Bentuk umum fungsi kuadrat adalah …',options:['f(x) = ax + b, a ≠ 0','f(x) = ax² + bx + c, a ≠ 0','f(x) = a/x','f(x) = ax³ + bx² + c'],answer:'f(x) = ax² + bx + c, a ≠ 0',explanation:'Fungsi kuadrat memiliki pangkat tertinggi variabel x sebesar dua dan koefisien x² tidak nol.'},
+    {level:'Dasar',question:'Grafik y = x² membuka ke arah …',options:['Atas','Bawah','Kiri','Kanan'],answer:'Atas',explanation:'Koefisien x² positif (a = 1), sehingga parabola membuka ke atas.'},
+    {level:'Dasar',question:'Sumbu simetri grafik y = x² − 6x + 5 adalah …',options:['x = −3','x = 3','x = 5','x = 6'],answer:'x = 3',explanation:'Sumbu simetri fungsi kuadrat adalah x = −b/(2a). Dengan a = 1 dan b = −6, diperoleh x = 3.'},
+    {level:'Menengah',question:'Titik puncak grafik y = x² − 4x + 3 adalah …',options:['(2, −1)','(−2, −1)','(2, 1)','(−2, 1)'],answer:'(2, −1)',explanation:'Koordinat x puncak = −b/(2a) = 2. Substitusi x = 2 memberi y = 4 − 8 + 3 = −1.'},
+    {level:'Menengah',question:'Akar-akar persamaan x² − 5x + 6 = 0 adalah …',options:['1 dan 6','2 dan 3','−2 dan −3','−1 dan −6'],answer:'2 dan 3',explanation:'Faktorkan x² − 5x + 6 = (x − 2)(x − 3). Jadi akar-akarnya 2 dan 3.'},
+    {level:'Menengah',question:'Nilai f(2) untuk f(x) = 2x² − 3x + 1 adalah …',options:['1','2','3','5'],answer:'3',explanation:'f(2) = 2(2²) − 3(2) + 1 = 8 − 6 + 1 = 3.'},
+    {level:'Menengah',question:'Titik potong grafik y = x² − 2x − 3 dengan sumbu-y adalah …',options:['(0, −3)','(0, −2)','(−3, 0)','(3, 0)'],answer:'(0, −3)',explanation:'Titik potong sumbu-y diperoleh saat x = 0. Nilainya y = −3, sehingga titiknya (0, −3).'},
+    {level:'Tantangan',question:'Nilai minimum fungsi f(x) = x² + 2x + 5 adalah …',options:['3','4','5','6'],answer:'4',explanation:'Titik puncak memiliki x = −1. Nilai f(−1) = 1 − 2 + 5 = 4. Karena a positif, nilai ini minimum.'},
+    {level:'Tantangan',question:'Jika grafik f(x) = −2x² + 8x − 6, nilai maksimum fungsi tersebut adalah …',options:['−2','0','2','4'],answer:'2',explanation:'Koordinat x puncak = −8/(2 × −2) = 2. Nilai f(2) = −8 + 16 − 6 = 2. Karena a negatif, nilai ini maksimum.'},
+    {level:'Tantangan',question:'Sebuah bola memiliki ketinggian h(t) = −t² + 4t + 1 meter setelah t detik. Ketinggian maksimum bola adalah …',options:['4 m','5 m','6 m','8 m'],answer:'5 m',explanation:'Waktu di titik puncak t = −4/(2 × −1) = 2 detik. h(2) = −4 + 8 + 1 = 5 meter.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
