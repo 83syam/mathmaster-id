@@ -286,3 +286,19 @@ test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () =>
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
 })
+
+
+test('paket fungsi kuadrat kelas X berisi 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-x-fungsi-kuadrat')
+  assert.ok(unit)
+  assert.equal(unit.grade,'X')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['f(x) = ax² + bx + c, a ≠ 0','Atas','x = 3','(2, −1)','2 dan 3','3','(0, −3)','4','2','5 m'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
