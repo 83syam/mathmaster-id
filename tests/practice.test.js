@@ -64,7 +64,7 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,2)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,3)
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
@@ -220,9 +220,10 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  for (const grade of ['IX','X','XI','XII']) {
+  for (const grade of ['IX','X','XI']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
+  assert.equal(getPracticeUnitsForGrade('XII').length, 2)
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -241,7 +242,7 @@ test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembah
 })
 
 test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -262,7 +263,7 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
 })
 
 test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kelas lain', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -285,4 +286,37 @@ test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', 
 test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+})
+
+
+test('paket peluang majemuk kelas XII memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xii-peluang-majemuk')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XII')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['0,7','0,55','0,12','2/3','12','30','15','20','Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain','1/2'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+
+test('paket distribusi peluang kelas XII tingkat lanjut memiliki 10 soal dengan kunci tervalidasi', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xii-distribusi-peluang')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XII')
+  assert.equal(unit.track,'Matematika Tingkat Lanjut (pilihan)')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['0, 1, dan 2','1/2','1','1','10','3/8','2,1','Jumlah percobaan tetap, dua hasil tiap percobaan, peluang sukses tetap, dan percobaan independen','2','Sekitar 68% pengamatan berada dalam satu simpangan baku dari mean'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
 })

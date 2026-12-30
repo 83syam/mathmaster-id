@@ -243,6 +243,45 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-xii-peluang-majemuk',
+  title:'Peluang Majemuk dan Pencacahan',
+  grade:'XII',
+  description:'Latihan peluang gabungan, kejadian bebas dan bersyarat, aturan pencacahan, permutasi, serta kombinasi.',
+  questions:[
+    {level:'Dasar',question:'Diketahui P(A) = 0,4, P(B) = 0,5, dan P(A ∩ B) = 0,2. Nilai P(A ∪ B) adalah …',options:['0,5','0,6','0,7','0,9'],answer:'0,7',explanation:'Gunakan rumus gabungan: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,4 + 0,5 − 0,2 = 0,7.'},
+    {level:'Dasar',question:'Dua kejadian saling lepas memiliki peluang 0,3 dan 0,25. Peluang gabungan kedua kejadian adalah …',options:['0,075','0,30','0,50','0,55'],answer:'0,55',explanation:'Kejadian saling lepas tidak dapat terjadi bersamaan, sehingga peluang irisannya nol. Peluang gabungan = 0,3 + 0,25 = 0,55.'},
+    {level:'Dasar',question:'Kejadian A dan B saling bebas dengan P(A) = 0,6 dan P(B) = 0,2. Peluang A dan B terjadi bersamaan adalah …',options:['0,08','0,12','0,20','0,80'],answer:'0,12',explanation:'Untuk kejadian saling bebas, P(A ∩ B) = P(A) × P(B) = 0,6 × 0,2 = 0,12.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar. A adalah kejadian muncul angka genap dan B adalah kejadian muncul angka lebih dari 3. Nilai P(A | B) adalah …',options:['1/3','1/2','2/3','1'],answer:'2/3',explanation:'Jika B terjadi, ruang sampel yang mungkin adalah {4, 5, 6}. Angka genap di dalamnya {4, 6}, jadi P(A | B) = 2/3.'},
+    {level:'Menengah',question:'Tersedia 4 pilihan minuman dan 3 pilihan makanan. Banyak pasangan satu minuman dan satu makanan yang dapat dipilih adalah …',options:['7','12','16','24'],answer:'12',explanation:'Setiap pilihan minuman dapat dipasangkan dengan 3 pilihan makanan. Dengan aturan perkalian diperoleh 4 × 3 = 12 pasangan.'},
+    {level:'Menengah',question:'Dari 6 peserta akan ditentukan juara pertama dan kedua. Banyak susunan hasil yang mungkin adalah …',options:['12','15','30','36'],answer:'30',explanation:'Urutan juara penting, sehingga gunakan permutasi: P(6, 2) = 6 × 5 = 30 susunan.'},
+    {level:'Menengah',question:'Dari 6 orang dipilih 2 orang sebagai anggota tim tanpa jabatan. Banyak kelompok yang dapat dibentuk adalah …',options:['12','15','30','36'],answer:'15',explanation:'Urutan anggota tidak membedakan kelompok, sehingga gunakan kombinasi: C(6, 2) = (6 × 5) ÷ 2 = 15 kelompok.'},
+    {level:'Tantangan',question:'Dari 5 siswa dipilih seorang ketua dan seorang wakil. Banyak cara pemilihan adalah …',options:['10','15','20','25'],answer:'20',explanation:'Jabatan ketua dan wakil berbeda, sehingga urutan pemilihan penting. Banyak cara = 5 × 4 = 20.'},
+    {level:'Tantangan',question:'Pernyataan yang tepat tentang kejadian saling lepas dan saling bebas adalah …',options:['Keduanya selalu memiliki arti yang sama','Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain','Kejadian saling bebas tidak mungkin terjadi bersamaan','Kejadian saling lepas selalu saling bebas'],answer:'Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain',explanation:'Saling lepas membahas irisan dua kejadian yang kosong. Saling bebas membahas apakah terjadinya satu kejadian mengubah peluang kejadian lainnya; keduanya adalah konsep berbeda.'},
+    {level:'Tantangan',question:'Sebuah kantong berisi 3 bola merah dan 2 bola biru. Dua bola diambil berurutan tanpa pengembalian. Jika bola pertama merah, peluang bola kedua merah adalah …',options:['1/5','1/2','3/5','2/3'],answer:'1/2',explanation:'Setelah bola merah pertama diambil, tersisa 2 bola merah dari 4 bola. Jadi peluang merah pada pengambilan kedua dengan syarat pertama merah adalah 2/4 = 1/2. Peluang ini berbeda dari peluang merah pertama, yaitu 3/5, sehingga kedua kejadian tidak bebas.'}
+  ]
+}
+,
+{
+  id:'kelas-xii-distribusi-peluang',
+  title:'Tingkat Lanjut (Pilihan): Variabel Acak dan Distribusi Peluang',
+  grade:'XII',
+  track:'Matematika Tingkat Lanjut (pilihan)',
+  description:'Latihan variabel acak diskrit, nilai harapan, distribusi binomial, dan standardisasi normal. Jalur pilihan Matematika Tingkat Lanjut.',
+  questions:[
+    {level:'Dasar',question:'Dua koin adil dilempar bersamaan. X menyatakan banyak sisi gambar yang muncul. Nilai yang mungkin untuk X adalah …',options:['0 dan 1','0, 1, dan 2','1 dan 2','0, 1, 2, dan 3'],answer:'0, 1, dan 2',explanation:'Dalam dua lemparan koin, banyak gambar dapat berjumlah tidak ada (0), satu (1), atau dua (2). Tidak mungkin muncul lebih dari dua gambar.'},
+    {level:'Dasar',question:'Pada percobaan dua koin adil, peluang X=1 untuk X=banyak gambar adalah …',options:['1/4','1/3','1/2','3/4'],answer:'1/2',explanation:'Ruang sampel setara peluangnya adalah AA, AG, GA, GG. Tepat satu gambar terjadi pada AG dan GA, yaitu 2 dari 4 hasil sehingga peluangnya 1/2.'},
+    {level:'Dasar',question:'Jika distribusi peluang diskrit memiliki peluang 0,2; 0,3; dan 0,5, jumlah peluangnya adalah …',options:['0,5','0,8','1','1,5'],answer:'1',explanation:'Jumlah seluruh peluang pada distribusi peluang diskrit yang sah harus sama dengan 1. Di sini 0,2 + 0,3 + 0,5 = 1.'},
+    {level:'Menengah',question:'Variabel acak X memiliki P(X=0)=1/4, P(X=1)=1/2, dan P(X=2)=1/4. Nilai harapan E(X) adalah …',options:['0,5','1','1,25','2'],answer:'1',explanation:'E(X)=ΣxP(X=x)=0(1/4)+1(1/2)+2(1/4)=0+0,5+0,5=1.'},
+    {level:'Menengah',question:'Banyak percobaan Bernoulli independen adalah 50 dan peluang sukses tiap percobaan 0,2. Nilai harapan banyak sukses adalah …',options:['5','10','20','25'],answer:'10',explanation:'Untuk X~Bin(n,p), nilai harapan E(X)=np. Jadi E(X)=50×0,2=10.'},
+    {level:'Menengah',question:'Koin adil dilempar 3 kali. Peluang tepat 2 kali muncul gambar adalah …',options:['1/8','3/8','1/2','3/4'],answer:'3/8',explanation:'Gunakan binomial: C(3,2)(1/2)²(1/2)¹ = 3×1/8 = 3/8.'},
+    {level:'Menengah',question:'Jika X~Bin(10; 0,3), varians X adalah …',options:['1,5','2,1','3','7'],answer:'2,1',explanation:'Varians distribusi binomial adalah np(1−p). Jadi 10×0,3×0,7=2,1.'},
+    {level:'Tantangan',question:'Syarat yang harus dipenuhi agar banyak keberhasilan dapat dimodelkan dengan distribusi binomial adalah …',options:['Peluang sukses berubah setiap percobaan','Jumlah percobaan tetap, dua hasil tiap percobaan, peluang sukses tetap, dan percobaan independen','Hasil percobaan harus berupa bilangan kontinu','Semua hasil percobaan harus sukses'],answer:'Jumlah percobaan tetap, dua hasil tiap percobaan, peluang sukses tetap, dan percobaan independen',explanation:'Model binomial memerlukan n tetap, tiap percobaan memiliki dua kategori hasil, peluang sukses p tetap, dan percobaan saling bebas.'},
+    {level:'Tantangan',question:'Suatu variabel berdistribusi normal dengan mean 60 dan simpangan baku 5. Nilai baku Z untuk X=70 adalah …',options:['−2','−1','1','2'],answer:'2',explanation:'Standardisasi menggunakan Z=(X−μ)/σ. Maka Z=(70−60)/5=2, yaitu dua simpangan baku di atas mean.'},
+    {level:'Tantangan',question:'Pada distribusi normal yang sesuai, pernyataan “sekitar 68% data berada dalam μ±σ” berarti …',options:['Semua data pasti berada antara μ−σ dan μ+σ','Sekitar 68% pengamatan berada dalam satu simpangan baku dari mean','Mean selalu sama dengan simpangan baku','Tepat 68 dari setiap 100 data harus berada di interval itu'],answer:'Sekitar 68% pengamatan berada dalam satu simpangan baku dari mean',explanation:'Aturan 68–95–99,7 adalah pendekatan untuk distribusi normal: sekitar 68% data berada antara μ−σ dan μ+σ. Angka ini bukan jaminan tepat pada setiap sampel.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
