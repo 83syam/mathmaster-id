@@ -264,7 +264,7 @@ export const practiceUnits = [{
 ,
 {
   id:'kelas-xii-distribusi-peluang',
-  title:'Variabel Acak dan Distribusi Peluang',
+  title:'Tingkat Lanjut (Pilihan): Variabel Acak dan Distribusi Peluang',
   grade:'XII',
   track:'Matematika Tingkat Lanjut (pilihan)',
   description:'Latihan variabel acak diskrit, nilai harapan, distribusi binomial, dan standardisasi normal. Jalur pilihan Matematika Tingkat Lanjut.',
