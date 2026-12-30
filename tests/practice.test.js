@@ -223,7 +223,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   for (const grade of ['IX','X','XI']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
-  assert.equal(getPracticeUnitsForGrade('XII').length, 1)
+  assert.equal(getPracticeUnitsForGrade('XII').length, 2)
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -296,6 +296,23 @@ test('paket peluang majemuk kelas XII memiliki 10 soal bertingkat dengan kunci t
   assert.equal(unit.questions.length,10)
   assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
   assert.deepEqual(unit.questions.map(q=>q.answer),['0,7','0,55','0,12','2/3','12','30','15','20','Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain','1/2'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+
+test('paket distribusi peluang kelas XII tingkat lanjut memiliki 10 soal dengan kunci tervalidasi', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xii-distribusi-peluang')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XII')
+  assert.equal(unit.track,'Matematika Tingkat Lanjut (pilihan)')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['0, 1, dan 2','1/2','1','1','10','3/8','2,1','Jumlah percobaan tetap, dua hasil tiap percobaan, peluang sukses tetap, dan percobaan independen','2','Sekitar 68% pengamatan berada dalam satu simpangan baku dari mean'])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
     assert.equal(new Set(q.options).size,4)
