@@ -243,6 +243,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-xii-peluang-majemuk',
+  title:'Peluang Majemuk dan Pencacahan',
+  grade:'XII',
+  description:'Latihan peluang gabungan, kejadian bebas dan bersyarat, aturan pencacahan, permutasi, serta kombinasi.',
+  questions:[
+    {level:'Dasar',question:'Diketahui P(A) = 0,4, P(B) = 0,5, dan P(A ∩ B) = 0,2. Nilai P(A ∪ B) adalah …',options:['0,5','0,6','0,7','0,9'],answer:'0,7',explanation:'Gunakan rumus gabungan: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0,4 + 0,5 − 0,2 = 0,7.'},
+    {level:'Dasar',question:'Dua kejadian saling lepas memiliki peluang 0,3 dan 0,25. Peluang gabungan kedua kejadian adalah …',options:['0,075','0,30','0,50','0,55'],answer:'0,55',explanation:'Kejadian saling lepas tidak dapat terjadi bersamaan, sehingga peluang irisannya nol. Peluang gabungan = 0,3 + 0,25 = 0,55.'},
+    {level:'Dasar',question:'Kejadian A dan B saling bebas dengan P(A) = 0,6 dan P(B) = 0,2. Peluang A dan B terjadi bersamaan adalah …',options:['0,08','0,12','0,20','0,80'],answer:'0,12',explanation:'Untuk kejadian saling bebas, P(A ∩ B) = P(A) × P(B) = 0,6 × 0,2 = 0,12.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar. A adalah kejadian muncul angka genap dan B adalah kejadian muncul angka lebih dari 3. Nilai P(A | B) adalah …',options:['1/3','1/2','2/3','1'],answer:'2/3',explanation:'Jika B terjadi, ruang sampel yang mungkin adalah {4, 5, 6}. Angka genap di dalamnya {4, 6}, jadi P(A | B) = 2/3.'},
+    {level:'Menengah',question:'Tersedia 4 pilihan minuman dan 3 pilihan makanan. Banyak pasangan satu minuman dan satu makanan yang dapat dipilih adalah …',options:['7','12','16','24'],answer:'12',explanation:'Setiap pilihan minuman dapat dipasangkan dengan 3 pilihan makanan. Dengan aturan perkalian diperoleh 4 × 3 = 12 pasangan.'},
+    {level:'Menengah',question:'Dari 6 peserta akan ditentukan juara pertama dan kedua. Banyak susunan hasil yang mungkin adalah …',options:['12','15','30','36'],answer:'30',explanation:'Urutan juara penting, sehingga gunakan permutasi: P(6, 2) = 6 × 5 = 30 susunan.'},
+    {level:'Menengah',question:'Dari 6 orang dipilih 2 orang sebagai anggota tim tanpa jabatan. Banyak kelompok yang dapat dibentuk adalah …',options:['12','15','30','36'],answer:'15',explanation:'Urutan anggota tidak membedakan kelompok, sehingga gunakan kombinasi: C(6, 2) = (6 × 5) ÷ 2 = 15 kelompok.'},
+    {level:'Tantangan',question:'Dari 5 siswa dipilih seorang ketua dan seorang wakil. Banyak cara pemilihan adalah …',options:['10','15','20','25'],answer:'20',explanation:'Jabatan ketua dan wakil berbeda, sehingga urutan pemilihan penting. Banyak cara = 5 × 4 = 20.'},
+    {level:'Tantangan',question:'Pernyataan yang tepat tentang kejadian saling lepas dan saling bebas adalah …',options:['Keduanya selalu memiliki arti yang sama','Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain','Kejadian saling bebas tidak mungkin terjadi bersamaan','Kejadian saling lepas selalu saling bebas'],answer:'Saling lepas berarti tidak dapat terjadi bersamaan; saling bebas berarti satu kejadian tidak mengubah peluang kejadian lain',explanation:'Saling lepas membahas irisan dua kejadian yang kosong. Saling bebas membahas apakah terjadinya satu kejadian mengubah peluang kejadian lainnya; keduanya adalah konsep berbeda.'},
+    {level:'Tantangan',question:'Sebuah kantong berisi 3 bola merah dan 2 bola biru. Dua bola diambil berurutan tanpa pengembalian. Jika bola pertama merah, peluang bola kedua merah adalah …',options:['1/5','1/2','3/5','2/3'],answer:'1/2',explanation:'Setelah bola merah pertama diambil, tersisa 2 bola merah dari 4 bola. Jadi peluang merah pada pengambilan kedua dengan syarat pertama merah adalah 2/4 = 1/2. Peluang ini berbeda dari peluang merah pertama, yaitu 3/5, sehingga kedua kejadian tidak bebas.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
