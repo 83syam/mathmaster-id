@@ -64,7 +64,7 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,2)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,3)
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
