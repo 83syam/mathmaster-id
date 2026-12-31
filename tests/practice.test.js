@@ -223,7 +223,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   for (const grade of ['IX','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
-  assert.deepEqual(getPracticeUnitsForGrade('X').map(unit => unit.id), ['kelas-x-spltv'])
+  assert.deepEqual(getPracticeUnitsForGrade('X').map(unit => unit.id), ['kelas-x-spltv','kelas-x-sptldv'])
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -296,6 +296,33 @@ test('paket SPLTV kelas X memiliki 10 soal bertingkat dengan kunci dan pembahasa
   assert.equal(unit.questions.length,10)
   assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
   assert.deepEqual(unit.questions.map(q=>q.answer),['(3, 1, 2)','x + y + z = 6; 2x − y + z = 3; x + 3y − 2z = 1','(5, 2, 3)','6','Rp6.000','4','(1, 2, 3)','Tak terhingga banyak solusi','Tidak ada solusi','12 tahun'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+
+test('paket SPtLDV kelas X memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-x-sptldv')
+  assert.ok(unit)
+  assert.equal(unit.grade,'X')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),[
+    'Kuadran I, di bawah atau pada garis x + y = 6',
+    'Ya, karena 2 + 2(1) = 4 ≤ 6',
+    '2x + y = 8',
+    '(8, 0) dan (0, 4)',
+    'Berada di kanan garis x=2, di atas garis y=1, dan di bawah garis x+y=6',
+    '(4, 2)',
+    'Memenuhi, karena 2(3)+2=8 ≤ 9',
+    'Di kuadran I dan pada atau di atas garis y=x−2',
+    '(4, 4)',
+    '(4, 2)'
+  ])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
     assert.equal(new Set(q.options).size,4)

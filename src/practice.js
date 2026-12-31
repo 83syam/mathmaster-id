@@ -262,6 +262,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-x-sptldv',
+  title:'Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)',
+  grade:'X',
+  description:'Latihan memahami pertidaksamaan linear dua variabel, garis batas, titik uji, dan daerah penyelesaian.',
+  questions:[
+    {level:'Dasar',question:'Daerah penyelesaian sistem x + y ≤ 6, x ≥ 0, dan y ≥ 0 terletak pada …',options:['Kuadran I, di bawah atau pada garis x + y = 6','Kuadran II, di atas garis x + y = 6','Kuadran III, di bawah garis x + y = 6','Kuadran IV, di atas garis x + y = 6'],answer:'Kuadran I, di bawah atau pada garis x + y = 6',explanation:'Syarat x ≥ 0 dan y ≥ 0 membatasi daerah pada kuadran I. Syarat x + y ≤ 6 memilih sisi garis yang memuat titik (0,0), yaitu di bawah atau pada garis batas.'},
+    {level:'Dasar',question:'Apakah titik (2, 1) memenuhi sistem x + 2y ≤ 6, x ≥ 0, dan y ≥ 0?',options:['Ya, karena 2 + 2(1) = 4 ≤ 6','Ya, karena 2 + 2(1) = 6','Tidak, karena 2 + 1 > 0','Tidak, karena 4 > 6'],answer:'Ya, karena 2 + 2(1) = 4 ≤ 6',explanation:'Substitusi x=2 dan y=1 menghasilkan 2+2(1)=4. Nilai 4 tidak melebihi 6, dan kedua koordinat tidak negatif, sehingga titik memenuhi semua pertidaksamaan.'},
+    {level:'Dasar',question:'Garis batas dari pertidaksamaan 2x + y ≤ 8 adalah …',options:['2x + y = 8','2x + y < 8','2x − y = 8','x + 2y = 8'],answer:'2x + y = 8',explanation:'Garis batas diperoleh dengan mengganti tanda pertidaksamaan menjadi tanda sama dengan. Jadi garis batasnya 2x+y=8.'},
+    {level:'Menengah',question:'Titik potong garis x + 2y = 8 dengan sumbu-x dan sumbu-y berturut-turut adalah …',options:['(8, 0) dan (0, 4)','(4, 0) dan (0, 8)','(8, 0) dan (0, 8)','(4, 0) dan (0, 4)'],answer:'(8, 0) dan (0, 4)',explanation:'Pada sumbu-x, y=0 sehingga x=8. Pada sumbu-y, x=0 sehingga 2y=8 dan y=4. Titik potongnya (8,0) dan (0,4).'},
+    {level:'Menengah',question:'Daerah penyelesaian x + y ≤ 6, x ≥ 2, dan y ≥ 1 harus memenuhi …',options:['Berada di kanan garis x=2, di atas garis y=1, dan di bawah garis x+y=6','Berada di kiri garis x=2 dan di bawah garis y=1','Berada di kanan garis x=2 dan di atas garis x+y=6','Hanya berada pada garis x+y=6'],answer:'Berada di kanan garis x=2, di atas garis y=1, dan di bawah garis x+y=6',explanation:'Pertidaksamaan x≥2 berarti di kanan garis vertikal x=2. y≥1 berarti di atas garis horizontal y=1. x+y≤6 berarti pada sisi garis x+y=6 yang memuat titik (0,0), yaitu di bawah garis tersebut.'},
+    {level:'Menengah',question:'Manakah titik yang TIDAK memenuhi sistem x + y ≤ 5, x ≥ 0, dan y ≥ 0?',options:['(1, 2)','(2, 3)','(4, 2)','(0, 5)'],answer:'(4, 2)',explanation:'Titik (4,2) menghasilkan x+y=6, sehingga tidak memenuhi syarat x+y≤5. Tiga titik lainnya memiliki koordinat tidak negatif dan jumlah koordinat paling besar 5.'},
+    {level:'Menengah',question:'Titik (3, 2) berada pada daerah penyelesaian 2x + y ≤ 9, x ≥ 0, dan y ≥ 0. Pernyataan yang benar adalah …',options:['Memenuhi, karena 2(3)+2=8 ≤ 9','Tidak memenuhi, karena 2(3)+2=8 > 9','Memenuhi hanya jika x negatif','Tidak memenuhi karena x+y=5'],answer:'Memenuhi, karena 2(3)+2=8 ≤ 9',explanation:'Substitusi titik (3,2) memberi 2(3)+2=8. Karena 8≤9 dan x serta y tidak negatif, titik tersebut termasuk daerah penyelesaian.'},
+    {level:'Tantangan',question:'Daerah penyelesaian sistem y ≥ x − 2, x ≥ 0, dan y ≥ 0 berada …',options:['Di kuadran I dan pada atau di atas garis y=x−2','Di kuadran I dan di bawah garis y=x−2','Di kuadran III dan di atas garis y=x−2','Hanya pada garis y=x−2'],answer:'Di kuadran I dan pada atau di atas garis y=x−2',explanation:'Syarat x≥0 dan y≥0 membatasi daerah di kuadran I. Syarat y≥x−2 memilih sisi garis yang berada di atas atau pada garis batas.'},
+    {level:'Tantangan',question:'Sebuah usaha membuat x kursi dan y meja. Persediaan kayu membatasi 2x+y≤12 dan persediaan waktu membatasi x+2y≤12. Jika x,y≥0, kombinasi yang memenuhi semua batas adalah …',options:['(4, 4)','(5, 3)','(2, 6)','(6, 2)'],answer:'(4, 4)',explanation:'Untuk (4,4), batas kayu memberi 2(4)+4=12 dan batas waktu memberi 4+2(4)=12. Kedua batas terpenuhi dan jumlah produksi tidak negatif.'},
+    {level:'Tantangan',question:'Titik sudut perpotongan garis x + y = 6 dan x − y = 2 adalah …',options:['(4, 2)','(2, 4)','(3, 3)','(5, 1)'],answer:'(4, 2)',explanation:'Jumlahkan kedua persamaan: 2x=8 sehingga x=4. Substitusi ke x+y=6 menghasilkan y=2. Titik potongnya (4,2).'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
