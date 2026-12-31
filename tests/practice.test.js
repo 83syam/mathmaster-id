@@ -311,7 +311,7 @@ test('paket barisan dan deret kelas XI memiliki 10 soal bertingkat dengan kunci 
   assert.equal(unit.grade,'XI')
   assert.equal(unit.questions.length,10)
   assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
-  assert.deepEqual(unit.questions.map(q=>q.answer),['3','29','2','486','120','62','4','189','24','10/3'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['3','29','2','486','Rp120.000','62','4','189','24','10/3'])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
     assert.equal(new Set(q.options).size,4)
