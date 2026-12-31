@@ -242,6 +242,25 @@ export const practiceUnits = [{
     {level:'Tantangan',question:'Relasi {(1, a), (1, b), (2, c)} dari domain {1, 2} bukan fungsi karena …',options:['Kodomain memiliki tiga anggota','Input 1 memiliki dua output berbeda','Input 2 hanya memiliki satu output','Ada dua input berbeda'],answer:'Input 1 memiliki dua output berbeda',explanation:'Dalam fungsi, satu input tidak boleh dipasangkan dengan dua output berbeda. Pada relasi ini input 1 dipasangkan dengan a dan b.'}
   ]
 }
+,
+{
+  id:'kelas-xi-barisan-deret',
+  title:'Barisan dan Deret',
+  grade:'XI',
+  description:'Latihan barisan dan deret aritmetika serta geometri, termasuk deret geometri tak hingga dan penerapan pola.',
+  questions:[
+    {level:'Dasar',question:'Barisan 5, 9, 13, 17, … merupakan barisan …',options:['Aritmetika dengan beda 4','Geometri dengan rasio 4','Aritmetika dengan beda 5','Geometri dengan rasio 2'],answer:'Aritmetika dengan beda 4',explanation:'Selisih setiap dua suku berurutan adalah 4. Selisih tetap merupakan ciri barisan aritmetika, sehingga bedanya d = 4.'},
+    {level:'Dasar',question:'Suku ke-20 barisan aritmetika 5, 9, 13, 17, … adalah …',options:['77','79','81','85'],answer:'81',explanation:'Gunakan Uₙ = a + (n−1)d. Dengan a=5, d=4, dan n=20, diperoleh U₂₀ = 5 + 19(4) = 81.'},
+    {level:'Dasar',question:'Suku ke-7 barisan geometri 2, 6, 18, 54, … adalah …',options:['486','729','1.458','2.187'],answer:'1.458',explanation:'Rasio r=3 dan suku pertama a=2. U₇ = ar⁶ = 2×3⁶ = 2×729 = 1.458.'},
+    {level:'Menengah',question:'Jumlah 20 suku pertama deret aritmetika 5 + 9 + 13 + … adalah …',options:['820','840','860','880'],answer:'860',explanation:'Suku ke-20 adalah 81. Jumlahnya S₂₀ = 20/2 × (5+81) = 10×86 = 860.'},
+    {level:'Menengah',question:'Jumlah lima suku pertama deret geometri 2 + 6 + 18 + … adalah …',options:['120','160','242','486'],answer:'242',explanation:'Lima sukunya adalah 2, 6, 18, 54, dan 162. Jumlahnya 2+6+18+54+162 = 242.'},
+    {level:'Menengah',question:'Jumlah tak hingga deret 12 + 6 + 3 + 1,5 + … adalah …',options:['18','20','24','36'],answer:'24',explanation:'Deret geometri ini memiliki a=12 dan r=1/2. Karena |r|<1, S∞ = a/(1−r) = 12/(1/2) = 24.'},
+    {level:'Menengah',question:'Barisan aritmetika memiliki suku pertama 3 dan beda 4. Jumlah 10 suku pertamanya adalah …',options:['190','200','210','220'],answer:'210',explanation:'U₁₀ = 3 + 9×4 = 39. Maka S₁₀ = 10/2 × (3+39) = 5×42 = 210.'},
+    {level:'Tantangan',question:'Dua bilangan disisipkan di antara 3 dan 24 sehingga terbentuk barisan aritmetika. Kedua bilangan itu adalah …',options:['9 dan 16','10 dan 17','11 dan 18','12 dan 19'],answer:'10 dan 17',explanation:'Ada tiga interval sama dari 3 ke 24, sehingga beda d=(24−3)/3=7. Barisannya 3, 10, 17, 24.'},
+    {level:'Tantangan',question:'Deret geometri tak hingga 1 + 2 + 4 + 8 + … tidak memiliki jumlah hingga karena …',options:['Suku pertamanya nol','Rasionya 1/2','Nilai mutlak rasionya lebih besar dari 1','Semua sukunya positif'],answer:'Nilai mutlak rasionya lebih besar dari 1',explanation:'Deret geometri tak hingga konvergen hanya jika |r|<1. Pada deret ini r=2 sehingga suku-sukunya tidak menuju nol dan jumlah parsialnya tidak mendekati nilai hingga.'},
+    {level:'Tantangan',question:'Tabungan minggu pertama Rp100.000 dan bertambah Rp20.000 setiap minggu. Besar tabungan pada minggu ke-n mengikuti rumus …',options:['Uₙ = 100.000 + 20.000n','Uₙ = 100.000 + (n−1)20.000','Uₙ = 100.000 × 20.000ⁿ','Uₙ = 20.000 + (n−1)100.000'],answer:'Uₙ = 100.000 + (n−1)20.000',explanation:'Nilai minggu pertama adalah suku pertama a=100.000. Karena kenaikannya tetap 20.000 per minggu, bedanya d=20.000 dan Uₙ=a+(n−1)d.'}
+  ]
+}
 
 ]
 
