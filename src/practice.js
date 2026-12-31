@@ -243,6 +243,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-x-spltv',
+  title:'Sistem Persamaan Linear Tiga Variabel (SPLTV)',
+  grade:'X',
+  description:'Latihan memodelkan dan menyelesaikan sistem persamaan linear tiga variabel melalui eliminasi, substitusi, dan konteks sehari-hari.',
+  questions:[
+    {level:'Dasar',question:'Penyelesaian sistem x + y + z = 6, x + y − z = 2, dan x − y + z = 4 adalah …',options:['(3, 1, 2)','(2, 1, 3)','(3, 2, 1)','(1, 3, 2)'],answer:'(3, 1, 2)',explanation:'Kurangkan persamaan kedua dari pertama: 2z=4, jadi z=2. Persamaan pertama memberi x+y=4. Persamaan ketiga memberi x−y=2. Menjumlahkan dua hubungan terakhir menghasilkan 2x=6, sehingga x=3 dan y=1.'},
+    {level:'Dasar',question:'Manakah yang merupakan sistem persamaan linear tiga variabel?',options:['x² + y + z = 5; x + y = 3; z = 2','x + y + z = 6; 2x − y + z = 3; x + 3y − 2z = 1','xy + z = 4; x − y = 2; z = 1','x + y = 4; y + z = 5; xz = 6'],answer:'x + y + z = 6; 2x − y + z = 3; x + 3y − 2z = 1',explanation:'SPLTV terdiri atas persamaan-persamaan linear dengan tiga variabel. Setiap variabel hanya berpangkat satu dan tidak ada hasil kali ant variabel.'},
+    {level:'Dasar',question:'Jika x + y + z = 6, x − y + z = 4, dan x + y − z = 2, nilai (x, y, z) adalah …',options:['(3, 1, 2)','(2, 2, 2)','(1, 3, 2)','(3, 2, 1)'],answer:'(3, 1, 2)',explanation:'Persamaan pertama dikurangi kedua memberi 2y=2, jadi y=1. Persamaan pertama dikurangi ketiga memberi 2z=4, jadi z=2. Substitusi ke persamaan pertama menghasilkan x=3.'},
+    {level:'Menengah',question:'Diketahui 2x + y + z = 7, x + 2y + z = 8, dan x + y + 2z = 9. Nilai x + y + z adalah …',options:['5','6','7','8'],answer:'6',explanation:'Jumlahkan ketiga persamaan: 4x+4y+4z=24. Bagi 4, diperoleh x+y+z=6.'},
+    {level:'Menengah',question:'Harga 1 buku, 1 pensil, dan 1 penghapus adalah Rp10.000. Harga 2 buku, 1 pensil, dan 1 penghapus Rp16.000. Harga 1 buku, 2 pensil, dan 1 penghapus Rp12.000. Harga satu buku adalah …',options:['Rp4.000','Rp5.000','Rp6.000','Rp7.000'],answer:'Rp6.000',explanation:'Misalkan harga buku b, pensil p, penghapus e. Persamaan kedua dikurangi pertama memberi b=16.000−10.000=Rp6.000.'},
+    {level:'Menengah',question:'Jika x + y + z = 9, x + y = 5, dan y + z = 6, nilai z adalah …',options:['2','3','4','5'],answer:'4',explanation:'Kurangkan persamaan x+y=5 dari x+y+z=9, sehingga z=9−5=4.'},
+    {level:'Menengah',question:'Sistem 2x + y + z = 7, x + 2y + z = 8, dan x + y + 2z = 9 memiliki penyelesaian …',options:['(1, 2, 3)','(2, 1, 3)','(1, 3, 2)','(2, 2, 2)'],answer:'(1, 2, 3)',explanation:'Substitusi x=1, y=2, z=3 memberi 2+2+3=7, 1+4+3=8, dan 1+2+6=9. Ketiganya memenuhi sistem.'},
+    {level:'Tantangan',question:'Sistem x + y + z = 6, 2x + 2y + 2z = 12, dan x − y + z = 4 memiliki …',options:['Tidak ada solusi','Tepat satu solusi','Tak terhingga banyak solusi','Tepat dua solusi'],answer:'Tak terhingga banyak solusi',explanation:'Persamaan kedua hanya dua kali persamaan pertama sehingga tidak memberi syarat baru. Persamaan pertama dan ketiga menghasilkan y=1 dan x+z=5, yang memiliki tak terhingga pasangan (x,z).'},
+    {level:'Tantangan',question:'Sistem x + y + z = 6, 2x + 2y + 2z = 13, dan x − y + z = 4 memiliki …',options:['Tidak ada solusi','Tepat satu solusi','Tak terhingga banyak solusi','Tepat dua solusi'],answer:'Tidak ada solusi',explanation:'Jika persamaan pertama dikalikan 2, ruas kiri menjadi 2x+2y+2z tetapi ruas kanan seharusnya 12, bukan 13. Dua persamaan tersebut bertentangan sehingga sistem tidak konsisten.'},
+    {level:'Tantangan',question:'Jumlah usia Andi, Budi, dan Citra adalah 42 tahun. Usia Andi 2 tahun lebih tua dari Budi, sedangkan usia Citra 4 tahun lebih tua dari Budi. Usia Budi adalah …',options:['10 tahun','11 tahun','12 tahun','13 tahun'],answer:'12 tahun',explanation:'Misalkan usia Budi b. Maka usia Andi b+2 dan Citra b+4. Jumlahnya (b+2)+b+(b+4)=42, sehingga 3b+6=42 dan b=12.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
