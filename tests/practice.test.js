@@ -220,10 +220,10 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  for (const [grade, expectedCount] of [['IX',0],['X',0],['XI',1],['XII',0]]) {
+  for (const [grade, expectedCount] of [['IX',0],['X',0],['XI',2],['XII',0]]) {
     assert.equal(getPracticeUnitsForGrade(grade).length, expectedCount)
   }
-  assert.deepEqual(getPracticeUnitsForGrade('XI').map(unit => unit.id), ['kelas-xi-matriks-dasar'])
+  assert.deepEqual(getPracticeUnitsForGrade('XI').map(unit => unit.id), ['kelas-xi-matriks-dasar','kelas-xi-barisan-deret'])
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -296,6 +296,22 @@ test('paket matriks dasar kelas XI memiliki 10 soal bertingkat dengan kunci teru
   assert.equal(unit.questions.length,10)
   assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
   assert.deepEqual(unit.questions.map(q=>q.answer),['2 × 3','7','1 dan 4','[[6, 4], [2, 6]]','[[6, −2], [8, 0]]','2 × 4','[[8, 9], [3, 4]]','10','Tidak memiliki invers karena determinannya 0','[[-5, 2], [3, −1]]'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+ 
+test('paket barisan dan deret kelas XI memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xi-barisan-deret')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XI')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['3','29','2','486','120','62','4','189','24','10/3'])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
     assert.equal(new Set(q.options).size,4)
