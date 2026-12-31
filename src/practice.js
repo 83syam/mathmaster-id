@@ -263,6 +263,26 @@ export const practiceUnits = [{
   ]
 }
 
+,
+{
+  id:'kelas-xi-barisan-deret',
+  title:'Barisan dan Deret Aritmetika serta Geometri',
+  grade:'XI',
+  description:'Latihan pola barisan, suku ke-n, jumlah deret aritmetika dan geometri, serta deret geometri tak hingga.',
+  questions:[
+    {level:'Dasar',question:'Barisan 4, 7, 10, 13, … memiliki beda …',options:['2','3','4','7'],answer:'3',explanation:'Beda barisan aritmetika adalah selisih dua suku berurutan. 7 − 4 = 3 dan 10 − 7 = 3.'},
+    {level:'Dasar',question:'Suku ke-10 barisan aritmetika 2, 5, 8, 11, … adalah …',options:['26','27','29','32'],answer:'29',explanation:'Gunakan U_n = a + (n−1)b. Dengan a=2, b=3, n=10 diperoleh U_10=2+9×3=29.'},
+    {level:'Dasar',question:'Barisan geometri 3, 6, 12, 24, … memiliki rasio …',options:['2','3','4','6'],answer:'2',explanation:'Rasio adalah perbandingan suku berurutan: 6÷3=2 dan 12÷6=2.'},
+    {level:'Menengah',question:'Suku ke-6 barisan geometri 2, 6, 18, 54, … adalah …',options:['162','243','324','486'],answer:'486',explanation:'U_n = ar^(n−1). Dengan a=2 dan r=3, U_6=2×3^5=2×243=486.'},
+    {level:'Menengah',question:'Jumlah 10 suku pertama barisan aritmetika dengan suku pertama 3 dan beda 2 adalah …',options:['100','110','120','130'],answer:'120',explanation:'S_10 = n/2[2a+(n−1)b] = 10/2[6+18] = 5×24 = 120.'},
+    {level:'Menengah',question:'Jumlah 5 suku pertama deret geometri 2 + 4 + 8 + 16 + … adalah …',options:['30','31','62','64'],answer:'62',explanation:'Lima suku pertama adalah 2, 4, 8, 16, 32. Jumlahnya 2+4+8+16+32=62.'},
+    {level:'Menengah',question:'Diketahui barisan aritmetika memiliki U_3=11 dan U_7=27. Bedanya adalah …',options:['3','4','5','6'],answer:'4',explanation:'U_7−U_3=(7−3)b, sehingga 27−11=4b dan 16=4b. Jadi b=4.'},
+    {level:'Tantangan',question:'Jumlah 6 suku pertama deret geometri dengan a=3 dan r=2 adalah …',options:['96','128','189','192'],answer:'189',explanation:'S_6 = a(r^6−1)/(r−1) = 3(64−1)/(2−1) = 3×63 = 189.'},
+    {level:'Tantangan',question:'Jumlah deret geometri tak hingga 12 + 6 + 3 + 1,5 + … adalah …',options:['18','21','24','30'],answer:'24',explanation:'Deret konvergen karena |r|=1/2<1. Jumlah tak hingga S=a/(1−r)=12/(1−1/2)=24.'},
+    {level:'Tantangan',question:'Deret geometri tak hingga memiliki suku pertama 5 dan rasio −1/2. Jumlahnya adalah …',options:['5/3','10/3','5','10'],answer:'10/3',explanation:'Karena |r|=1/2<1, jumlah tak hingga ada: S=a/(1−r)=5/[1−(−1/2)]=5/(3/2)=10/3.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
