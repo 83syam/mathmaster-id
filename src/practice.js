@@ -243,6 +243,64 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-ix-pangkat-bentuk-akar',
+  title:'Bilangan Berpangkat dan Bentuk Akar',
+  grade:'IX',
+  description:'Latihan sifat pangkat, pangkat nol dan negatif, penyederhanaan bentuk akar, serta operasi bentuk akar.',
+  questions:[
+    {level:'Dasar',question:'Hasil dari 2³ × 2² adalah …',options:['16','24','32','64'],answer:'32',explanation:'Untuk basis sama, pangkat dijumlahkan: 2³ × 2² = 2⁵ = 32.'},
+    {level:'Dasar',question:'Nilai dari (3²)² adalah …',options:['27','36','81','243'],answer:'81',explanation:'Pangkat dipangkatkan berarti pangkat dikalikan: (3²)² = 3⁴ = 81.'},
+    {level:'Dasar',question:'Nilai dari 5⁰ adalah …',options:['0','1','5','25'],answer:'1',explanation:'Setiap bilangan bukan nol berpangkat nol bernilai 1.'},
+    {level:'Menengah',question:'Bentuk pecahan dari 2⁻³ adalah …',options:['−8','−1/8','1/8','8'],answer:'1/8',explanation:'Pangkat negatif berarti kebalikan: 2⁻³ = 1/2³ = 1/8.'},
+    {level:'Menengah',question:'Nilai dari √144 adalah …',options:['10','11','12','14'],answer:'12',explanation:'Karena 12² = 144 dan akar kuadrat utama bernilai tidak negatif, √144 = 12.'},
+    {level:'Menengah',question:'Bentuk sederhana dari √72 adalah …',options:['2√18','3√8','6√2','8√2'],answer:'6√2',explanation:'Faktorkan 72 = 36 × 2. Maka √72 = √36 × √2 = 6√2.'},
+    {level:'Menengah',question:'Hasil dari 3√5 + 2√5 adalah …',options:['5√5','5√10','6√5','√5'],answer:'5√5',explanation:'Bentuk akar sejenis dapat dijumlahkan dengan menjumlahkan koefisien: (3 + 2)√5 = 5√5.'},
+    {level:'Tantangan',question:'Bentuk rasional dari 2/√3 adalah …',options:['2√3','√3/2','2√3/3','3√2/2'],answer:'2√3/3',explanation:'Kalikan pembilang dan penyebut dengan √3: (2/√3) × (√3/√3) = 2√3/3.'},
+    {level:'Tantangan',question:'Hasil dari (√5 + √2)² adalah …',options:['7 + 2√10','7 + √10','3 + 2√10','7 − 2√10'],answer:'7 + 2√10',explanation:'Gunakan (a + b)² = a² + 2ab + b². Hasilnya 5 + 2√10 + 2 = 7 + 2√10.'},
+    {level:'Tantangan',question:'Jika 2ˣ = 32, nilai x adalah …',options:['3','4','5','6'],answer:'5',explanation:'Karena 32 = 2⁵, maka 2ˣ = 2⁵ sehingga x = 5.'}
+  ]
+}
+
+,{
+  id:'kelas-ix-persamaan-kuadrat',
+  title:'Persamaan Kuadrat',
+  grade:'IX',
+  description:'Latihan mengenali bentuk persamaan kuadrat, memfaktorkan, menentukan akar, dan menggunakan diskriminan sederhana.',
+  questions:[
+    {level:'Dasar',question:'Akar-akar persamaan x² − 5x + 6 = 0 adalah …',options:['1 dan 6','2 dan 3','−2 dan −3','−1 dan −6'],answer:'2 dan 3',explanation:'Faktorkan x² − 5x + 6 = (x − 2)(x − 3). Jadi x = 2 atau x = 3.'},
+    {level:'Dasar',question:'Penyelesaian dari x² = 49 adalah …',options:['7 saja','−7 saja','−7 dan 7','49 dan −49'],answer:'−7 dan 7',explanation:'Karena x² = 49, maka x = ±√49 = ±7.'},
+    {level:'Dasar',question:'Bentuk faktor dari x² + 6x + 9 adalah …',options:['(x + 3)(x + 3)','(x − 3)(x − 3)','(x + 9)(x + 1)','(x − 9)(x − 1)'],answer:'(x + 3)(x + 3)',explanation:'Cari dua bilangan yang jumlahnya 6 dan hasil kalinya 9, yaitu 3 dan 3. Maka x² + 6x + 9 = (x + 3)².'},
+    {level:'Menengah',question:'Diskriminan persamaan x² − 4x + 4 = 0 adalah …',options:['0','4','8','16'],answer:'0',explanation:'Untuk ax² + bx + c = 0, diskriminan D = b² − 4ac. Di sini D = (−4)² − 4(1)(4) = 0.'},
+    {level:'Menengah',question:'Persamaan kuadrat yang akar-akarnya 1 dan 4 adalah …',options:['x² − 5x + 4 = 0','x² + 5x + 4 = 0','x² − 4x + 5 = 0','x² + 4x − 5 = 0'],answer:'x² − 5x + 4 = 0',explanation:'Jika akar-akarnya 1 dan 4, persamaan moniknya adalah x² − (1 + 4)x + (1 × 4) = 0.'},
+    {level:'Menengah',question:'Penyelesaian dari 2x² − 8 = 0 adalah …',options:['x = −2 atau x = 2','x = −4 atau x = 4','x = 2 saja','x = −2 saja'],answer:'x = −2 atau x = 2',explanation:'2x² − 8 = 0 → 2x² = 8 → x² = 4, sehingga x = ±2.'},
+    {level:'Menengah',question:'Persamaan x² + 2x − 8 = 0 memiliki akar …',options:['2 dan −4','−2 dan 4','2 dan 4','−2 dan −4'],answer:'2 dan −4',explanation:'Faktorkan menjadi (x + 4)(x − 2) = 0. Jadi x = −4 atau x = 2.'},
+    {level:'Tantangan',question:'Jika jumlah akar persamaan x² − 7x + 10 = 0 adalah …',options:['−7','7','10','−10'],answer:'7',explanation:'Menurut hubungan jumlah akar, untuk ax² + bx + c = 0 jumlah akar = −b/a. Di sini −(−7)/1 = 7.'},
+    {level:'Tantangan',question:'Persamaan x² + 1 = 0 jika dibatasi pada bilangan real memiliki …',options:['Dua akar real berbeda','Satu akar real kembar','Tidak memiliki akar real','Akar real 1 dan −1'],answer:'Tidak memiliki akar real',explanation:'Diskriminannya D = 0² − 4(1)(1) = −4, kurang dari nol. Jadi tidak ada akar real.'},
+    {level:'Tantangan',question:'Sebuah persegi panjang memiliki lebar x cm dan panjang (x + 3) cm. Jika luasnya 40 cm² dan x positif, lebarnya adalah …',options:['4 cm','5 cm','8 cm','10 cm'],answer:'5 cm',explanation:'Luas x(x + 3) = 40, sehingga x² + 3x − 40 = 0 = (x + 8)(x − 5). Solusinya x = −8 atau 5. Karena lebar positif, x = 5 cm.'}
+  ]
+}
+
+,
+{
+  id:'kelas-ix-peluang-dasar',
+  title:'Peluang dan Frekuensi Harapan',
+  grade:'IX',
+  description:'Latihan ruang sampel, titik sampel, peluang kejadian, komplemen, dan frekuensi harapan.',
+  questions:[
+    {level:'Dasar',question:'Sebuah koin seimbang dilempar sekali. Peluang muncul sisi angka adalah …',options:['0','1/4','1/2','1'],answer:'1/2',explanation:'Koin memiliki dua hasil yang sama mungkin, yaitu angka dan gambar. Satu dari dua hasil adalah angka, sehingga peluangnya 1/2.'},
+    {level:'Dasar',question:'Sebuah dadu bersisi enam dilempar sekali. Banyak anggota ruang sampelnya adalah …',options:['4','5','6','12'],answer:'6',explanation:'Hasil yang mungkin adalah 1, 2, 3, 4, 5, dan 6. Jadi ruang sampel memiliki enam anggota.'},
+    {level:'Dasar',question:'Peluang muncul mata dadu genap pada sebuah dadu seimbang adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/2',explanation:'Angka genap adalah 2, 4, dan 6. Ada 3 hasil yang diinginkan dari 6 hasil sama mungkin, jadi peluangnya 3/6=1/2.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar sekali. Peluang muncul angka lebih dari 4 adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/3',explanation:'Angka yang lebih dari 4 adalah 5 dan 6. Peluangnya 2/6=1/3.'},
+    {level:'Menengah',question:'Dalam kantong terdapat 3 bola merah dan 2 bola biru. Peluang mengambil bola biru secara acak adalah …',options:['1/5','2/5','3/5','1/2'],answer:'2/5',explanation:'Jumlah bola 3+2=5. Ada 2 bola biru, sehingga peluang mengambil bola biru adalah 2/5.'},
+    {level:'Menengah',question:'Jika peluang hujan hari ini adalah 0,3, peluang tidak hujan adalah …',options:['0,3','0,5','0,7','1,3'],answer:'0,7',explanation:'Peluang komplemen adalah 1 dikurangi peluang kejadian. Jadi P(tidak hujan)=1−0,3=0,7.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar 60 kali. Frekuensi harapan muncul angka 6 adalah …',options:['6','10','12','30'],answer:'10',explanation:'Frekuensi harapan = banyak percobaan × peluang kejadian = 60×1/6=10.'},
+    {level:'Tantangan',question:'Dua koin seimbang dilempar bersamaan. Peluang muncul tepat satu sisi angka adalah …',options:['1/4','1/2','3/4','1'],answer:'1/2',explanation:'Ruang sampel: AA, AG, GA, GG. Tepat satu angka terjadi pada AG dan GA, yaitu 2 dari 4 hasil. Peluangnya 2/4=1/2.'},
+    {level:'Tantangan',question:'Dari kartu bernomor 1 sampai 10 dipilih satu kartu secara acak. Peluang terambil bilangan prima adalah …',options:['1/5','2/5','1/2','3/5'],answer:'2/5',explanation:'Bilangan prima pada 1 sampai 10 adalah 2, 3, 5, dan 7. Ada 4 dari 10 kartu, sehingga peluangnya 4/10=2/5.'},
+    {level:'Tantangan',question:'Sebuah dadu dilempar sekali. Peluang muncul angka ganjil atau angka lebih dari 4 adalah …',options:['1/2','2/3','5/6','1'],answer:'2/3',explanation:'Angka ganjil {1,3,5} dan angka lebih dari 4 {5,6}. Gabungannya {1,3,5,6}, ada 4 hasil dari 6, jadi peluangnya 4/6=2/3.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {

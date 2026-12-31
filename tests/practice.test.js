@@ -64,7 +64,7 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,2)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,3)
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
@@ -220,7 +220,8 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  for (const grade of ['IX','X','XI','XII']) {
+  assert.equal(getPracticeUnitsForGrade('IX').length, 3)
+  for (const grade of ['X','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
 })
@@ -241,9 +242,9 @@ test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembah
 })
 
 test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
-  assert.equal(getPracticeUnitsForGrade('IX').length,0)
+  assert.equal(getPracticeUnitsForGrade('IX').length,3)
 })
 
 test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji', () => {
@@ -261,10 +262,10 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
   }
 })
 
-test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kelas lain', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+test('katalog latihan kelas VIII memuat tiga unit tanpa bocor ke kelas lain', () => {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
-  assert.equal(getPracticeUnitsForGrade('IX').length,0)
+  assert.equal(getPracticeUnitsForGrade('IX').length,3)
 })
 
 test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', () => {
@@ -285,4 +286,52 @@ test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', 
 test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+})
+
+
+test('paket bilangan berpangkat dan bentuk akar kelas IX memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-ix-pangkat-bentuk-akar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'IX')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['32','81','1','1/8','12','6√2','5√5','2√3/3','7 + 2√10','5'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+
+test('paket persamaan kuadrat kelas IX berisi 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-ix-persamaan-kuadrat')
+  assert.ok(unit)
+  assert.equal(unit.grade,'IX')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['2 dan 3','−7 dan 7','(x + 3)(x + 3)','0','x² − 5x + 4 = 0','x = −2 atau x = 2','2 dan −4','7','Tidak memiliki akar real','5 cm'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+ 
+test('paket peluang dasar kelas IX memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-ix-peluang-dasar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'IX')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['1/2','6','1/2','1/3','2/5','0,7','10','1/2','2/5','2/3'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
 })
