@@ -281,6 +281,26 @@ export const practiceUnits = [{
   ]
 }
 
+,
+{
+  id:'kelas-ix-peluang-dasar',
+  title:'Peluang dan Frekuensi Harapan',
+  grade:'IX',
+  description:'Latihan ruang sampel, titik sampel, peluang kejadian, komplemen, dan frekuensi harapan.',
+  questions:[
+    {level:'Dasar',question:'Sebuah koin seimbang dilempar sekali. Peluang muncul sisi angka adalah …',options:['0','1/4','1/2','1'],answer:'1/2',explanation:'Koin memiliki dua hasil yang sama mungkin, yaitu angka dan gambar. Satu dari dua hasil adalah angka, sehingga peluangnya 1/2.'},
+    {level:'Dasar',question:'Sebuah dadu bersisi enam dilempar sekali. Banyak anggota ruang sampelnya adalah …',options:['4','5','6','12'],answer:'6',explanation:'Hasil yang mungkin adalah 1, 2, 3, 4, 5, dan 6. Jadi ruang sampel memiliki enam anggota.'},
+    {level:'Dasar',question:'Peluang muncul mata dadu genap pada sebuah dadu seimbang adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/2',explanation:'Angka genap adalah 2, 4, dan 6. Ada 3 hasil yang diinginkan dari 6 hasil sama mungkin, jadi peluangnya 3/6=1/2.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar sekali. Peluang muncul angka lebih dari 4 adalah …',options:['1/6','1/3','1/2','2/3'],answer:'1/3',explanation:'Angka yang lebih dari 4 adalah 5 dan 6. Peluangnya 2/6=1/3.'},
+    {level:'Menengah',question:'Dalam kantong terdapat 3 bola merah dan 2 bola biru. Peluang mengambil bola biru secara acak adalah …',options:['1/5','2/5','3/5','1/2'],answer:'2/5',explanation:'Jumlah bola 3+2=5. Ada 2 bola biru, sehingga peluang mengambil bola biru adalah 2/5.'},
+    {level:'Menengah',question:'Jika peluang hujan hari ini adalah 0,3, peluang tidak hujan adalah …',options:['0,3','0,5','0,7','1,3'],answer:'0,7',explanation:'Peluang komplemen adalah 1 dikurangi peluang kejadian. Jadi P(tidak hujan)=1−0,3=0,7.'},
+    {level:'Menengah',question:'Sebuah dadu dilempar 60 kali. Frekuensi harapan muncul angka 6 adalah …',options:['6','10','12','30'],answer:'10',explanation:'Frekuensi harapan = banyak percobaan × peluang kejadian = 60×1/6=10.'},
+    {level:'Tantangan',question:'Dua koin seimbang dilempar bersamaan. Peluang muncul tepat satu sisi angka adalah …',options:['1/4','1/2','3/4','1'],answer:'1/2',explanation:'Ruang sampel: AA, AG, GA, GG. Tepat satu angka terjadi pada AG dan GA, yaitu 2 dari 4 hasil. Peluangnya 2/4=1/2.'},
+    {level:'Tantangan',question:'Dari kartu bernomor 1 sampai 10 dipilih satu kartu secara acak. Peluang terambil bilangan prima adalah …',options:['1/5','2/5','1/2','3/5'],answer:'2/5',explanation:'Bilangan prima pada 1 sampai 10 adalah 2, 3, 5, dan 7. Ada 4 dari 10 kartu, sehingga peluangnya 4/10=2/5.'},
+    {level:'Tantangan',question:'Sebuah dadu dilempar sekali. Peluang muncul angka ganjil atau angka lebih dari 4 adalah …',options:['1/2','2/3','5/6','1'],answer:'2/3',explanation:'Angka ganjil {1,3,5} dan angka lebih dari 4 {5,6}. Gabungannya {1,3,5,6}, ada 4 hasil dari 6, jadi peluangnya 4/6=2/3.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
