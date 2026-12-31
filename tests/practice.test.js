@@ -295,7 +295,7 @@ test('paket SPLTV kelas X memiliki 10 soal bertingkat dengan kunci dan pembahasa
   assert.equal(unit.grade,'X')
   assert.equal(unit.questions.length,10)
   assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
-  assert.deepEqual(unit.questions.map(q=>q.answer),['(3, 1, 2)','x + y + z = 6; 2x − y + z = 3; x + 3y − 2z = 1','(3, 1, 2)','6','Rp6.000','4','(1, 2, 3)','Tak terhingga banyak solusi','Tidak ada solusi','12 tahun'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['(3, 1, 2)','x + y + z = 6; 2x − y + z = 3; x + 3y − 2z = 1','(5, 2, 3)','6','Rp6.000','4','(1, 2, 3)','Tak terhingga banyak solusi','Tidak ada solusi','12 tahun'])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
     assert.equal(new Set(q.options).size,4)
