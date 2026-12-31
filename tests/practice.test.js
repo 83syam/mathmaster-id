@@ -64,7 +64,7 @@ import { getPracticeUnitsForGrade, getDefaultPracticeUnit } from '../src/practic
 
 test('pemilihan unit latihan dibatasi ke kelas siswa', () => {
   assert.ok(getPracticeUnitsForGrade('VII').length >= 1)
-  assert.equal(getPracticeUnitsForGrade('VIII').length,2)
+  assert.equal(getPracticeUnitsForGrade('VIII').length,3)
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getDefaultPracticeUnit('VII').grade,'VII')
 })
@@ -220,9 +220,10 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   ])
   assert.ok(gradeSeven.every(unit => unit.grade === 'VII'))
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit => unit.id), ['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
-  for (const grade of ['IX','X','XI','XII']) {
-    assert.equal(getPracticeUnitsForGrade(grade).length, 0)
+  for (const [grade, expectedCount] of [['IX',0],['X',0],['XI',2],['XII',0]]) {
+    assert.equal(getPracticeUnitsForGrade(grade).length, expectedCount)
   }
+  assert.deepEqual(getPracticeUnitsForGrade('XI').map(unit => unit.id), ['kelas-xi-matriks-dasar','kelas-xi-barisan-deret'])
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -241,7 +242,7 @@ test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembah
 })
 
 test('latihan kelas VIII hanya menampilkan unit kelas VIII yang tersedia', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -261,8 +262,8 @@ test('paket Pythagoras kelas VIII memiliki 10 soal bertingkat dan kunci teruji',
   }
 })
 
-test('katalog latihan kelas VIII berisi SPLDV dan Pythagoras tanpa bocor ke kelas lain', () => {
-  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras'])
+test('katalog latihan kelas VIII berisi tiga unit tanpa bocor ke kelas lain', () => {
+  assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
   assert.equal(getPracticeUnitsForGrade('IX').length,0)
 })
@@ -285,4 +286,36 @@ test('paket relasi fungsi kelas VIII memiliki 10 soal dan jawaban tervalidasi', 
 test('katalog kelas VIII menampilkan tiga unit latihan yang sesuai kelas', () => {
   assert.deepEqual(getPracticeUnitsForGrade('VIII').map(unit=>unit.id),['kelas-viii-spldv','kelas-viii-pythagoras','kelas-viii-relasi-fungsi'])
   assert.equal(getDefaultPracticeUnit('VIII').id,'kelas-viii-spldv')
+})
+
+
+test('paket matriks dasar kelas XI memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xi-matriks-dasar')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XI')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['2 × 3','7','1 dan 4','[[6, 4], [2, 6]]','[[6, −2], [8, 0]]','2 × 4','[[8, 9], [3, 4]]','10','Tidak memiliki invers karena determinannya 0','[[-5, 2], [3, −1]]'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+ 
+test('paket barisan dan deret kelas XI memiliki 10 soal bertingkat dengan kunci teruji', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-xi-barisan-deret')
+  assert.ok(unit)
+  assert.equal(unit.grade,'XI')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),['3','29','2','486','Rp120.000','62','4','189','24','10/3'])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
 })
