@@ -281,6 +281,25 @@ export const practiceUnits = [{
   ]
 }
 
+,{
+  id:'kelas-x-trigonometri',
+  title:'Perbandingan Trigonometri pada Segitiga Siku-Siku',
+  grade:'X',
+  description:'Latihan sinus, cosinus, tangen, hubungan antarrasio, dan penerapannya pada sudut lancip.',
+  questions:[
+    {level:'Dasar',question:'Pada segitiga siku-siku, perbandingan sinus suatu sudut lancip adalah …',options:['sisi depan / sisi miring','sisi samping / sisi miring','sisi depan / sisi samping','sisi miring / sisi depan'],answer:'sisi depan / sisi miring',explanation:'Sinus sudut pada segitiga siku-siku didefinisikan sebagai panjang sisi di depan sudut dibagi panjang sisi miring (hipotenusa).'},
+    {level:'Dasar',question:'Nilai sin 30° adalah …',options:['1/2','√2/2','√3/2','1'],answer:'1/2',explanation:'Pada segitiga istimewa 30°–60°–90°, perbandingan sisi di depan sudut 30° terhadap hipotenusa adalah 1 : 2. Jadi sin 30° = 1/2.'},
+    {level:'Dasar',question:'Nilai cos 60° adalah …',options:['0','1/2','√2/2','√3/2'],answer:'1/2',explanation:'Pada segitiga istimewa 30°–60°–90°, sisi samping sudut 60° memiliki panjang setengah hipotenusa. Jadi cos 60° = 1/2.'},
+    {level:'Menengah',question:'Nilai tan 45° adalah …',options:['0','1/2','1','√3'],answer:'1',explanation:'Pada segitiga siku-siku dengan salah satu sudut 45°, kedua sisi siku-sikunya sama panjang. Karena tan 45° = sisi depan/sisi samping, nilainya 1.'},
+    {level:'Menengah',question:'Segitiga siku-siku memiliki sisi depan sudut θ sepanjang 6 cm dan hipotenusa 10 cm. Nilai sin θ adalah …',options:['3/5','4/5','3/4','5/3'],answer:'3/5',explanation:'Sinus adalah sisi depan dibagi hipotenusa. Jadi sin θ = 6/10 = 3/5.'},
+    {level:'Menengah',question:'Segitiga siku-siku memiliki sisi samping sudut θ sepanjang 12 cm dan hipotenusa 13 cm. Nilai cos θ adalah …',options:['5/13','12/13','5/12','13/12'],answer:'12/13',explanation:'Cosinus adalah sisi samping dibagi hipotenusa. Jadi cos θ = 12/13.'},
+    {level:'Menengah',question:'Jika tan θ = 3/4 dan θ sudut lancip pada segitiga siku-siku, nilai sin θ adalah …',options:['3/5','4/5','3/4','4/3'],answer:'3/5',explanation:'Tan θ = 3/4 berarti sisi depan : sisi samping = 3 : 4. Dengan Teorema Pythagoras, hipotenusa berbanding √(3²+4²)=5. Maka sin θ = 3/5.'},
+    {level:'Tantangan',question:'Sebuah tangga panjangnya 10 m bersandar pada dinding dan membentuk sudut 60° terhadap tanah. Tinggi ujung tangga pada dinding adalah …',options:['5 m','5√3 m','10√3 m','10 m'],answer:'5√3 m',explanation:'Tinggi merupakan sisi depan sudut 60° dan tangga adalah hipotenusa. sin 60° = tinggi/10 = √3/2, sehingga tinggi = 10 × √3/2 = 5√3 m.'},
+    {level:'Tantangan',question:'Sebuah tiang memiliki tinggi 6 m. Jika sudut elevasi matahari terhadap tanah 45°, panjang bayangan tiang adalah …',options:['3 m','6 m','6√2 m','12 m'],answer:'6 m',explanation:'tan 45° = tinggi/panjang bayangan = 1. Jadi panjang bayangan sama dengan tinggi tiang, yaitu 6 m.'},
+    {level:'Tantangan',question:'Sebuah pohon setinggi 8 m diamati dari tanah. Sudut elevasi ke puncak pohon 30°. Jarak mendatar pengamat ke pangkal pohon adalah …',options:['8√3 m','8 m','4√3 m','16 m'],answer:'8√3 m',explanation:'tan 30° = tinggi/jarak = 1/√3. Maka jarak = 8 ÷ (1/√3) = 8√3 m.'}
+  ]
+}
+
 ]
 
 export function getPracticeUnitsForGrade(grade) {
