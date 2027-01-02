@@ -223,7 +223,7 @@ test('katalog latihan kelas VII berisi sepuluh unit dan 95 soal tanpa bocor ke k
   for (const grade of ['IX','XI','XII']) {
     assert.equal(getPracticeUnitsForGrade(grade).length, 0)
   }
-  assert.deepEqual(getPracticeUnitsForGrade('X').map(unit => unit.id), ['kelas-x-spltv','kelas-x-sptldv'])
+  assert.deepEqual(getPracticeUnitsForGrade('X').map(unit => unit.id), ['kelas-x-spltv','kelas-x-sptldv','kelas-x-trigonometri'])
 })
 
 test('paket SPLDV kelas VIII memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
@@ -322,6 +322,24 @@ test('paket SPtLDV kelas X memiliki 10 soal bertingkat dengan kunci dan pembahas
     'Di kuadran I dan pada atau di atas garis y=x−2',
     '(4, 4)',
     '(4, 2)'
+  ])
+  for(const q of unit.questions){
+    assert.equal(q.options.length,4)
+    assert.equal(new Set(q.options).size,4)
+    assert.ok(q.options.includes(q.answer))
+    assert.ok(q.explanation.length>30)
+  }
+})
+
+
+test('paket trigonometri kelas X memiliki 10 soal bertingkat dengan kunci dan pembahasan', () => {
+  const unit=practiceUnits.find(x=>x.id==='kelas-x-trigonometri')
+  assert.ok(unit)
+  assert.equal(unit.grade,'X')
+  assert.equal(unit.questions.length,10)
+  assert.deepEqual(unit.questions.map(q=>q.level),['Dasar','Dasar','Dasar','Menengah','Menengah','Menengah','Menengah','Tantangan','Tantangan','Tantangan'])
+  assert.deepEqual(unit.questions.map(q=>q.answer),[
+    'sisi depan / sisi miring','1/2','1/2','1','3/5','12/13','3/5','5√3 m','6 m','8√3 m'
   ])
   for(const q of unit.questions){
     assert.equal(q.options.length,4)
